@@ -184,4 +184,36 @@ router.put("/:id", async (req, res) => {
   }
 });
 
+// DELETE a medication
+router.delete("/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const [result] = await pool.query(
+      "DELETE FROM medications WHERE medication_id = ?",
+      [id]
+    );
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "Medication not found"
+      });
+    }
+
+    res.json({
+      success: true,
+      message: "Medication deleted successfully"
+    });
+  } catch (error) {
+    console.error("Delete medication error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to delete medication",
+      error: error.message
+    });
+  }
+});
+
 module.exports = router;
