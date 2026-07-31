@@ -169,4 +169,132 @@ router.post("/", async (req, res) => {
   }
 });
 
+// UPDATE a dose log
+router.put("/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const {
+      user_id,
+      medication_id,
+      scheduled_date,
+      status,
+      time_taken,
+      notes
+    } = req.body;
+
+    if (!user_id || !medication_id || !scheduled_date || !status) {
+      return res.status(400).json({
+        success: false,
+        message:
+          "User ID, medication ID, scheduled date, and status are required"
+      });
+    }
+
+    const allowedStatuses = ["pending", "taken", "missed"];
+
+    if (!allowedStatuses.includes(status)) {
+      return res.status(400).json({
+        success: false,
+        message: "Status must be pending, taken, or missed"
+      });
+    }
+
+    const [result] = await pool.query(
+      `
+        UPDATE dose_logs
+        SET
+          user_id = ?,
+          medication_id = ?,
+          scheduled_date = ?,
+          status = ?,
+          time_taken = ?,
+          notes = ?
+        WHERE dose_log_id = ?
+      `,
+      [
+        user_id,
+        medication_id,
+        scheduled_date,
+        status,
+        time_taken || null,
+        notes || null,
+        id
+      ]
+    );
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "Dose log not found"
+      });
+    }
+
+    const [rows] = await pool.query(
+      `
+        SELECT
+          dl.dose_log_id,
+          dl.user_id,
+          dl.medication_id,
+          m.medication_name,
+          dl.scheduled_date,
+          dl.status,
+          dl.time_taken,
+          dl.notes
+        FROM dose_logs dl
+        JOIN medications m
+          ON dl.medication_id = m.medication_id
+        WHERE dl.dose_log_id = ?
+      `,
+      [id]
+    );
+
+    res.json({
+      success: true,
+      message: "Dose log updated successfully",
+      data: rows[0]
+    });
+  } catch (error) {
+    console.error("Update dose log error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to update dose log",
+      error: error.message
+    });
+  }
+});
+
+// DELETE a dose log
+router.delete("/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
+
+    const [result] = await pool.query(
+      "DELETE FROM dose_logs WHERE dose_log_id = ?",
+      [id]
+    );
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "Dose log not found"
+      });
+    }
+
+    res.json({
+      success: true,
+      message: "Dose log deleted successfully"
+    });
+  } catch (error) {
+    console.error("Delete dose log error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to delete dose log",
+      error: error.message
+    });
+  }
+});
+
 module.exports = router;
