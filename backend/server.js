@@ -2,6 +2,7 @@ const express = require("express");
 const cors = require("cors");
 const pool = require("./config/db");
 const medicationRoutes = require("./routes/medications");
+const pharmacyRoutes = require("./routes/pharmacies");
 require("dotenv").config();
 
 const app = express();
@@ -11,6 +12,7 @@ app.use(cors());
 app.use(express.json());
 
 app.use("/api/medications", medicationRoutes);
+app.use("/api/pharmacies", pharmacyRoutes);
 
 app.get("/", (req, res) => {
   res.json({
