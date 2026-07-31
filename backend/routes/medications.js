@@ -118,6 +118,70 @@ router.post("/", async (req, res) => {
   }
 });
 
+// UPDATE a medication
+router.put("/:id", async (req, res) => {
+  try {
+    const { id } = req.params;
 
+    const {
+      medication_name,
+      dosing_instructions,
+      frequency,
+      scheduled_time,
+      start_date,
+      notes
+    } = req.body;
+
+    const sql = `
+      UPDATE medications
+      SET
+        medication_name = ?,
+        dosing_instructions = ?,
+        frequency = ?,
+        scheduled_time = ?,
+        start_date = ?,
+        notes = ?
+      WHERE medication_id = ?
+    `;
+
+    const values = [
+      medication_name,
+      dosing_instructions,
+      frequency,
+      scheduled_time,
+      start_date,
+      notes,
+      id
+    ];
+
+    const [result] = await pool.query(sql, values);
+
+    if (result.affectedRows === 0) {
+      return res.status(404).json({
+        success: false,
+        message: "Medication not found"
+      });
+    }
+
+    const [rows] = await pool.query(
+      "SELECT * FROM medications WHERE medication_id = ?",
+      [id]
+    );
+
+    res.json({
+      success: true,
+      message: "Medication updated successfully",
+      data: rows[0]
+    });
+  } catch (error) {
+    console.error(error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to update medication",
+      error: error.message
+    });
+  }
+});
 
 module.exports = router;
