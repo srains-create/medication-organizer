@@ -1,20 +1,19 @@
 const express = require("express");
 const cors = require("cors");
 const pool = require("./config/db");
+
 const medicationRoutes = require("./routes/medications");
 const pharmacyRoutes = require("./routes/pharmacies");
 const doseLogRoutes = require("./routes/doseLogs");
+
 require("dotenv").config();
 
-const path = require("path");
-
 const app = express();
-app.set("view engine", "ejs");
-app.set("views", path.join(__dirname, "views"));
-
-app.use(express.static(path.join(__dirname, "public")));
-app.use(express.urlencoded({ extended: true }));
 const PORT = process.env.PORT || 3000;
+
+app.set("view engine", "ejs");
+app.use(express.static("public"));
+app.use(express.urlencoded({ extended: true }));
 
 app.use(cors());
 app.use(express.json());
@@ -22,6 +21,12 @@ app.use(express.json());
 app.use("/api/medications", medicationRoutes);
 app.use("/api/pharmacies", pharmacyRoutes);
 app.use("/api/dose-logs", doseLogRoutes);
+
+// app.get("/", (req, res) => {
+//   res.json({
+//     message: "Medication Organizer API is running"
+//   });
+// });
 
 app.get("/", async (req, res) => {
   try {
