@@ -97,6 +97,10 @@ app.get("/api/database-test", async (req, res) => {
   }
 });
 
+app.get("/medication/new", (req, res) => {
+  res.render("newMedication");
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
