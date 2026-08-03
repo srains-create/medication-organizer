@@ -9,7 +9,7 @@
     <section id="medications">
       <h2>Medications</h2>
 
-      <a href="/medication/new">Add Medication</a>
+      <a href="/medication/new" class="bg-accent">Add Medication</a>
 
       <% if (medications.length == 0) { %>
 
@@ -19,7 +19,7 @@
 
         <% for (let i = 0; i < medications.length; i++) { %>
 
-          <div>
+          <div class="card bg-accent">
             <h3><%= medications[i].medication_name %></h3>
 
             <p>
@@ -46,8 +46,6 @@
               <strong>Notes:</strong>
               <%= medications[i].notes || "No notes" %>
             </p>
-
-            <hr>
           </div>
 
         <% } %>

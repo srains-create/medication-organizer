@@ -3,7 +3,11 @@
     --accent: #caebc5;
     --background: #ddffd8;
     --main-font: rgb(5, 10, 5);
-    --shadow: #7f7f7f23; /* for hovering etc. */
+    --shadow: #8ab08825; /* for hovering etc. */
+}
+
+.bg-accent {
+    background-color: var(--accent);
 }
 
 body {
@@ -47,6 +51,18 @@ body {
  a:hover {
     background-color: var(--shadow);
  }
+
+section {
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+.card {
+    padding: 1rem;
+    border-radius: 0.5rem;
+}
 
 
  footer {

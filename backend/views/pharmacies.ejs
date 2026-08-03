@@ -6,12 +6,12 @@
         <section id="pharmacies">
 
           <h2>Preferred Pharmacies</h2>
-          
+
           <% if (pharmacies.length==0) { %>
             <p>No pharmacies found.</p>
           <% } else { %>
             <% for (let i=0; i < pharmacies.length; i++) { %>
-              <div>
+              <div class="card bg-accent">
                 <h3><%= pharmacies[i].pharmacy_name %></h3>
                 <p>
                   <strong>Phone:</strong>
@@ -25,7 +25,6 @@
                   <strong>Notes:</strong>
                   <%= pharmacies[i].notes || "No notes" %>
                 </p>
-                  <hr>
                 </div>
 
                 <% } %>
