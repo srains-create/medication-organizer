@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Quicksand:wght@300..700&display=swap');
+:root {
+    --accent: #caebc5;
+    --background: #ddffd8;
+    --main-font: rgb(5, 10, 5);
+    --shadow: #8ab08825; /* for hovering etc. */
+    --shadow2: #8ab08858; /* darker */
+
+    --drop-shadow: 0px 0px 10px var(--shadow2);
+}
+
+.bg-accent {
+    background-color: var(--accent);
+}
+
+.card {
+    padding: 1rem;
+    border-radius: 0.5rem;
+    box-shadow: var(--drop-shadow);
+}
+
+body {
+    font-family: Quicksand, 'Courier New', Courier, monospace;
+    display: grid;
+    /* first col = vertical nav bar, 2nd col = content */
+    grid-template-columns: 18rem auto;
+    grid-template-rows: 1fr;
+    height: 100dvh;
+    margin: 0;
+    color: var(--main-font);
+ }
+
+ nav {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--accent);
+    padding: 1.5rem;
+   box-shadow: var(--drop-shadow);
+   z-index: 1;
+ }
+
+.nav-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-top: 3rem
+ }
+
+ main {
+    padding: 1rem;
+    background-color: var(--background);
+ }
+
+/* make links look like buttons */
+ a, a:visited {
+    padding: 0.4rem;
+    color: var(--main-font);
+    text-decoration: none;
+    font-size: 1.5rem;
+    border-radius: 0.2rem;
+ }
+
+ a:hover {
+    background-color: var(--shadow);
+    transition: 0.3s;
+ }
+
+/* the sections in meds, pharms, dose logs */
+section {
+    display: flex;
+    flex-direction: column;
+    align-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+
+
+
+/* for dose history */
+table {
+    border: none;
+}
+th {
+    border-top: none;
+    border-right: 5px solid var(--background);
+    border-left: 5px solid var(--background);
+    border-bottom: 2px solid var(--main-font);
+
+}
+td, tr {
+    border-right: 5px solid var(--background);
+    border-left: 5px solid var(--background);
+    border-top: none;
+    border-bottom: 1px solid var(--shadow2); 
+}
+td {
+    padding: 0.2rem 0;
+}
+
+
+ footer {
+    position: fixed;
+    padding-right: 1rem;
+    right: 0;
+    bottom: 0;
+    text-align: right;
+ }

@@ -28,27 +28,27 @@ app.use("/api/dose-logs", doseLogRoutes);
 //   });
 // });
 
+// medications route (root route)
 app.get("/", async (req, res) => {
   try {
     const [medications] = await pool.query(`
-      SELECT
-        medication_id,
-        medication_name,
-        dosing_instructions,
-        frequency,
-        scheduled_time,
-        DATE_FORMAT(start_date, '%Y-%m-%d') AS start_date,
-        notes
+      SELECT *, DATE_FORMAT(start_date, '%Y-%m-%d') AS start_date
       FROM medications
       ORDER BY scheduled_time
     `);
 
-    const [pharmacies] = await pool.query(`
-      SELECT *
-      FROM pharmacies
-      ORDER BY pharmacy_name
-    `);
+    res.render("medications", { medications });
 
+  } catch (error) {
+    console.error("Medication list integration error:", error);
+
+    res.status(500).send("Unable to load medications" + error);
+  }
+});
+
+// dose log route
+app.get("/dose_history", async (req, res) => {
+  try {
     const [doseLogs] = await pool.query(`
       SELECT
         dl.dose_log_id,
@@ -65,17 +65,31 @@ app.get("/", async (req, res) => {
       ORDER BY dl.scheduled_date DESC
     `);
 
-    res.render("index", {
-      medications,
-      pharmacies,
-      doseLogs
-    });
+    res.render("dose_history", { doseLogs });
   } catch (error) {
-    console.error("Dashboard integration error:", error);
+    console.error("Dose log integration error:", error);
 
-    res.status(500).send("Unable to load the dashboard");
+    res.status(500).send("Unable to load dose history" + error);
   }
 });
+
+// preferred pharmacies route
+app.get("/pharmacies", async (req, res) => {
+  try {
+    const [pharmacies] = await pool.query(`
+      SELECT *
+      FROM pharmacies
+      ORDER BY pharmacy_name
+    `);
+
+    res.render("pharmacies", { pharmacies });
+  } catch (error) {
+    console.error("Pharmacy integration error:", error);
+
+    res.status(500).send("Unable to load pharmacies" + error);
+  }
+});
+
 
 app.get("/api/database-test", async (req, res) => {
   try {

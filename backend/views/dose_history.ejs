@@ -1,0 +1,53 @@
+<%- include("partials/header.ejs") %>
+
+<body>
+
+    <%- include("partials/nav.ejs") %>
+
+  <main>
+    <section id="doseLogs">
+      <h2>Dose History</h2>
+
+      <% if (doseLogs.length == 0) { %>
+
+        <p>No dose records found.</p>
+
+      <% } else { %>
+
+        <table border="1">
+
+          <tr>
+            <th>Medication</th>
+            <th>Scheduled Date</th>
+            <th>Status</th>
+            <th>Time Taken</th>
+            <th>Notes</th>
+          </tr>
+
+          <% for (let i = 0; i < doseLogs.length; i++) { %>
+
+            <tr>
+              <td><%= doseLogs[i].medication_name %></td>
+              <td><%= doseLogs[i].scheduled_date %></td>
+              <td><%= doseLogs[i].status %></td>
+
+              <td>
+                <%= doseLogs[i].time_taken || "Not recorded" %>
+              </td>
+
+              <td>
+                <%= doseLogs[i].notes || "No notes" %>
+              </td>
+            </tr>
+
+          <% } %>
+
+        </table>
+
+      <% } %>
+    </section>
+
+  </main>
+
+  <%- include("partials/footer.ejs") %>
+</body>
