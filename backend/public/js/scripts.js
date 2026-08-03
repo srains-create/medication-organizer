@@ -47,3 +47,63 @@ async function addMedication(event) {
       data.message;
   }
 }
+
+let editMedicationForm =
+  document.querySelector("#editMedicationForm");
+
+if (editMedicationForm) {
+  editMedicationForm.addEventListener(
+    "submit",
+    updateMedication
+  );
+}
+
+async function updateMedication(event) {
+  event.preventDefault();
+
+  let medicationId =
+    document.querySelector("#medicationId").value;
+
+  let medicationData = {
+    medication_name:
+      document.querySelector("#editMedicationName").value,
+
+    dosing_instructions:
+      document.querySelector("#editDosingInstructions").value,
+
+    frequency:
+      document.querySelector("#editFrequency").value,
+
+    scheduled_time:
+      document.querySelector("#editScheduledTime").value,
+
+    start_date:
+      document.querySelector("#editStartDate").value,
+
+    notes:
+      document.querySelector("#editNotes").value
+  };
+
+  let response = await fetch(
+    `/api/medications/${medicationId}`,
+    {
+      method: "PUT",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify(medicationData)
+    }
+  );
+
+  let data = await response.json();
+
+  if (data.success) {
+    alert(data.message);
+    window.location.href = "/";
+  } else {
+    document.querySelector("#editFormMessage").textContent =
+      data.message;
+  }
+}
