@@ -2,15 +2,12 @@
 
 <body>
 
-  <header>
-    <h1>Add Medication</h1>
-
-    <nav>
-      <a href="/">Dashboard</a>
-    </nav>
-  </header>
+  <%- include("partials/nav.ejs") %>
 
   <main>
+
+    <h2>Add Medication</h2>
+   
 
     <form id="medicationForm">
 
@@ -86,7 +83,7 @@
       <button type="submit">
         Add Medication
       </button>
-
+ <a href="/" class="bg-accent">cancel</a>
     </form>
 
     <p id="formMessage"></p>
@@ -94,3 +91,4 @@
   </main>
 
   <%- include("partials/footer.ejs") %>
+</body>
