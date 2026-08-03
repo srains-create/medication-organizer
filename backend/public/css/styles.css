@@ -1,9 +1,58 @@
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Quicksand:wght@300..700&display=swap');
- body {
+:root {
+    --accent: #caebc5;
+    --background: #ddffd8;
+    --main-font: rgb(5, 10, 5);
+    --shadow: #7f7f7f23; /* for hovering etc. */
+}
+
+body {
     font-family: Quicksand, 'Courier New', Courier, monospace;
+    display: grid;
+    grid-template-columns: 18rem auto;
+    grid-template-rows: 1fr;
+    height: 100dvh;
+    margin: 0;
+    color: var(--main-font);
  }
 
  nav {
     display: flex;
     flex-direction: column;
+    background-color: var(--accent);
+    padding: 1.5rem;
+   
+ }
+
+.nav-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-top: 3rem
+ }
+
+ main {
+    padding: 1rem;
+    background-color: var(--background);
+ }
+
+ a, a:visited {
+    padding: 0.4rem;
+    color: var(--main-font);
+    text-decoration: none;
+    font-size: 1.5rem;
+    border-radius: 0.2rem;
+ }
+
+ a:hover {
+    background-color: var(--shadow);
+ }
+
+
+ footer {
+    position: fixed;
+    padding-right: 1rem;
+    right: 0;
+    bottom: 0;
+    text-align: right;
  }

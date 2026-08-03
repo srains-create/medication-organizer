@@ -1,64 +1,39 @@
 <%- include("partials/header.ejs") %>
 
-<body>
+  <body>
+    <%- include("partials/nav.ejs") %>
+      <main>
+        <section id="pharmacies">
 
-  <header>
-    <h1>Medication Organizer</h1>
+          <h2>Preferred Pharmacies</h2>
+          
+          <% if (pharmacies.length==0) { %>
+            <p>No pharmacies found.</p>
+          <% } else { %>
+            <% for (let i=0; i < pharmacies.length; i++) { %>
+              <div>
+                <h3><%= pharmacies[i].pharmacy_name %></h3>
+                <p>
+                  <strong>Phone:</strong>
+                  <%= pharmacies[i].phone %>
+                </p>
+                <p>
+                  <strong>Address:</strong>
+                  <%= pharmacies[i].address %>
+                </p>
+                <p>
+                  <strong>Notes:</strong>
+                  <%= pharmacies[i].notes || "No notes" %>
+                </p>
+                  <hr>
+                </div>
 
-    <p>
-      Manage your medications, dose history, and preferred pharmacies.
-    </p>
+                <% } %>
 
-    <nav>
-      <a href="/">Dashboard</a>
-      <a href="#medications">Medications</a>
-      <a href="#pharmacies">Pharmacies</a>
-      <a href="#doseLogs">Dose History</a>
-    </nav>
-  </header>
+              <% } %>
+        </section>
 
-  <main>
+      </main>
 
-   
-
-
-    <section id="pharmacies">
-      <h2>Preferred Pharmacies</h2>
-
-      <% if (pharmacies.length == 0) { %>
-
-        <p>No pharmacies found.</p>
-
-      <% } else { %>
-
-        <% for (let i = 0; i < pharmacies.length; i++) { %>
-
-          <div>
-            <h3><%= pharmacies[i].pharmacy_name %></h3>
-
-            <p>
-              <strong>Phone:</strong>
-              <%= pharmacies[i].phone %>
-            </p>
-
-            <p>
-              <strong>Address:</strong>
-              <%= pharmacies[i].address %>
-            </p>
-
-            <p>
-              <strong>Notes:</strong>
-              <%= pharmacies[i].notes || "No notes" %>
-            </p>
-
-            <hr>
-          </div>
-
-        <% } %>
-
-      <% } %>
-    </section>
-
-  </main>
-
-  <%- include("partials/footer.ejs") %>
+      <%- include("partials/footer.ejs") %>
+  </body>
