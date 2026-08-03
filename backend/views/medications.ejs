@@ -1,0 +1,73 @@
+<%- include("partials/header.ejs") %>
+
+<body>
+
+  <header>
+    <h1>Medication Organizer</h1>
+
+    <p>
+      Manage your medications, dose history, and preferred pharmacies.
+    </p>
+
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="#medications">Medications</a>
+      <a href="#pharmacies">Pharmacies</a>
+      <a href="#doseLogs">Dose History</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="medications">
+      <h2>Medications</h2>
+
+      <a href="/medication/new">Add Medication</a>
+
+      <% if (medications.length == 0) { %>
+
+        <p>No medications found.</p>
+
+      <% } else { %>
+
+        <% for (let i = 0; i < medications.length; i++) { %>
+
+          <div>
+            <h3><%= medications[i].medication_name %></h3>
+
+            <p>
+              <strong>Instructions:</strong>
+              <%= medications[i].dosing_instructions %>
+            </p>
+
+            <p>
+              <strong>Frequency:</strong>
+              <%= medications[i].frequency %>
+            </p>
+
+            <p>
+              <strong>Scheduled Time:</strong>
+              <%= medications[i].scheduled_time %>
+            </p>
+
+            <p>
+              <strong>Start Date:</strong>
+              <%= medications[i].start_date %>
+            </p>
+
+            <p>
+              <strong>Notes:</strong>
+              <%= medications[i].notes || "No notes" %>
+            </p>
+
+            <hr>
+          </div>
+
+        <% } %>
+
+      <% } %>
+    </section>
+
+  </main>
+
+  <%- include("partials/footer.ejs") %>
