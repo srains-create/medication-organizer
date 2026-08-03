@@ -48,14 +48,10 @@ async function addMedication(event) {
   }
 }
 
-let editMedicationForm =
-  document.querySelector("#editMedicationForm");
+let editMedicationForm = document.querySelector("#editMedicationForm");
 
 if (editMedicationForm) {
-  editMedicationForm.addEventListener(
-    "submit",
-    updateMedication
-  );
+  editMedicationForm.addEventListener("submit", updateMedication);
 }
 
 async function updateMedication(event) {
@@ -84,8 +80,7 @@ async function updateMedication(event) {
       document.querySelector("#editNotes").value
   };
 
-  let response = await fetch(
-    `/api/medications/${medicationId}`,
+  let response = await fetch(`/api/medications/${medicationId}`,
     {
       method: "PUT",
 
@@ -105,5 +100,41 @@ async function updateMedication(event) {
   } else {
     document.querySelector("#editFormMessage").textContent =
       data.message;
+  }
+}
+
+let deleteMedicationButtons =
+  document.querySelectorAll(".deleteMedicationButton");
+
+deleteMedicationButtons.forEach(function(button) {
+  button.addEventListener("click", deleteMedication);
+});
+
+async function deleteMedication(event) {
+  let medicationId =
+    event.target.dataset.medicationId;
+
+  let confirmed = confirm(
+    "Are you sure you want to delete this medication?"
+  );
+
+  if (!confirmed) {
+    return;
+  }
+
+  let response = await fetch(
+    `/api/medications/${medicationId}`,
+    {
+      method: "DELETE"
+    }
+  );
+
+  let data = await response.json();
+
+  if (data.success) {
+    alert(data.message);
+    window.location.href = "/";
+  } else {
+    alert(data.message);
   }
 }

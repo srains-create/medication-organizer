@@ -49,28 +49,28 @@
 
         <option
           value="Once daily"
-          <%= medication.frequency == "Once daily" ? "selected" : "" %>
+          <%= medication.frequency === "Once daily" ? "selected" : "" %>
         >
           Once daily
         </option>
 
         <option
           value="Twice daily"
-          <%= medication.frequency == "Twice daily" ? "selected" : "" %>
+          <%= medication.frequency === "Twice daily" ? "selected" : "" %>
         >
           Twice daily
         </option>
 
         <option
           value="Three times daily"
-          <%= medication.frequency == "Three times daily" ? "selected" : "" %>
+          <%= medication.frequency === "Three times daily" ? "selected" : "" %>
         >
           Three times daily
         </option>
 
         <option
           value="As needed"
-          <%= medication.frequency == "As needed" ? "selected" : "" %>
+          <%= medication.frequency === "As needed" ? "selected" : "" %>
         >
           As needed
         </option>
@@ -86,7 +86,7 @@
       <input
         type="time"
         id="editScheduledTime"
-        value="<%= medication.scheduled_time %>"
+        value="<%= String(medication.scheduled_time).substring(0, 5) %>"
         required
       >
 
