@@ -1,0 +1,131 @@
+<%- include("partials/header.ejs") %>
+
+<body>
+
+  <%- include("partials/nav.ejs") %>
+
+  <main>
+
+    <h2>Edit Medication</h2>
+
+    <form id="editMedicationForm">
+
+      <input
+        type="hidden"
+        id="medicationId"
+        value="<%= medication.medication_id %>"
+      >
+
+      <label for="editMedicationName">
+        Medication Name:
+      </label>
+
+      <input
+        type="text"
+        id="editMedicationName"
+        value="<%= medication.medication_name %>"
+        required
+      >
+
+      <br><br>
+
+      <label for="editDosingInstructions">
+        Dosing Instructions:
+      </label>
+
+      <input
+        type="text"
+        id="editDosingInstructions"
+        value="<%= medication.dosing_instructions || "" %>"
+      >
+
+      <br><br>
+
+      <label for="editFrequency">
+        Frequency:
+      </label>
+
+      <select id="editFrequency" required>
+
+        <option
+          value="Once daily"
+          <%= medication.frequency == "Once daily" ? "selected" : "" %>
+        >
+          Once daily
+        </option>
+
+        <option
+          value="Twice daily"
+          <%= medication.frequency == "Twice daily" ? "selected" : "" %>
+        >
+          Twice daily
+        </option>
+
+        <option
+          value="Three times daily"
+          <%= medication.frequency == "Three times daily" ? "selected" : "" %>
+        >
+          Three times daily
+        </option>
+
+        <option
+          value="As needed"
+          <%= medication.frequency == "As needed" ? "selected" : "" %>
+        >
+          As needed
+        </option>
+
+      </select>
+
+      <br><br>
+
+      <label for="editScheduledTime">
+        Scheduled Time:
+      </label>
+
+      <input
+        type="time"
+        id="editScheduledTime"
+        value="<%= medication.scheduled_time %>"
+        required
+      >
+
+      <br><br>
+
+      <label for="editStartDate">
+        Start Date:
+      </label>
+
+      <input
+        type="date"
+        id="editStartDate"
+        value="<%= medication.start_date %>"
+        required
+      >
+
+      <br><br>
+
+      <label for="editNotes">
+        Notes:
+      </label>
+
+      <textarea id="editNotes"><%= medication.notes || "" %></textarea>
+
+      <br><br>
+
+      <button type="submit">
+        Update Medication
+      </button>
+
+      <a href="/">Cancel</a>
+
+    </form>
+
+    <p id="editFormMessage"></p>
+
+  </main>
+
+  <%- include("partials/footer.ejs") %>
+
+</body>
+</html>

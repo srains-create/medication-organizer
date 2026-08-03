@@ -115,6 +115,40 @@ app.get("/medication/new", (req, res) => {
   res.render("newMedication");
 });
 
+app.get("/medication/edit", async (req, res) => {
+  try {
+    let medicationId = req.query.medicationId;
+
+    let sql = `
+      SELECT
+        medication_id,
+        medication_name,
+        dosing_instructions,
+        frequency,
+        scheduled_time,
+        DATE_FORMAT(start_date, '%Y-%m-%d') AS start_date,
+        notes
+      FROM medications
+      WHERE medication_id = ?
+    `;
+
+    const [rows] = await pool.query(sql, [medicationId]);
+
+    if (rows.length == 0) {
+      return res.status(404).send("Medication not found");
+    }
+
+    res.render("editMedication", {
+      medication: rows[0]
+    });
+
+  } catch (error) {
+    console.error("Medication edit integration error:", error);
+
+    res.status(500).send("Unable to load medication");
+  }
+});
+
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });

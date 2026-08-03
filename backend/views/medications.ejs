@@ -46,6 +46,10 @@
               <strong>Notes:</strong>
               <%= medications[i].notes || "No notes" %>
             </p>
+
+            <a href="/medication/edit?medicationId=<%= medications[i].medication_id %>">
+              Edit Medication
+            </a>
           </div>
 
         <% } %>
@@ -57,3 +61,4 @@
 
   <%- include("partials/footer.ejs") %>
 </body>
+</html>
