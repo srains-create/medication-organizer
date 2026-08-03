@@ -1,73 +1,71 @@
 <%- include("partials/header.ejs") %>
 
-  <body>
+<body>
 
-    <%- include("partials/nav.ejs") %>
+<%- include("partials/nav.ejs") %>
 
-      <main>
+  <main>
 
-        <section id="medications">
-          <h2>Medications</h2>
+    <section id="medications">
+      <h2>Medications</h2>
 
-          <a href="/medication/new" class="bg-accent">Add Medication</a>
+      <a href="/medication/new" class="bg-accent">Add Medication</a>
 
-          <% if (medications.length==0) { %>
+      <% if (medications.length==0) { %>
 
-            <p>No medications found.</p>
+        <p>No medications found.</p>
 
-            <% } else { %>
+      <% } else { %>
 
-              <% for (let i=0; i < medications.length; i++) { %>
+        <% for (let i=0; i < medications.length; i++) { %>
 
-                <div class="card bg-accent">
-                  <h3>
-                    <%= medications[i].medication_name %>
-                  </h3>
+          <div class="card bg-accent">
+            <h3><%= medications[i].medication_name %></h3>
 
-                  <p>
-                    <strong>Instructions:</strong>
-                    <%= medications[i].dosing_instructions %>
-                  </p>
+            <p>
+              <strong>Instructions:</strong>
+              <%= medications[i].dosing_instructions %>
+            </p>
 
-                  <p>
-                    <strong>Frequency:</strong>
-                    <%= medications[i].frequency %>
-                  </p>
+            <p>
+              <strong>Frequency:</strong>
+              <%= medications[i].frequency %>
+            </p>
 
-                  <p>
-                    <strong>Scheduled Time:</strong>
-                    <%= medications[i].scheduled_time %>
-                  </p>
+            <p>
+              <strong>Scheduled Time:</strong>
+              <%= medications[i].scheduled_time %>
+            </p>
 
-                  <p>
-                    <strong>Start Date:</strong>
-                    <%= medications[i].start_date %>
-                  </p>
+            <p>
+              <strong>Start Date:</strong>
+              <%= medications[i].start_date %>
+            </p>
 
-                  <p>
-                    <strong>Notes:</strong>
-                    <%= medications[i].notes || "No notes" %>
-                  </p>
+            <p>
+              <strong>Notes:</strong>
+              <%= medications[i].notes || "No notes" %>
+            </p>
 
-                  <a href="/medication/edit?medicationId=<%= medications[i].medication_id %>">
-                    Edit Medication
-                  </a>
+            <a href="/medication/edit?medicationId=<%= medications[i].medication_id %>">
+              Edit Medication
+            </a>
 
-                  <button type="button" class="deleteMedicationButton"
-                    data-medication-id="<%= medications[i].medication_id %>">
-                    Delete Medication
-                  </button>
+            <button type="button" class="deleteMedicationButton"
+              data-medication-id="<%= medications[i].medication_id %>">
+              Delete Medication
+            </button>
 
-                </div>
+          </div>
 
-                <% } %>
+        <% } %>
 
-                  <% } %>
-        </section>
+      <% } %>
+    </section>
 
-      </main>
+  </main>
 
-      <%- include("partials/footer.ejs") %>
-  </body>
+  <%- include("partials/footer.ejs") %>
+</body>
 
-  </html>
+</html>
