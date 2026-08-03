@@ -99,8 +99,10 @@ td {
 
 
 footer {
-  position: static;
-  width: 100%;
-  margin-top: 30px;
-  text-align: center;
-}
+    position: static;
+    padding-right: 1rem;
+    right: 0;
+    bottom: 0;
+    margin-top: 30px;
+    text-align: right;
+ }

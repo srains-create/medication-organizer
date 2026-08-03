@@ -11,13 +11,13 @@
 
       <a href="/medication/new" class="bg-accent">Add Medication</a>
 
-      <% if (medications.length==0) { %>
+      <% if (medications.length == 0) { %>
 
         <p>No medications found.</p>
 
       <% } else { %>
 
-        <% for (let i=0; i < medications.length; i++) { %>
+        <% for (let i = 0; i < medications.length; i++) { %>
 
           <div class="card bg-accent">
             <h3><%= medications[i].medication_name %></h3>
