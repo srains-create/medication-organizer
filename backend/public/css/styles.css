@@ -1,12 +1,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Quicksand:wght@300..700&display=swap');
 :root {
-    --accent: #caebc5;
+    /* light to dark*/
     --background: #ddffd8;
+    --accent: #caebc5;
+    --accent2: #b7d7b1;
+    
+    /* dark to light */
     --main-font: rgb(5, 10, 5);
+    --subtext: rgba(5, 10, 5, 0.463);
+
+    /* transprent */
     --shadow: #8ab08825; /* for hovering etc. */
     --shadow2: #8ab08858; /* darker */
-
     --drop-shadow: 0px 0px 10px var(--shadow2);
+
+    --quicksand: Quicksand, 'Courier New', Courier, monospace;
 }
 
 .bg-accent {
@@ -17,10 +25,11 @@
     padding: 1rem;
     border-radius: 0.5rem;
     box-shadow: var(--drop-shadow);
+    z-index: 1;
 }
 
 body {
-    font-family: Quicksand, 'Courier New', Courier, monospace;
+    font-family: var(--quicksand);
     display: grid;
     /* first col = vertical nav bar, 2nd col = content */
     grid-template-columns: 18rem auto;
@@ -30,6 +39,7 @@ body {
     color: var(--main-font);
  }
 
+/* sidebar */
  nav {
     display: flex;
     flex-direction: column;
@@ -46,10 +56,28 @@ body {
     margin-top: 3rem
  }
 
+/* main content */
  main {
     padding: 1rem;
     background-color: var(--background);
  }
+
+
+/* dropdowns */
+select {
+    background-color: var(--accent);
+    font-family: var(--quicksand);
+    border: none;
+}
+select:focus {
+    border: 2px solid var(--accent);
+    outline: none;
+}
+/* give space bt the buttons */
+.crud-btn-wrapper {
+    display: flex;
+    gap: 0.5rem;
+}
 
 /* make links look like buttons */
  a, a:visited {
@@ -63,6 +91,27 @@ body {
  a:hover {
     background-color: var(--shadow);
     transition: 0.3s;
+ }
+
+ .small {
+    font-size: 1.2rem;
+ }
+ .accent {
+    background-color: var(--accent);
+ }
+ .accent2{
+    background-color: var(--accent2);
+ }
+
+ /* make buttons look like links */
+ button {
+    font-family: var(--quicksand);
+    border: none;
+    border-radius: 0.2rem;
+    background-color: var(--accent);
+    font-size: 1.2rem;
+    padding: 0.4rem;
+    margin: 0;
  }
 
 /* the sections in meds, pharms, dose logs */
@@ -99,12 +148,14 @@ td {
 
 
 footer {
-    position: static;
+    position: fixed;
     padding-right: 1rem;
     right: 0;
     bottom: 0;
     margin-top: 30px;
     text-align: right;
+    color: var(--subtext);
+    z-index: 0;
  }
 
  /* medication view preference*/

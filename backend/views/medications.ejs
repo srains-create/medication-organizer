@@ -17,7 +17,7 @@
         </select>
       </div>
 
-      <a href="/medication/new" class="bg-accent">Add Medication</a>
+      <a href="/medication/new" class="bg-accent small">Add Medication</a>
 
       <% if (medications.length == 0) { %>
 
@@ -55,14 +55,16 @@
               <%= medications[i].notes || "No notes" %>
             </p>
 
-            <a href="/medication/edit?medicationId=<%= medications[i].medication_id %>">
-              Edit Medication
-            </a>
 
-            <button type="button" class="deleteMedicationButton"
-              data-medication-id="<%= medications[i].medication_id %>">
-              Delete Medication
-            </button>
+            <div class="crud-btn-wrapper">
+              <a href="/medication/edit?medicationId=<%= medications[i].medication_id %>" class="small accent2">
+                Edit Medication
+              </a>
+              <button type="button" class="deleteMedicationButton accent2"
+                data-medication-id="<%= medications[i].medication_id %>">
+                Delete Medication
+              </button>
+            </div>
 
           </div>
 
