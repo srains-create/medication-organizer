@@ -267,3 +267,183 @@ if (medicationViewSelect) {
     applyMedicationView(selectedView);
   });
 }
+
+const showAddPharmacyButton =
+  document.querySelector("#showAddPharmacyButton");
+
+const pharmacyForm =
+  document.querySelector("#pharmacyForm");
+
+const pharmacyIdInput =
+  document.querySelector("#pharmacyId");
+
+const pharmacyNameInput =
+  document.querySelector("#pharmacyName");
+
+const pharmacyPhoneInput =
+  document.querySelector("#pharmacyPhone");
+
+const pharmacyAddressInput =
+  document.querySelector("#pharmacyAddress");
+
+const pharmacyNotesInput =
+  document.querySelector("#pharmacyNotes");
+
+const pharmacyMessage =
+  document.querySelector("#pharmacyMessage");
+
+const savePharmacyButton =
+  document.querySelector("#savePharmacyButton");
+
+const cancelPharmacyButton =
+  document.querySelector("#cancelPharmacyButton");
+
+if (showAddPharmacyButton && pharmacyForm) {
+  showAddPharmacyButton.addEventListener("click", () => {
+    pharmacyIdInput.value = "";
+    pharmacyNameInput.value = "";
+    pharmacyPhoneInput.value = "";
+    pharmacyAddressInput.value = "";
+    pharmacyNotesInput.value = "";
+
+    savePharmacyButton.textContent = "Add Pharmacy";
+    pharmacyMessage.textContent = "";
+    pharmacyForm.hidden = false;
+
+    pharmacyNameInput.focus();
+  });
+}
+
+if (cancelPharmacyButton) {
+  cancelPharmacyButton.addEventListener("click", () => {
+    pharmacyForm.hidden = true;
+    pharmacyMessage.textContent = "";
+  });
+}
+
+document.querySelectorAll(".editPharmacyButton")
+  .forEach((button) => {
+    button.addEventListener("click", () => {
+      const card = button.closest(".pharmacy-card");
+
+      pharmacyIdInput.value = card.dataset.id;
+      pharmacyNameInput.value = card.dataset.name;
+      pharmacyPhoneInput.value = card.dataset.phone;
+      pharmacyAddressInput.value = card.dataset.address;
+      pharmacyNotesInput.value = card.dataset.notes;
+
+      savePharmacyButton.textContent = "Update Pharmacy";
+      pharmacyMessage.textContent = "";
+      pharmacyForm.hidden = false;
+
+      pharmacyNameInput.focus();
+    });
+  });
+
+if (pharmacyForm) {
+  pharmacyForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const pharmacyId = pharmacyIdInput.value;
+
+    const pharmacyData = {
+      user_id: 1,
+      pharmacy_name: pharmacyNameInput.value.trim(),
+      phone: pharmacyPhoneInput.value.trim(),
+      address: pharmacyAddressInput.value.trim(),
+      notes: pharmacyNotesInput.value.trim()
+    };
+
+    pharmacyMessage.textContent = "";
+
+    if (!pharmacyData.pharmacy_name) {
+      pharmacyMessage.textContent =
+        "Pharmacy name cannot be empty.";
+
+      pharmacyNameInput.focus();
+      return;
+    }
+
+    const url = pharmacyId
+      ? `/api/pharmacies/${pharmacyId}`
+      : "/api/pharmacies";
+
+    const method = pharmacyId ? "PUT" : "POST";
+
+    try {
+      const response = await fetch(url, {
+        method,
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(pharmacyData)
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        pharmacyMessage.textContent =
+          data.message || "Unable to save pharmacy.";
+        return;
+      }
+
+      pharmacyMessage.textContent = data.message;
+
+      setTimeout(() => {
+        window.location.reload();
+      }, 700);
+
+    } catch (error) {
+      console.error("Pharmacy save request failed:", error);
+
+      pharmacyMessage.textContent =
+        "Unable to save pharmacy right now.";
+    }
+  });
+}
+
+document.querySelectorAll(".deletePharmacyButton")
+  .forEach((button) => {
+    button.addEventListener("click", async () => {
+      const card = button.closest(".pharmacy-card");
+      const pharmacyId = card.dataset.id;
+      const pharmacyName = card.dataset.name;
+
+      const confirmed = confirm(
+        `Delete ${pharmacyName}?`
+      );
+
+      if (!confirmed) {
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          `/api/pharmacies/${pharmacyId}`,
+          {
+            method: "DELETE"
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          pharmacyMessage.textContent =
+            data.message || "Unable to delete pharmacy.";
+          return;
+        }
+
+        pharmacyMessage.textContent = data.message;
+
+        setTimeout(() => {
+          window.location.reload();
+        }, 700);
+
+      } catch (error) {
+        console.error("Pharmacy delete request failed:", error);
+
+        pharmacyMessage.textContent =
+          "Unable to delete pharmacy right now.";
+      }
+    });
+  });
