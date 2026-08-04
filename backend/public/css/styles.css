@@ -106,3 +106,32 @@ footer {
     margin-top: 30px;
     text-align: right;
  }
+
+ /* medication view preference*/
+ .view-preference {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+ }
+ .view-preference label {
+    font-weight: 600;
+ }
+ .view-preference select {
+    padding: 0.4rem;
+    border: 1px solid var(--shadow2);
+    border-radius: 0.3rem;
+ }
+ .medication-card {
+    width: min(40rem, 90%);
+ }
+.medication-card.compact-view {
+    padding: 0.7rem 1rem;
+}
+
+.medication-card.compact-view p {
+    display: none;
+}
+
+.medication-card.compact-view h3 {
+    margin: 0 0 0.5rem;
+}

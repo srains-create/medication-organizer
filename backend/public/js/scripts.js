@@ -138,3 +138,31 @@ async function deleteMedication(event) {
     alert(data.message);
   }
 }
+
+// medication view preference using localStorage
+const medicationViewSelect = document.querySelector("#medicationView");
+const medicationCards = document.querySelectorAll(".medication-card");
+const MEDICATION_VIEW_KEY = "preferredMedicationView";
+function applyMedicationView(view) {
+  medicationCards.forEach(function(card) {
+    if (view === "compact") {
+      card.classList.add("compact-view");
+    } else {
+      card.classList.remove("compact-view");
+    }
+  });
+}
+
+if (medicationViewSelect) {
+  const savedMedicationView = localStorage.getItem(MEDICATION_VIEW_KEY) || "expanded";
+
+  medicationViewSelect.value = savedMedicationView; 
+  applyMedicationView(savedMedicationView);
+
+  medicationViewSelect.addEventListener("change", function(event) {
+    const selectedView = event.target.value;
+
+    localStorage.setItem(MEDICATION_VIEW_KEY, selectedView);
+    applyMedicationView(selectedView);
+  });
+}
