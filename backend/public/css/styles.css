@@ -63,21 +63,32 @@ body {
  }
 
 
-/* dropdowns */
-select {
-    background-color: var(--accent);
-    font-family: var(--quicksand);
-    border: none;
-}
-select:focus {
-    border: 2px solid var(--accent);
-    outline: none;
-}
+
 /* give space bt the buttons */
 .crud-btn-wrapper {
     display: flex;
     gap: 0.5rem;
 }
+
+/* form inputs */
+/* gen styling to make it not the default ugly */
+select, textarea, input {
+    background-color: var(--accent);
+    padding: 0.3rem;
+    border-radius: 0.2rem;
+    font-family: var(--quicksand);
+    border: 2px solid var(--accent2);
+    
+}
+
+select:focus,
+input:focus, 
+textarea:focus{
+    border: 2px solid var(--accent2);
+    box-shadow: var(--drop-shadow);
+    outline: none; 
+}
+
 
 /* make links look like buttons */
  a, a:visited {
