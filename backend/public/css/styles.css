@@ -58,7 +58,7 @@ body {
 
 /* main content */
  main {
-    padding: 1rem;
+    padding: 1.8rem 3rem;
     background-color: var(--background);
  }
 
@@ -120,6 +120,7 @@ textarea:focus{
  }
 
 /* the sections in meds, pharms, dose logs */
+
 section {
     display: flex;
     flex-direction: column;
