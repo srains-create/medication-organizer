@@ -16,10 +16,11 @@
       </label>
 
       <input
-          type="text"
-          id="medicationName"
-          name="medicationName"
-          required
+        type="text"
+        id="medicationName"
+        name="medicationName"
+        maxlength="150"
+        required
       >
 
       <br><br>
@@ -29,9 +30,11 @@
       </label>
 
       <input
-          type="text"
-          id="dosingInstructions"
-          name="dosingInstructions"
+        type="text"
+        id="dosingInstructions"
+        name="dosingInstructions"
+        maxlength="255"
+        required
       >
 
       <br><br>
@@ -84,9 +87,12 @@
       </label>
 
       <textarea
-          id="notes"
-          name="notes"
+        id="notes"
+        name="notes"
+        maxlength="500"
       ></textarea>
+
+      <small id="notesCount">0 / 500 characters</small>
 
       <br><br>
 
