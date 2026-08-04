@@ -9,6 +9,14 @@
     <section id="medications">
       <h2>Medications</h2>
 
+      <div class="view-preference">
+        <label for="medicationView">Medication View:</label>
+        <select id="medicationView">
+          <option value="expanded">Expanded</option>
+          <option value="compact">Compact</option>
+        </select>
+      </div>
+
       <a href="/medication/new" class="bg-accent">Add Medication</a>
 
       <% if (medications.length == 0) { %>
@@ -19,7 +27,7 @@
 
         <% for (let i = 0; i < medications.length; i++) { %>
 
-          <div class="card bg-accent">
+          <div class="card medication-card bg-accent">
             <h3><%= medications[i].medication_name %></h3>
 
             <p>
