@@ -117,9 +117,13 @@ app.get("/medication/new", (req, res) => {
 
 app.get("/medication/edit", async (req, res) => {
   try {
-    let medicationId = req.query.medicationId;
+    const medicationId = req.query.medicationId;
 
-    let sql = `
+    if (!medicationId) {
+      return res.status(400).send("Medication ID is required");
+    }
+
+    const sql = `
       SELECT
         medication_id,
         medication_name,
@@ -134,17 +138,15 @@ app.get("/medication/edit", async (req, res) => {
 
     const [rows] = await pool.query(sql, [medicationId]);
 
-    if (rows.length == 0) {
+    if (rows.length === 0) {
       return res.status(404).send("Medication not found");
     }
 
     res.render("editMedication", {
       medication: rows[0]
     });
-
   } catch (error) {
     console.error("Medication edit integration error:", error);
-
     res.status(500).send("Unable to load medication");
   }
 });

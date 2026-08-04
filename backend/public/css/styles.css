@@ -98,10 +98,11 @@ td {
 }
 
 
- footer {
-    position: fixed;
+footer {
+    position: static;
     padding-right: 1rem;
     right: 0;
     bottom: 0;
+    margin-top: 30px;
     text-align: right;
  }

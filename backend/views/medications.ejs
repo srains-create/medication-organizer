@@ -50,6 +50,12 @@
             <a href="/medication/edit?medicationId=<%= medications[i].medication_id %>">
               Edit Medication
             </a>
+
+            <button type="button" class="deleteMedicationButton"
+              data-medication-id="<%= medications[i].medication_id %>">
+              Delete Medication
+            </button>
+
           </div>
 
         <% } %>
@@ -61,4 +67,5 @@
 
   <%- include("partials/footer.ejs") %>
 </body>
+
 </html>
