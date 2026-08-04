@@ -23,7 +23,9 @@
       <input
         type="text"
         id="editMedicationName"
+        name="medicationName"
         value="<%= medication.medication_name %>"
+        maxlength="150"
         required
       >
 
@@ -36,7 +38,10 @@
       <input
         type="text"
         id="editDosingInstructions"
+        name="dosingInstructions"
         value="<%= medication.dosing_instructions || "" %>"
+        maxlength="255"
+        required
       >
 
       <br><br>
@@ -45,7 +50,11 @@
         Frequency:
       </label>
 
-      <select id="editFrequency" required>
+      <select
+        id="editFrequency"
+        name="frequency"
+        required
+      >
 
         <option
           value="Once daily"
@@ -86,6 +95,7 @@
       <input
         type="time"
         id="editScheduledTime"
+        name="scheduledTime"
         value="<%= String(medication.scheduled_time).substring(0, 5) %>"
         required
       >
@@ -99,6 +109,7 @@
       <input
         type="date"
         id="editStartDate"
+        name="startDate"
         value="<%= medication.start_date %>"
         required
       >
@@ -109,7 +120,11 @@
         Notes:
       </label>
 
-      <textarea id="editNotes"><%= medication.notes || "" %></textarea>
+      <textarea
+        id="editNotes"
+        name="notes"
+        maxlength="500"
+      ><%= medication.notes || "" %></textarea>
 
       <br><br>
 
