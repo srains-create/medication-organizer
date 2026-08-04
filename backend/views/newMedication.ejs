@@ -16,9 +16,10 @@
       </label>
 
       <input
-        type="text"
-        id="medicationName"
-        required
+          type="text"
+          id="medicationName"
+          name="medicationName"
+          required
       >
 
       <br><br>
@@ -28,8 +29,9 @@
       </label>
 
       <input
-        type="text"
-        id="dosingInstructions"
+          type="text"
+          id="dosingInstructions"
+          name="dosingInstructions"
       >
 
       <br><br>
@@ -38,7 +40,11 @@
         Frequency:
       </label>
 
-      <select id="frequency" required>
+      <select
+          id="frequency"
+          name="frequency"
+          required
+      ></select>
         <option value="">Select Frequency</option>
         <option value="Once daily">Once daily</option>
         <option value="Twice daily">Twice daily</option>
@@ -53,11 +59,11 @@
       </label>
 
       <input
-        type="time"
-        id="scheduledTime"
-        required
+          type="time"
+          id="scheduledTime"
+          name="scheduledTime"
+          required
       >
-
       <br><br>
 
       <label for="startDate">
@@ -65,9 +71,10 @@
       </label>
 
       <input
-        type="date"
-        id="startDate"
-        required
+          type="date"
+          id="startDate"
+          name="startDate"
+          required
       >
 
       <br><br>
@@ -76,7 +83,10 @@
         Notes:
       </label>
 
-      <textarea id="notes"></textarea>
+      <textarea
+          id="notes"
+          name="notes"
+      ></textarea>
 
       <br><br>
 
