@@ -64,12 +64,6 @@ body {
 
 
 
-/* give space bt the buttons */
-.crud-btn-wrapper {
-    display: flex;
-    gap: 0.5rem;
-}
-
 /* form inputs */
 /* gen styling to make it not the default ugly */
 select, textarea, input {
@@ -134,6 +128,19 @@ section {
     gap: 1rem;
     overflow: auto;
     height: 90vh;
+}
+p{
+    margin: 0.3rem 0;
+}
+h3 {
+    margin: 0.5rem 0;
+}
+
+/* give space bt the buttons */
+.crud-btn-wrapper {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.5rem;
 }
 
 
