@@ -1,13 +1,23 @@
 <nav>
-    <h1>Medication Organizer</h1>
-    <br>
-    <small>
-        Manage your medications, dose history, and preferred pharmacies.
-    </small>
-    <div class="nav-wrapper">
-        <a href="/">Medications</a>
-        <a href="/pharmacies">Pharmacies</a>
-        <a href="/dose_history">Dose History</a>
+    <div class="nav-start">
+        <h1>Medication Organizer</h1>
+        <br>
+        <small>
+            Manage your medications, dose history, and preferred pharmacies.
+        </small>
+        <div class="nav-link-wrapper">
+            <a href="/">Medications</a>
+            <a href="/pharmacies">Pharmacies</a>
+            <a href="/dose_history">Dose History</a>
+        </div>
     </div>
-    
+    <div class="nav-end">
+        <p>logged in as <strong>username</strong></p>
+                <a href="/logout" class="small" id="logout-link">
+                    logout
+                    <img src="/img/logout-icon.png" class="icon">
+                    
+                </a>
+                
+    </div>
 </nav>
