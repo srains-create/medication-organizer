@@ -76,8 +76,6 @@ app.post("/signup", async (req, res) => {
     return;
   }
 
-  // can add more pw validation mayb
-
   // after validations, bcrypt password and create account in backend table
   bcrypt.hash(password, saltRounds, async (err, hash) => {
     if (err) throw err;
