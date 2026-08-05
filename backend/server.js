@@ -20,9 +20,9 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cors());
 app.use(express.json());
 
-app.use("/api/medications", medicationRoutes);
-app.use("/api/pharmacies", pharmacyRoutes);
-app.use("/api/dose-logs", doseLogRoutes);
+app.use("/api/medications", isAuthenticated, medicationRoutes);
+app.use("/api/pharmacies", isAuthenticated, pharmacyRoutes);
+app.use("/api/dose-logs", isAuthenticated, doseLogRoutes);
 
 
 // for signup
@@ -63,11 +63,30 @@ function isAuthenticated(req, res, next) {
 // medications route (root route)
 app.get("/", isAuthenticated, async (req, res) => {
   try {
-    const [medications] = await pool.query(`
-      SELECT *, DATE_FORMAT(start_date, '%Y-%m-%d') AS start_date
-      FROM medications
-      ORDER BY scheduled_time
-    `);
+    const [medications] = await pool.query(
+      `
+      SELECT
+        m.*,
+        DATE_FORMAT(m.start_date, '%Y-%m-%d') AS start_date
+      FROM medications m
+      JOIN user_medications um
+        ON m.medication_id = um.medication_id
+      WHERE um.user_id = ?
+      ORDER BY m.scheduled_time
+      `,
+      [req.session.user_id]
+    );
+
+    console.log(
+      "Logged-in user:",
+      req.session.user_id,
+      req.session.user_name
+    );    
+
+    console.log(
+      "Medications returned:",
+      medications.map((medication) => medication.medication_name)
+    );
 
     res.render("medications", { medications });
 
@@ -167,21 +186,25 @@ app.get("/logout", isAuthenticated, (req, res) => {
 // dose log route
 app.get("/dose_history", isAuthenticated, async (req, res) => {
   try {
-    const [doseLogs] = await pool.query(`
-      SELECT
-        dl.dose_log_id,
-        dl.user_id,
-        dl.medication_id,
-        m.medication_name,
-        DATE_FORMAT(dl.scheduled_date, '%Y-%m-%d') AS scheduled_date,
-        dl.status,
-        dl.time_taken,
-        dl.notes
-      FROM dose_logs dl
-      JOIN medications m
-        ON dl.medication_id = m.medication_id
-      ORDER BY dl.scheduled_date DESC
-    `);
+    const [doseLogs] = await pool.query(
+      `
+        SELECT
+          dl.dose_log_id,
+          dl.user_id,
+          dl.medication_id,
+          m.medication_name,
+          DATE_FORMAT(dl.scheduled_date, '%Y-%m-%d') AS scheduled_date,
+          dl.status,
+          dl.time_taken,
+          dl.notes
+        FROM dose_logs dl
+        JOIN medications m
+          ON dl.medication_id = m.medication_id
+        WHERE dl.user_id = ?
+        ORDER BY dl.scheduled_date DESC
+      `,
+      [req.session.user_id]
+    );
 
     res.render("dose_history", { doseLogs });
   } catch (error) {
@@ -194,11 +217,15 @@ app.get("/dose_history", isAuthenticated, async (req, res) => {
 // preferred pharmacies route
 app.get("/pharmacies", isAuthenticated, async (req, res) => {
   try {
-    const [pharmacies] = await pool.query(`
-      SELECT *
-      FROM pharmacies
-      ORDER BY pharmacy_name
-    `);
+    const [pharmacies] = await pool.query(
+      `
+        SELECT *
+        FROM pharmacies
+        WHERE user_id = ?
+        ORDER BY pharmacy_name
+      `,
+      [req.session.user_id]
+    );
 
     res.render("pharmacies", { pharmacies });
   } catch (error) {
