@@ -159,36 +159,59 @@ router.post("/", async (req, res) => {
     });
   }
 
+  const userId = req.session.user_id;
   const medication = validation.medication;
+  const connection = await pool.getConnection();
 
   try {
-    const sql = `
-      INSERT INTO medications (
-        medication_name,
-        dosing_instructions,
-        frequency,
-        scheduled_time,
-        start_date,
-        notes
-      )
-      VALUES (?, ?, ?, ?, ?, ?)
-    `;
+    await connection.beginTransaction();
 
-    const values = [
-      medication.medication_name,
-      medication.dosing_instructions,
-      medication.frequency,
-      medication.scheduled_time,
-      medication.start_date,
-      medication.notes || null
-    ];
-
-    const [result] = await pool.query(sql, values);
-
-    const [rows] = await pool.query(
-      "SELECT * FROM medications WHERE medication_id = ?",
-      [result.insertId]
+    const [result] = await connection.query(
+      `
+        INSERT INTO medications (
+          medication_name,
+          dosing_instructions,
+          frequency,
+          scheduled_time,
+          start_date,
+          notes
+        )
+        VALUES (?, ?, ?, ?, ?, ?)
+      `,
+      [
+        medication.medication_name,
+        medication.dosing_instructions,
+        medication.frequency,
+        medication.scheduled_time,
+        medication.start_date,
+        medication.notes || null
+      ]
     );
+
+    await connection.query(
+      `
+        INSERT INTO user_medications (
+          user_id,
+          medication_id
+        )
+        VALUES (?, ?)
+      `,
+      [userId, result.insertId]
+    );
+
+    const [rows] = await connection.query(
+      `
+        SELECT m.*
+        FROM medications m
+        JOIN user_medications um
+          ON m.medication_id = um.medication_id
+        WHERE m.medication_id = ?
+          AND um.user_id = ?
+      `,
+      [result.insertId, userId]
+    );
+
+    await connection.commit();
 
     res.status(201).json({
       success: true,
@@ -197,13 +220,16 @@ router.post("/", async (req, res) => {
     });
 
   } catch (error) {
+    await connection.rollback();
     console.error("Create medication error:", error);
 
     res.status(500).json({
       success: false,
-      message:
-        "Unable to add medication right now. Please try again."
+      message: "Unable to add medication right now. Please try again."
     });
+
+  } finally {
+    connection.release();
   }
 });
 
@@ -229,30 +255,36 @@ router.put("/:id", async (req, res) => {
 
   const medication = validation.medication;
 
-  try {
-    const sql = `
-      UPDATE medications
-      SET
-        medication_name = ?,
-        dosing_instructions = ?,
-        frequency = ?,
-        scheduled_time = ?,
-        start_date = ?,
-        notes = ?
-      WHERE medication_id = ?
-    `;
+try {
+  const userId = req.session.user_id;
 
-    const values = [
-      medication.medication_name,
-      medication.dosing_instructions,
-      medication.frequency,
-      medication.scheduled_time,
-      medication.start_date,
-      medication.notes || null,
-      id
-    ];
+  const sql = `
+    UPDATE medications m
+    JOIN user_medications um
+      ON m.medication_id = um.medication_id
+    SET
+      m.medication_name = ?,
+      m.dosing_instructions = ?,
+      m.frequency = ?,
+      m.scheduled_time = ?,
+      m.start_date = ?,
+      m.notes = ?
+    WHERE m.medication_id = ?
+      AND um.user_id = ?
+  `;
 
-    const [result] = await pool.query(sql, values);
+  const values = [
+    medication.medication_name,
+    medication.dosing_instructions,
+    medication.frequency,
+    medication.scheduled_time,
+    medication.start_date,
+    medication.notes || null,
+    id,
+    userId
+  ];
+
+  const [result] = await pool.query(sql, values);
 
     if (result.affectedRows === 0) {
       return res.status(404).json({
@@ -261,10 +293,17 @@ router.put("/:id", async (req, res) => {
       });
     }
 
-    const [rows] = await pool.query(
-      "SELECT * FROM medications WHERE medication_id = ?",
-      [id]
-    );
+  const [rows] = await pool.query(
+    `
+      SELECT m.*
+      FROM medications m
+      JOIN user_medications um
+        ON m.medication_id = um.medication_id
+      WHERE m.medication_id = ?
+        AND um.user_id = ?
+    `,
+    [id, userId]
+  );
 
     res.json({
       success: true,
@@ -285,33 +324,75 @@ router.put("/:id", async (req, res) => {
 
 // DELETE a medication
 router.delete("/:id", async (req, res) => {
-  try {
-    const { id } = req.params;
+  const { id } = req.params;
+  const userId = req.session.user_id;
+  const connection = await pool.getConnection();
 
-    const [result] = await pool.query(
-      "DELETE FROM medications WHERE medication_id = ?",
-      [id]
+  try {
+    await connection.beginTransaction();
+
+    const [ownership] = await connection.query(
+      `
+        SELECT medication_id
+        FROM user_medications
+        WHERE user_id = ?
+          AND medication_id = ?
+      `,
+      [userId, id]
     );
 
-    if (result.affectedRows === 0) {
+    if (ownership.length === 0) {
+      await connection.rollback();
+
       return res.status(404).json({
         success: false,
-        message: "Medication not found"
+        message: "Medication not found."
       });
     }
 
+    await connection.query(
+      `
+        DELETE FROM user_medications
+        WHERE user_id = ?
+          AND medication_id = ?
+      `,
+      [userId, id]
+    );
+
+    const [remainingOwners] = await connection.query(
+      `
+        SELECT COUNT(*) AS owner_count
+        FROM user_medications
+        WHERE medication_id = ?
+      `,
+      [id]
+    );
+
+    if (remainingOwners[0].owner_count === 0) {
+      await connection.query(
+        "DELETE FROM medications WHERE medication_id = ?",
+        [id]
+      );
+    }
+
+    await connection.commit();
+
     res.json({
       success: true,
-      message: "Medication deleted successfully"
+      message: "Medication deleted successfully."
     });
+
   } catch (error) {
+    await connection.rollback();
     console.error("Delete medication error:", error);
 
     res.status(500).json({
       success: false,
-      message: "Unable to delete medication",
-      error: error.message
+      message: "Unable to delete medication right now."
     });
+
+  } finally {
+    connection.release();
   }
 });
 
