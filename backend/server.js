@@ -1,3 +1,10 @@
+app.set('trust proxy', 1);
+app.use(session({
+  secret:'keyboard cat',
+  resave: false,
+  saveUninitialized: true
+}))
+
 const express = require("express");
 const cors = require("cors");
 const pool = require("./config/db");
@@ -22,9 +29,12 @@ app.use("/api/medications", medicationRoutes);
 app.use("/api/pharmacies", pharmacyRoutes);
 app.use("/api/dose-logs", doseLogRoutes);
 
+
 // for signup
- const bcrypt = require('bcrypt');
-  const saltRounds = 10;
+const bcrypt = require('bcrypt');
+const saltRounds = 10;
+
+import session from 'express-session';
 
 // app.get("/", (req, res) => {
 //   res.json({
@@ -50,12 +60,12 @@ app.get("/", async (req, res) => {
     res.status(500).send("Unable to load medications" + error);
   }
 });
- 
+
 app.get("/signup", (req, res) => {
   res.render("signup");
 })
 
-app.post("/signup", async (req, res) => { 
+app.post("/signup", async (req, res) => {
   //get info
   const { username, password, retype_password } = req.body;
 
@@ -64,14 +74,14 @@ app.post("/signup", async (req, res) => {
   let params = [username];
   let [rows] = await pool.query(sql, params);
   if (rows.length > 0) {
-    let signup_error = "Error: User already exists";
+    let signup_error = "User already exists";
     res.render("signup", { signup_error });
     return;
   }
 
   // check if passwords match
   if (retype_password != password) {
-    let signup_error = "Error: passwords don't match";
+    let signup_error = "Passwords don't match";
     res.render("signup", { signup_error });
     return;
   }
@@ -87,8 +97,41 @@ app.post("/signup", async (req, res) => {
     [results] = await pool.query(new_acc_sql, new_acc_params);
   })
 
-  res.redirect("/"); 
-}); 
+  res.redirect("/");
+});
+
+// login route (display)
+app.get("/login", (req, res) => {
+  res.render("login");
+});
+
+// login route (process login form)
+app.post("/login", async (req, res) => {
+  //get user-entered info
+  const { username, password } = req.body;
+
+  //get account info from database
+  let find_acc_sql = `SELECT * FROM users WHERE user_name = ? LIMIT 1`;
+  let find_acc_params = [username];
+  [account] = await pool.query(find_acc_sql, find_acc_params);
+
+  // if account does not exist
+  if (account.length == 0) {
+    res.render("login", { login_error: "User does not exist" });
+    return;
+  }
+
+  //if account exists, compare passwords
+  let match = await bcrypt.compare(password, account[0].password_hash);
+
+  if (match) {
+    req.session.authenticated = true;
+    res.redirect('/');
+  } else {
+    res.render('login', { login_error: "Incorrect password"});
+    return;
+  }
+});
 
 
 // dose log route
