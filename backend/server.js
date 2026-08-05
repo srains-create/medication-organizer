@@ -1,5 +1,7 @@
+
 const express = require("express");
 const cors = require("cors");
+const session = require("express-session");
 const pool = require("./config/db");
 
 const medicationRoutes = require("./routes/medications");
@@ -22,9 +24,19 @@ app.use("/api/medications", medicationRoutes);
 app.use("/api/pharmacies", pharmacyRoutes);
 app.use("/api/dose-logs", doseLogRoutes);
 
+
 // for signup
- const bcrypt = require('bcrypt');
-  const saltRounds = 10;
+const bcrypt = require('bcrypt');
+const saltRounds = 10;
+
+// session 
+app.set('trust proxy', 1);
+app.use(session({
+  secret:'keyboard cat',
+  resave: false,
+  saveUninitialized: true
+}));
+
 
 // app.get("/", (req, res) => {
 //   res.json({
@@ -34,7 +46,7 @@ app.use("/api/dose-logs", doseLogRoutes);
 
 
 // medications route (root route)
-app.get("/", async (req, res) => {
+app.get("/", isAuthenticated, async (req, res) => {
   try {
     const [medications] = await pool.query(`
       SELECT *, DATE_FORMAT(start_date, '%Y-%m-%d') AS start_date
@@ -50,12 +62,12 @@ app.get("/", async (req, res) => {
     res.status(500).send("Unable to load medications" + error);
   }
 });
- 
+
 app.get("/signup", (req, res) => {
   res.render("signup");
 })
 
-app.post("/signup", async (req, res) => { 
+app.post("/signup", async (req, res) => {
   //get info
   const { username, password, retype_password } = req.body;
 
@@ -64,14 +76,14 @@ app.post("/signup", async (req, res) => {
   let params = [username];
   let [rows] = await pool.query(sql, params);
   if (rows.length > 0) {
-    let signup_error = "Error: User already exists";
+    let signup_error = "User already exists";
     res.render("signup", { signup_error });
     return;
   }
 
   // check if passwords match
   if (retype_password != password) {
-    let signup_error = "Error: passwords don't match";
+    let signup_error = "Passwords don't match";
     res.render("signup", { signup_error });
     return;
   }
@@ -87,12 +99,55 @@ app.post("/signup", async (req, res) => {
     [results] = await pool.query(new_acc_sql, new_acc_params);
   })
 
-  res.redirect("/"); 
-}); 
+  res.redirect("/");
+});
+
+// login route (display)
+app.get("/login", (req, res) => {
+  res.render("login");
+});
+
+// login route (process login form)
+app.post("/login", async (req, res) => {
+  //get user-entered info
+  const { username, password } = req.body;
+
+  //get account info from database
+  let find_acc_sql = `SELECT * FROM users WHERE user_name = ? LIMIT 1`;
+  let find_acc_params = [username];
+  [account] = await pool.query(find_acc_sql, find_acc_params);
+
+  // if account does not exist
+  if (account.length == 0) {
+    res.render("login", { login_error: "User does not exist" });
+    return;
+  }
+
+  //if account exists, compare passwords
+  let match = await bcrypt.compare(password, account[0].password_hash);
+
+  if (match) {
+    req.session.authenticated = true;
+    req.session.user_id = account[0].user_id;
+    res.redirect('/');
+  } else {
+    res.render('login', { login_error: "Incorrect password"});
+    return;
+  }
+});
+
+// middleware
+function isAuthenticated(req, res, next){
+  if (!req.session.authenticated) {
+    res.redirect('login');
+  } else {
+    next();
+  }
+}
 
 
 // dose log route
-app.get("/dose_history", async (req, res) => {
+app.get("/dose_history", isAuthenticated, async (req, res) => {
   try {
     const [doseLogs] = await pool.query(`
       SELECT
@@ -119,7 +174,7 @@ app.get("/dose_history", async (req, res) => {
 });
 
 // preferred pharmacies route
-app.get("/pharmacies", async (req, res) => {
+app.get("/pharmacies", isAuthenticated, async (req, res) => {
   try {
     const [pharmacies] = await pool.query(`
       SELECT *
@@ -136,7 +191,7 @@ app.get("/pharmacies", async (req, res) => {
 });
 
 
-app.get("/api/database-test", async (req, res) => {
+app.get("/api/database-test", isAuthenticated, async (req, res) => {
   try {
     const [rows] = await pool.query("SELECT 1 AS connected");
 
@@ -156,11 +211,11 @@ app.get("/api/database-test", async (req, res) => {
   }
 });
 
-app.get("/medication/new", (req, res) => {
+app.get("/medication/new", isAuthenticated, (req, res) => {
   res.render("newMedication");
 });
 
-app.get("/medication/edit", async (req, res) => {
+app.get("/medication/edit", isAuthenticated, async (req, res) => {
   try {
     const medicationId = req.query.medicationId;
 

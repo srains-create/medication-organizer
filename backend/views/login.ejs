@@ -1,0 +1,21 @@
+<%- include("partials/header.ejs") %>
+
+<body class="login">
+
+  <h1>Medication Organizer</h1>
+
+    <form action="/login" class="signup-form" method="POST">
+      <label for="username">Username</label>
+      <input type="text" name="username" id="username">
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password">
+      <button id="signup-btn">Log in</button>
+      <div id="signup-error">
+        <% if (typeof login_error != "undefined") { %>
+          <p class="warning"><%= login_error %></p>
+        <% } %>
+      </div>
+    </form>
+<a href="/signup" class="tiny-link">New user? Go to signup</a>
+</body>
+</html>
