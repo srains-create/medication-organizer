@@ -55,16 +55,34 @@
               <%= medications[i].notes || "No notes" %>
             </p>
 
+            <div class="medication-actions">
+              <button
+              type="button"
+              class="doseStatusButton taken-button"
+              data-medication-id="<%= medications[i].medication_id %>"
+              data-medication-name="<%= medications[i].medication_name %>"
+              data-status="taken">
+              Mark as Taken
+            </button>
 
-            <div class="crud-btn-wrapper">
-              <a href="/medication/edit?medicationId=<%= medications[i].medication_id %>" class="small accent2">
+            <button
+              type="button"
+              class="doseStatusButton missed-button"
+              data-medication-id="<%= medications[i].medication_id %>"
+              data-medication-name="<%= medications[i].medication_name %>"
+              data-status="missed">
+              Mark as Missed
+            </button>
+
+            <a href="/medication/edit?medicationId=<%= medications[i].medication_id %>" class="small accent2">
                 Edit Medication
               </a>
               <button type="button" class="deleteMedicationButton accent2"
                 data-medication-id="<%= medications[i].medication_id %>">
                 Delete Medication
               </button>
-            </div>
+          </div>
+          <p class="doseMessage" aria-live="polite"></p>
 
           </div>
 

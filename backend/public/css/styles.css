@@ -297,3 +297,44 @@ footer p {
 .medication-card.compact-view h3 {
     margin: 0 0 0.5rem;
 }
+
+/* Dose tracking controls */
+.dose-action-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.taken-button {
+  background-color: #3f8f62;
+  color: white;
+}
+
+.missed-button {
+  background-color: #b35454;
+  color: white;
+}
+
+.doseStatusButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.doseMessage {
+  min-height: 1.5rem;
+  margin-top: 0.5rem;
+  font-weight: 600;
+}
+.medication-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.medication-actions a,
+.medication-actions button {
+    margin: 0;
+}
