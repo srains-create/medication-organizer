@@ -1,3 +1,8 @@
+-- Medication Organizer Database Schema
+-- This implementation uses a normalized users/user_medications design.
+-- Proposal fields such as user_name are represented through user_id
+-- foreign keys, and dosage is implemented as dosing_instructions.
+
 CREATE TABLE users (
     user_id INT AUTO_INCREMENT PRIMARY KEY,
     user_name VARCHAR(100) NOT NULL UNIQUE,
