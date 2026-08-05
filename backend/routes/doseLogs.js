@@ -19,7 +19,8 @@ router.get("/", async (req, res) => {
         JOIN medications m
         ON dl.medication_id = m.medication_id
         WHERE dl.user_id = ?
-        ORDER BY dl.scheduled_date DESC
+        ORDER BY dl.scheduled_date DESC,
+         dl.dose_log_id DESC
     `, [req.session.user_id]);
 
     res.json({
@@ -169,7 +170,8 @@ router.post("/", async (req, res) => {
         JOIN medications m
         ON dl.medication_id = m.medication_id
         WHERE dl.user_id = ?
-        ORDER BY dl.scheduled_date DESC
+        ORDER BY dl.scheduled_date DESC,
+         dl.dose_log_id DESC
       `,
       [req.session.user_id]
     );
