@@ -50,6 +50,7 @@ body {
 
  nav {
     box-sizing: border-box; /* so that width includes padding */
+    /* this feels a little hacky but it works so */
     position: fixed;
     max-width: var(--nav-width);
     height: 100dvh;
@@ -64,6 +65,8 @@ body {
 main {
     grid-column: 2;
     grid-row: 1;
+    box-sizing: border-box;
+    height: 100dvh;
 }
 
 footer {
