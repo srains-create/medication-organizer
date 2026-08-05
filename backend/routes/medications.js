@@ -230,8 +230,19 @@ router.post("/", async (req, res) => {
 });
 
 // UPDATE a medication
+// 
+
+// UPDATE a medication belonging to the logged in user
 router.put("/:id", async (req, res) => {
   const { id } = req.params;
+  const userId = req.session.user_id;
+
+  if (!userId) {
+    return res.status(401).json({
+      success: false,
+      message: "Please log in before updating a medication."
+    });
+  }
 
   if (!/^\d+$/.test(id)) {
     return res.status(400).json({
@@ -252,7 +263,27 @@ router.put("/:id", async (req, res) => {
   const medication = validation.medication;
 
   try {
-    const sql = `
+    const ownershipSql = `
+      SELECT medication_id
+      FROM user_medications
+      WHERE user_id = ?
+        AND medication_id = ?
+    `;
+
+    const [ownershipRows] = await pool.query(
+      ownershipSql,
+      [userId, id]
+    );
+
+    if (ownershipRows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Medication not found or you do not have permission to update it."
+      });
+    }
+
+    const updateSql = `
       UPDATE medications
       SET
         medication_name = ?,
@@ -274,14 +305,7 @@ router.put("/:id", async (req, res) => {
       id
     ];
 
-    const [result] = await pool.query(sql, values);
-
-    if (result.affectedRows === 0) {
-      return res.status(404).json({
-        success: false,
-        message: "Medication not found."
-      });
-    }
+    await pool.query(updateSql, values);
 
     const [rows] = await pool.query(
       "SELECT * FROM medications WHERE medication_id = ?",
@@ -293,7 +317,6 @@ router.put("/:id", async (req, res) => {
       message: "Medication updated successfully.",
       data: rows[0]
     });
-
   } catch (error) {
     console.error("Update medication error:", error);
 
@@ -306,33 +329,93 @@ router.put("/:id", async (req, res) => {
 });
 
 // DELETE a medication
-router.delete("/:id", async (req, res) => {
-  try {
-    const { id } = req.params;
+// router.delete("/:id", async (req, res) => {
+//   try {
+//     const { id } = req.params;
 
-    const [result] = await pool.query(
+//     const [result] = await pool.query(
+//       "DELETE FROM medications WHERE medication_id = ?",
+//       [id]
+//     );
+
+//     if (result.affectedRows === 0) {
+//       return res.status(404).json({
+//         success: false,
+//         message: "Medication not found"
+//       });
+//     }
+
+//     res.json({
+//       success: true,
+//       message: "Medication deleted successfully"
+//     });
+//   } catch (error) {
+//     console.error("Delete medication error:", error);
+
+//     res.status(500).json({
+//       success: false,
+//       message: "Unable to delete medication",
+//       error: error.message
+//     });
+//   }
+// });
+
+// DELETE a medication belonging to the logged in user
+router.delete("/:id", async (req, res) => {
+  const { id } = req.params;
+  const userId = req.session.user_id;
+
+  if (!userId) {
+    return res.status(401).json({
+      success: false,
+      message: "Please log in before deleting a medication."
+    });
+  }
+
+  if (!/^\d+$/.test(id)) {
+    return res.status(400).json({
+      success: false,
+      message: "Invalid medication ID."
+    });
+  }
+
+  try {
+    const ownershipSql = `
+      SELECT medication_id
+      FROM user_medications
+      WHERE user_id = ?
+        AND medication_id = ?
+    `;
+
+    const [ownershipRows] = await pool.query(
+      ownershipSql,
+      [userId, id]
+    );
+
+    if (ownershipRows.length === 0) {
+      return res.status(404).json({
+        success: false,
+        message:
+          "Medication not found or you do not have permission to delete it."
+      });
+    }
+
+    await pool.query(
       "DELETE FROM medications WHERE medication_id = ?",
       [id]
     );
 
-    if (result.affectedRows === 0) {
-      return res.status(404).json({
-        success: false,
-        message: "Medication not found"
-      });
-    }
-
     res.json({
       success: true,
-      message: "Medication deleted successfully"
+      message: "Medication deleted successfully."
     });
   } catch (error) {
     console.error("Delete medication error:", error);
 
     res.status(500).json({
       success: false,
-      message: "Unable to delete medication",
-      error: error.message
+      message:
+        "Unable to delete medication right now. It may have connected dose history."
     });
   }
 });

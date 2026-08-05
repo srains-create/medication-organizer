@@ -268,6 +268,7 @@ app.get("/medication/new", isAuthenticated, (req, res) => {
 app.get("/medication/edit", isAuthenticated, async (req, res) => {
   try {
     const medicationId = req.query.medicationId;
+    const userId = req.session.user_id;
 
     if (!medicationId) {
       return res.status(400).send("Medication ID is required");
@@ -275,21 +276,24 @@ app.get("/medication/edit", isAuthenticated, async (req, res) => {
 
     const sql = `
       SELECT
-        medication_id,
-        medication_name,
-        dosing_instructions,
-        frequency,
-        scheduled_time,
-        DATE_FORMAT(start_date, '%Y-%m-%d') AS start_date,
-        notes
-      FROM medications
-      WHERE medication_id = ?
+        m.medication_id,
+        m.medication_name,
+        m.dosing_instructions,
+        m.frequency,
+        m.scheduled_time,
+        DATE_FORMAT(m.start_date, '%Y-%m-%d') AS start_date,
+        m.notes
+      FROM medications m
+      JOIN user_medications um 
+        ON m.medication_id = um.medication_id
+      WHERE m.medication_id = ?
+        AND um.user_id = ?
     `;
 
-    const [rows] = await pool.query(sql, [medicationId]);
+    const [rows] = await pool.query(sql, [medicationId, userId]);
 
     if (rows.length === 0) {
-      return res.status(404).send("Medication not found");
+      return res.status(404).send("Medication not found or you do not have permission to edit it");
     }
 
     res.render("editMedication", {
