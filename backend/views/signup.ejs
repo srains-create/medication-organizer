@@ -1,0 +1,24 @@
+<%- include("partials/header.ejs") %>
+
+<body class="login">
+
+
+    <form action="/signup" class="signup-form" method="POST">
+      <label for="username">Username</label>
+      <input type="text" name="username" id="username">
+      <label for="password">Password</label>
+      <input type="password" name="password" id="password">
+      <label for="retype_password">Re-type Password</label>
+      <input type="password" name="retype_password" id="retype_password">
+      <button id="signup-btn">Sign up</button>
+      <div id="signup-error">
+        <% if (typeof signup_error != "undefined") { %>
+          <p><%= signup_error %></p>
+        <% } %>
+      </div>
+    </form>
+
+
+  <%- include("partials/footer.ejs") %>
+</body>
+</html>

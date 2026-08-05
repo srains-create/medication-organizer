@@ -1,12 +1,20 @@
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Quicksand:wght@300..700&display=swap');
 :root {
-    --accent: #caebc5;
+    /* light to dark*/
     --background: #ddffd8;
+    --accent: #caebc5;
+    --accent2: #b7d7b1;
+    
+    /* dark to light */
     --main-font: rgb(5, 10, 5);
+    --subtext: rgba(5, 10, 5, 0.463);
+
+    /* transprent */
     --shadow: #8ab08825; /* for hovering etc. */
     --shadow2: #8ab08858; /* darker */
-
     --drop-shadow: 0px 0px 10px var(--shadow2);
+
+    --quicksand: Quicksand, 'Courier New', Courier, monospace;
 }
 
 .bg-accent {
@@ -17,10 +25,12 @@
     padding: 1rem;
     border-radius: 0.5rem;
     box-shadow: var(--drop-shadow);
+    z-index: 1;
 }
 
+/* grid body */
 body {
-    font-family: Quicksand, 'Courier New', Courier, monospace;
+    font-family: var(--quicksand);
     display: grid;
     /* first col = vertical nav bar, 2nd col = content */
     grid-template-columns: 18rem auto;
@@ -52,6 +62,35 @@ footer {
     box-sizing: border-box;
 }
 
+ /* non grid  (for login/signup) */
+ .signup, .login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--accent);
+ }
+ .signup-form {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    border-radius: 0.4rem;
+    border: 2px solid var(--accent);
+    background-color: var(--background);
+    box-shadow: var(--drop-shadow);
+    gap: 5px;
+ }
+ .signup-form > input {
+    background-color: var(--background);
+    padding: 0.6rem;
+    font-size: 1rem;
+ }
+ #signup-btn {
+    margin-top: 1rem;
+ }
+
+
+
+/* sidebar */
  nav {
     display: flex;
     flex-direction: column;
@@ -68,10 +107,33 @@ footer {
     margin-top: 3rem
  }
 
+/* main content */
  main {
-    padding: 1rem;
+    padding: 1.8rem 2rem;
     background-color: var(--background);
  }
+
+
+
+/* form inputs */
+/* gen styling to make it not the default ugly */
+select, textarea, input {
+    background-color: var(--accent);
+    padding: 0.3rem;
+    border-radius: 0.2rem;
+    font-family: var(--quicksand);
+    border: 2px solid var(--accent2);
+    
+}
+
+select:focus,
+input:focus, 
+textarea:focus{
+    border: 2px solid var(--accent2);
+    box-shadow: var(--drop-shadow);
+    outline: none; 
+}
+
 
 /* make links look like buttons */
  a, a:visited {
@@ -82,18 +144,57 @@ footer {
     border-radius: 0.2rem;
  }
 
- a:hover {
+ a:hover, button:hover {
     background-color: var(--shadow);
     transition: 0.3s;
+    cursor: pointer; /* a has this by default, this is for button */
  }
 
+ .small {
+    font-size: 1.2rem;
+ }
+ .accent {
+    background-color: var(--accent);
+ }
+ .accent2{
+    background-color: var(--accent2);
+ }
+
+ /* make buttons look like links */
+ button {
+    font-family: var(--quicksand);
+    border: none;
+    border-radius: 0.2rem;
+    background-color: var(--accent);
+    font-size: 1.2rem;
+    padding: 0.4rem;
+    margin: 0;
+ }
+
+
 /* the sections in meds, pharms, dose logs */
+
 section {
     display: flex;
     flex-direction: column;
     align-content: center;
     align-items: center;
     gap: 1rem;
+    overflow: auto;
+    height: 90vh;
+}
+p{
+    margin: 0.3rem 0;
+}
+h3 {
+    margin: 0.5rem 0;
+}
+
+/* give space bt the buttons */
+.crud-btn-wrapper {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.5rem;
 }
 
 
@@ -122,7 +223,6 @@ td {
 
 footer {
     width: 100%;
-    margin-top: 2rem;
     padding: 1.5rem 1rem;
     text-align: center;
     background-color: var(--accent);

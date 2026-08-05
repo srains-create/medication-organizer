@@ -22,11 +22,16 @@ app.use("/api/medications", medicationRoutes);
 app.use("/api/pharmacies", pharmacyRoutes);
 app.use("/api/dose-logs", doseLogRoutes);
 
+// for signup
+ const bcrypt = require('bcrypt');
+  const saltRounds = 10;
+
 // app.get("/", (req, res) => {
 //   res.json({
 //     message: "Medication Organizer API is running"
 //   });
 // });
+
 
 // medications route (root route)
 app.get("/", async (req, res) => {
@@ -45,6 +50,46 @@ app.get("/", async (req, res) => {
     res.status(500).send("Unable to load medications" + error);
   }
 });
+ 
+app.get("/signup", (req, res) => {
+  res.render("signup");
+})
+
+app.post("/signup", async (req, res) => { 
+  //get info
+  const { username, password, retype_password } = req.body;
+
+  // check if username is unique
+  let sql = `SELECT * FROM users WHERE user_name = ?`;
+  let params = [username];
+  let [rows] = await pool.query(sql, params);
+  if (rows.length > 0) {
+    let signup_error = "Error: User already exists";
+    res.render("signup", { signup_error });
+    return;
+  }
+
+  // check if passwords match
+  if (retype_password != password) {
+    let signup_error = "Error: passwords don't match";
+    res.render("signup", { signup_error });
+    return;
+  }
+
+  // after validations, bcrypt password and create account in backend table
+  bcrypt.hash(password, saltRounds, async (err, hash) => {
+    if (err) throw err;
+    // create account
+    let new_acc_sql = `INSERT INTO users
+      (user_name, password_hash)
+      VALUES (?, ?)`;
+    let new_acc_params = [username, hash];
+    [results] = await pool.query(new_acc_sql, new_acc_params);
+  })
+
+  res.redirect("/"); 
+}); 
+
 
 // dose log route
 app.get("/dose_history", async (req, res) => {
