@@ -2,23 +2,23 @@
 
 <body class="login">
 
+    <h1>Medication Organizer</h1>
 
     <form action="/signup" class="signup-form" method="POST">
       <label for="username">Username</label>
       <input type="text" name="username" id="username">
       <label for="password">Password</label>
       <input type="password" name="password" id="password">
-      <label for="retype_password">Re-type Password</label>
+      <label for="retype_password">Re-type password</label>
       <input type="password" name="retype_password" id="retype_password">
       <button id="signup-btn">Sign up</button>
       <div id="signup-error">
         <% if (typeof signup_error != "undefined") { %>
-          <p><%= signup_error %></p>
+          <p class="warning"><%= signup_error %></p>
         <% } %>
       </div>
+      
     </form>
-
-
-  <%- include("partials/footer.ejs") %>
+    <a href="/login" class="tiny-link">Already have an account? Go to login</a>
 </body>
 </html>

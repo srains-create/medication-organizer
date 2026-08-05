@@ -8,6 +8,7 @@
     /* dark to light */
     --main-font: rgb(5, 10, 5);
     --subtext: rgba(5, 10, 5, 0.463);
+    --warning: rgb(255, 152, 152);
 
     /* transprent */
     --shadow: #8ab08825; /* for hovering etc. */
@@ -15,6 +16,11 @@
     --drop-shadow: 0px 0px 10px var(--shadow2);
 
     --quicksand: Quicksand, 'Courier New', Courier, monospace;
+}
+
+.warning {
+    color: var(--warning);
+    font-weight: bold;
 }
 
 .bg-accent {
@@ -27,6 +33,7 @@
     box-shadow: var(--drop-shadow);
     z-index: 1;
 }
+
 
 /* grid body */
 body {
@@ -51,10 +58,11 @@ main {
 }
 
 footer {
-    grid-column: 1 / -1;
-    grid-row: 2;
+    position: fixed;
+    bottom: 0;
+    z-index: 2;
+    box-shadow: var(--drop-shadow);
     width: 100%;
-    margin-top: 0;
     padding: 1.5rem 1rem;
     text-align: center;
     background-color: var(--accent);
@@ -65,6 +73,7 @@ footer {
  /* non grid  (for login/signup) */
  .signup, .login {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     background-color: var(--accent);
@@ -87,8 +96,17 @@ footer {
  #signup-btn {
     margin-top: 1rem;
  }
-
-
+/* go to login/signup links */
+a.tiny-link {
+    color: var(--subtext);
+    font-weight: bold;
+    text-decoration: solid;
+    font-size: 0.8rem;
+    margin: 0 auto;
+}
+#signup-error {
+    align-self: center;
+}
 
 /* sidebar */
  nav {
