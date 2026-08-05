@@ -32,7 +32,7 @@ const saltRounds = 10;
 // session 
 app.set('trust proxy', 1);
 app.use(session({
-  secret:'keyboard cat',
+  secret: 'keyboard cat',
   resave: false,
   saveUninitialized: true
 }));
@@ -44,6 +44,21 @@ app.use(session({
 //   });
 // });
 
+// middleware
+// runs on every req, every page can access session info
+app.use((req, res, next) => {
+  res.locals.session = req.session;
+  next();
+})
+
+function isAuthenticated(req, res, next) {
+  if (!req.session.authenticated) {
+    res.redirect('login');
+    return;
+  } else {
+    next();
+  }
+}
 
 // medications route (root route)
 app.get("/", isAuthenticated, async (req, res) => {
@@ -88,18 +103,18 @@ app.post("/signup", async (req, res) => {
     return;
   }
 
-  // after validations, bcrypt password and create account in backend table
-  bcrypt.hash(password, saltRounds, async (err, hash) => {
-    if (err) throw err;
-    // create account
-    let new_acc_sql = `INSERT INTO users
+  //has password
+  let password_hash = await bcrypt.hash(password, saltRounds);
+
+  //create account
+  let new_acc_sql = `INSERT INTO users
       (user_name, password_hash)
       VALUES (?, ?)`;
-    let new_acc_params = [username, hash];
-    [results] = await pool.query(new_acc_sql, new_acc_params);
-  })
+  let new_acc_params = [username, password_hash];
+  await pool.query(new_acc_sql, new_acc_params);
 
-  res.redirect("/");
+  // log user in
+  await log_user_in(req, res, username, password);
 });
 
 // login route (display)
@@ -111,11 +126,15 @@ app.get("/login", (req, res) => {
 app.post("/login", async (req, res) => {
   //get user-entered info
   const { username, password } = req.body;
+  await log_user_in(req, res, username, password);
+});
 
+// helper function. called by both login and signup
+async function log_user_in(req, res, username, password) {
   //get account info from database
   let find_acc_sql = `SELECT * FROM users WHERE user_name = ? LIMIT 1`;
   let find_acc_params = [username];
-  [account] = await pool.query(find_acc_sql, find_acc_params);
+  let [account] = await pool.query(find_acc_sql, find_acc_params);
 
   // if account does not exist
   if (account.length == 0) {
@@ -128,22 +147,21 @@ app.post("/login", async (req, res) => {
 
   if (match) {
     req.session.authenticated = true;
+    //save user info to session
     req.session.user_id = account[0].user_id;
+    req.session.user_name = account[0].user_name;
     res.redirect('/');
   } else {
-    res.render('login', { login_error: "Incorrect password"});
-    return;
-  }
-});
-
-// middleware
-function isAuthenticated(req, res, next){
-  if (!req.session.authenticated) {
-    res.redirect('login');
-  } else {
-    next();
+    res.render('login', { login_error: "Incorrect password" });
   }
 }
+
+app.get("/logout", isAuthenticated, (req, res) => {
+  req.session.destroy();
+  res.redirect("login");
+})
+
+
 
 
 // dose log route

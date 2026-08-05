@@ -12,7 +12,7 @@
         </div>
     </div>
     <div class="nav-end">
-        <p>logged in as <strong>username</strong></p>
+        <p>logged in as <strong><%= session.user_name %></strong></p>
                 <a href="/logout" class="small" id="logout-link">
                     logout
                     <img src="/img/logout-icon.png" class="icon">
