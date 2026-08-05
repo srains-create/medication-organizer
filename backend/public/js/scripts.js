@@ -7,12 +7,14 @@ if (medicationForm) {
 async function addMedication(event) {
   event.preventDefault();
 
-  let medicationData = {
+  const formMessage = document.querySelector("#formMessage");
+
+  const medicationData = {
     medication_name:
-      document.querySelector("#medicationName").value,
+      document.querySelector("#medicationName").value.trim(),
 
     dosing_instructions:
-      document.querySelector("#dosingInstructions").value,
+      document.querySelector("#dosingInstructions").value.trim(),
 
     frequency:
       document.querySelector("#frequency").value,
@@ -24,29 +26,94 @@ async function addMedication(event) {
       document.querySelector("#startDate").value,
 
     notes:
-      document.querySelector("#notes").value
+      document.querySelector("#notes").value.trim()
   };
 
-  let response = await fetch("/api/medications", {
-    method: "POST",
+  formMessage.textContent = "";
 
-    headers: {
-      "Content-Type": "application/json"
-    },
+  if (!medicationData.medication_name) {
+    formMessage.textContent =
+      "Medication name cannot be empty or contain only spaces.";
 
-    body: JSON.stringify(medicationData)
-  });
+    document.querySelector("#medicationName").focus();
+    return;
+  }
 
-  let data = await response.json();
+  if (!medicationData.dosing_instructions) {
+    formMessage.textContent =
+      "Dosing instructions cannot be empty or contain only spaces.";
 
-  if (data.success) {
-    alert(data.message);
-    window.location.href = "/";
-  } else {
-    document.querySelector("#formMessage").textContent =
-      data.message;
+    document.querySelector("#dosingInstructions").focus();
+    return;
+  }
+
+  if (!medicationData.frequency) {
+    formMessage.textContent =
+      "Please select a frequency.";
+
+    document.querySelector("#frequency").focus();
+    return;
+  }
+
+  if (!medicationData.scheduled_time) {
+    formMessage.textContent =
+      "Please enter a valid scheduled time.";
+
+    document.querySelector("#scheduledTime").focus();
+    return;
+  }
+
+  if (!medicationData.start_date) {
+    formMessage.textContent =
+      "Please select a start date.";
+
+    document.querySelector("#startDate").focus();
+    return;
+  }
+
+  if (medicationData.notes.length > 500) {
+    formMessage.textContent =
+      "Notes cannot exceed 500 characters.";
+
+    document.querySelector("#notes").focus();
+    return;
+  }
+
+  try {
+    const response = await fetch("/api/medications", {
+      method: "POST",
+
+      headers: {
+        "Content-Type": "application/json"
+      },
+
+      body: JSON.stringify(medicationData)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      formMessage.textContent =
+        data.message || "Unable to add medication. Please check your entries.";
+
+      return;
+    }
+
+    formMessage.textContent =
+      "Medication added successfully.";
+
+    setTimeout(() => {
+      window.location.href = "/";
+    }, 800);
+
+  } catch (error) {
+    console.error("Add medication request failed:", error);
+
+    formMessage.textContent =
+      "Unable to add medication right now. Please try again.";
   }
 }
+
 
 let editMedicationForm = document.querySelector("#editMedicationForm");
 
@@ -62,11 +129,10 @@ async function updateMedication(event) {
 
   let medicationData = {
     medication_name:
-      document.querySelector("#editMedicationName").value,
+      document.querySelector("#editMedicationName").value.trim(),
 
     dosing_instructions:
-      document.querySelector("#editDosingInstructions").value,
-
+      document.querySelector("#editDosingInstructions").value.trim(),
     frequency:
       document.querySelector("#editFrequency").value,
 
@@ -77,8 +143,43 @@ async function updateMedication(event) {
       document.querySelector("#editStartDate").value,
 
     notes:
-      document.querySelector("#editNotes").value
+      document.querySelector("#editNotes").value.trim()
   };
+
+      const formMessage =
+      document.querySelector("#editFormMessage");
+
+    formMessage.textContent = "";
+
+    if (!medicationData.medication_name) {
+      formMessage.textContent =
+        "Medication name cannot be empty.";
+      return;
+    }
+
+    if (!medicationData.dosing_instructions) {
+      formMessage.textContent =
+        "Dosing instructions cannot be empty.";
+      return;
+    }
+
+    if (!medicationData.frequency) {
+      formMessage.textContent =
+        "Please select a frequency.";
+      return;
+    }
+
+    if (!medicationData.scheduled_time) {
+      formMessage.textContent =
+        "Please enter a scheduled time.";
+      return;
+    }
+
+    if (medicationData.notes.length > 500) {
+      formMessage.textContent =
+        "Notes cannot exceed 500 characters.";
+      return;
+    }
 
   let response = await fetch(`/api/medications/${medicationId}`,
     {
@@ -166,3 +267,183 @@ if (medicationViewSelect) {
     applyMedicationView(selectedView);
   });
 }
+
+const showAddPharmacyButton =
+  document.querySelector("#showAddPharmacyButton");
+
+const pharmacyForm =
+  document.querySelector("#pharmacyForm");
+
+const pharmacyIdInput =
+  document.querySelector("#pharmacyId");
+
+const pharmacyNameInput =
+  document.querySelector("#pharmacyName");
+
+const pharmacyPhoneInput =
+  document.querySelector("#pharmacyPhone");
+
+const pharmacyAddressInput =
+  document.querySelector("#pharmacyAddress");
+
+const pharmacyNotesInput =
+  document.querySelector("#pharmacyNotes");
+
+const pharmacyMessage =
+  document.querySelector("#pharmacyMessage");
+
+const savePharmacyButton =
+  document.querySelector("#savePharmacyButton");
+
+const cancelPharmacyButton =
+  document.querySelector("#cancelPharmacyButton");
+
+if (showAddPharmacyButton && pharmacyForm) {
+  showAddPharmacyButton.addEventListener("click", () => {
+    pharmacyIdInput.value = "";
+    pharmacyNameInput.value = "";
+    pharmacyPhoneInput.value = "";
+    pharmacyAddressInput.value = "";
+    pharmacyNotesInput.value = "";
+
+    savePharmacyButton.textContent = "Add Pharmacy";
+    pharmacyMessage.textContent = "";
+    pharmacyForm.hidden = false;
+
+    pharmacyNameInput.focus();
+  });
+}
+
+if (cancelPharmacyButton) {
+  cancelPharmacyButton.addEventListener("click", () => {
+    pharmacyForm.hidden = true;
+    pharmacyMessage.textContent = "";
+  });
+}
+
+document.querySelectorAll(".editPharmacyButton")
+  .forEach((button) => {
+    button.addEventListener("click", () => {
+      const card = button.closest(".pharmacy-card");
+
+      pharmacyIdInput.value = card.dataset.id;
+      pharmacyNameInput.value = card.dataset.name;
+      pharmacyPhoneInput.value = card.dataset.phone;
+      pharmacyAddressInput.value = card.dataset.address;
+      pharmacyNotesInput.value = card.dataset.notes;
+
+      savePharmacyButton.textContent = "Update Pharmacy";
+      pharmacyMessage.textContent = "";
+      pharmacyForm.hidden = false;
+
+      pharmacyNameInput.focus();
+    });
+  });
+
+if (pharmacyForm) {
+  pharmacyForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const pharmacyId = pharmacyIdInput.value;
+
+    const pharmacyData = {
+      user_id: 1,
+      pharmacy_name: pharmacyNameInput.value.trim(),
+      phone: pharmacyPhoneInput.value.trim(),
+      address: pharmacyAddressInput.value.trim(),
+      notes: pharmacyNotesInput.value.trim()
+    };
+
+    pharmacyMessage.textContent = "";
+
+    if (!pharmacyData.pharmacy_name) {
+      pharmacyMessage.textContent =
+        "Pharmacy name cannot be empty.";
+
+      pharmacyNameInput.focus();
+      return;
+    }
+
+    const url = pharmacyId
+      ? `/api/pharmacies/${pharmacyId}`
+      : "/api/pharmacies";
+
+    const method = pharmacyId ? "PUT" : "POST";
+
+    try {
+      const response = await fetch(url, {
+        method,
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(pharmacyData)
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        pharmacyMessage.textContent =
+          data.message || "Unable to save pharmacy.";
+        return;
+      }
+
+      pharmacyMessage.textContent = data.message;
+
+      setTimeout(() => {
+        window.location.reload();
+      }, 700);
+
+    } catch (error) {
+      console.error("Pharmacy save request failed:", error);
+
+      pharmacyMessage.textContent =
+        "Unable to save pharmacy right now.";
+    }
+  });
+}
+
+document.querySelectorAll(".deletePharmacyButton")
+  .forEach((button) => {
+    button.addEventListener("click", async () => {
+      const card = button.closest(".pharmacy-card");
+      const pharmacyId = card.dataset.id;
+      const pharmacyName = card.dataset.name;
+
+      const confirmed = confirm(
+        `Delete ${pharmacyName}?`
+      );
+
+      if (!confirmed) {
+        return;
+      }
+
+      try {
+        const response = await fetch(
+          `/api/pharmacies/${pharmacyId}`,
+          {
+            method: "DELETE"
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || !data.success) {
+          pharmacyMessage.textContent =
+            data.message || "Unable to delete pharmacy.";
+          return;
+        }
+
+        pharmacyMessage.textContent = data.message;
+
+        setTimeout(() => {
+          window.location.reload();
+        }, 700);
+
+      } catch (error) {
+        console.error("Pharmacy delete request failed:", error);
+
+        pharmacyMessage.textContent =
+          "Unable to delete pharmacy right now.";
+      }
+    });
+  });
