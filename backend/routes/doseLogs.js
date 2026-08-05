@@ -15,11 +15,12 @@ router.get("/", async (req, res) => {
         dl.status,
         dl.time_taken,
         dl.notes
-      FROM dose_logs dl
-      JOIN medications m
+        FROM dose_logs dl
+        JOIN medications m
         ON dl.medication_id = m.medication_id
-      ORDER BY dl.scheduled_date DESC
-    `);
+        WHERE dl.user_id = ?
+        ORDER BY dl.scheduled_date DESC
+    `, [req.session.user_id]);
 
     res.json({
       success: true,
@@ -57,8 +58,9 @@ router.get("/:id", async (req, res) => {
         JOIN medications m
           ON dl.medication_id = m.medication_id
         WHERE dl.dose_log_id = ?
+            AND dl.user_id = ?
       `,
-      [id]
+      [id, req.session.user_id]
     );
 
     if (rows.length === 0) {
@@ -87,20 +89,21 @@ router.get("/:id", async (req, res) => {
 router.post("/", async (req, res) => {
   try {
     const {
-      user_id,
-      medication_id,
-      scheduled_date,
-      status,
-      time_taken,
-      notes
+    medication_id,
+    scheduled_date,
+    status,
+    time_taken,
+    notes
     } = req.body;
 
-    if (!user_id || !medication_id || !scheduled_date || !status) {
-      return res.status(400).json({
+    const userId = req.session.user_id;
+
+    if (!medication_id || !scheduled_date || !status) {
+    return res.status(400).json({
         success: false,
         message:
-          "User ID, medication ID, scheduled date, and status are required"
-      });
+        "Medication ID, scheduled date, and status are required"
+    });
     }
 
     const allowedStatuses = ["pending", "taken", "missed"];
@@ -112,26 +115,43 @@ router.post("/", async (req, res) => {
       });
     }
 
+    const [ownership] = await pool.query(
+        `
+            SELECT medication_id
+            FROM user_medications
+            WHERE user_id = ?
+            AND medication_id = ?
+        `,
+        [userId, medication_id]
+        );
+
+        if (ownership.length === 0) {
+        return res.status(404).json({
+            success: false,
+            message: "Medication not found."
+        });
+        }
+
     const [result] = await pool.query(
       `
         INSERT INTO dose_logs (
-          user_id,
-          medication_id,
-          scheduled_date,
-          status,
-          time_taken,
-          notes
+            user_id,
+            medication_id,
+            scheduled_date,
+            status,
+            time_taken,
+            notes
         )
         VALUES (?, ?, ?, ?, ?, ?)
       `,
-      [
-        user_id,
+        [
+        userId,
         medication_id,
         scheduled_date,
         status,
         time_taken || null,
-        notes || null
-      ]
+        notes || null,
+        ]
     );
 
     const [rows] = await pool.query(
@@ -147,10 +167,11 @@ router.post("/", async (req, res) => {
           dl.notes
         FROM dose_logs dl
         JOIN medications m
-          ON dl.medication_id = m.medication_id
-        WHERE dl.dose_log_id = ?
+        ON dl.medication_id = m.medication_id
+        WHERE dl.user_id = ?
+        ORDER BY dl.scheduled_date DESC
       `,
-      [result.insertId]
+      [req.session.user_id]
     );
 
     res.status(201).json({
@@ -173,9 +194,9 @@ router.post("/", async (req, res) => {
 router.put("/:id", async (req, res) => {
   try {
     const { id } = req.params;
+    const userId = req.session.user_id;
 
     const {
-      user_id,
       medication_id,
       scheduled_date,
       status,
@@ -183,12 +204,29 @@ router.put("/:id", async (req, res) => {
       notes
     } = req.body;
 
-    if (!user_id || !medication_id || !scheduled_date || !status) {
+    if (!medication_id || !scheduled_date || !status) {
       return res.status(400).json({
         success: false,
         message:
-          "User ID, medication ID, scheduled date, and status are required"
+          "Medication ID, scheduled date, and status are required"
       });
+    }
+
+    const [ownership] = await pool.query(
+    `
+        SELECT medication_id
+        FROM user_medications
+        WHERE user_id = ?
+        AND medication_id = ?
+    `,
+    [userId, medication_id]
+    );
+
+    if (ownership.length === 0) {
+    return res.status(404).json({
+        success: false,
+        message: "Medication not found."
+    });
     }
 
     const allowedStatuses = ["pending", "taken", "missed"];
@@ -211,15 +249,17 @@ router.put("/:id", async (req, res) => {
           time_taken = ?,
           notes = ?
         WHERE dose_log_id = ?
+            AND user_id = ?
       `,
       [
-        user_id,
+        userId,
         medication_id,
         scheduled_date,
         status,
         time_taken || null,
         notes || null,
-        id
+        id,
+        userId
       ]
     );
 
@@ -245,8 +285,9 @@ router.put("/:id", async (req, res) => {
         JOIN medications m
           ON dl.medication_id = m.medication_id
         WHERE dl.dose_log_id = ?
+            AND dl.user_id = ?
       `,
-      [id]
+      [id, userId]
     );
 
     res.json({
@@ -271,8 +312,8 @@ router.delete("/:id", async (req, res) => {
     const { id } = req.params;
 
     const [result] = await pool.query(
-      "DELETE FROM dose_logs WHERE dose_log_id = ?",
-      [id]
+      "DELETE FROM dose_logs WHERE dose_log_id = ?  AND user_id = ?",
+      [id, req.session.user_id]
     );
 
     if (result.affectedRows === 0) {
