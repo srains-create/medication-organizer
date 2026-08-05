@@ -447,3 +447,77 @@ document.querySelectorAll(".deletePharmacyButton")
       }
     });
   });
+
+// create taken or missed dose records
+const doseStatusButtons = document.querySelectorAll(".doseStatusButton");
+
+doseStatusButtons.forEach(function(button) {
+  button.addEventListener("click",createDoselog);
+});
+
+async function createDoselog(event) {
+  const selectedButton = event.currentTarget;
+  const medicationCard = selectedButton.closest(".medication-card");
+
+  const doseMessage = medicationCard.querySelector(".doseMessage");
+  
+  const medicationId = selectedButton.dataset.medicationId;
+  const status = selectedButton.dataset.status;
+
+  const medicationName = selectedButton.dataset.medicationName;
+
+  const confirmed = confirm(`Mark ${medicationName} as ${status}?`);
+  
+  if (!confirmed) {
+    return;
+  }
+  const now = new Date();
+  const scheduledDate = now.toLocaleDateString("en-CA");
+  const timeTaken = status === "taken" ? now.toTimeString().slice(0, 8) : null;
+
+  const doseData = {
+    user_id: 1,
+    medication_id: Number(medicationId),
+    status: status,
+    scheduled_date: scheduledDate,
+    time_taken: timeTaken,
+    notes: status === "taken" ? "Dose taken on time." : "Dose missed."
+  };
+
+  const cardButtons = medicationCard.querySelectorAll(".doseStatusButton");
+  cardButtons.forEach(function(button) {
+    button.disabled = true;
+  });
+
+  doseMessage.textContent = "Saving dose record...";
+
+  try {
+    const response = await fetch("/api/dose-logs", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(doseData)
+    });
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      doseMessage.textContent =
+        data.message || "Unable to save dose record.";
+      return;
+    }
+
+    doseMessage.textContent =
+      `${medicationName} marked as ${status} successfully.`;
+  } catch (error) {
+    console.error("Create dose log request failed:", error);
+    doseMessage.textContent =
+      "Unable to save dose record right now. Please try again.";
+  }
+  finally {
+    cardButtons.forEach(function(button) {
+      button.disabled = false;
+    });
+  }
+}
