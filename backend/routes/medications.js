@@ -161,6 +161,15 @@ router.post("/", async (req, res) => {
 
   const medication = validation.medication;
 
+  const userId = req.session.user_id;
+
+  if (!userId) {
+    return res.status(401).json({
+      success: false,
+      message: "Please log in before adding a medication"
+    });
+  }
+
   try {
     const sql = `
       INSERT INTO medications (
@@ -184,6 +193,19 @@ router.post("/", async (req, res) => {
     ];
 
     const [result] = await pool.query(sql, values);
+
+    const userMedicationSql = `
+      INSERT INTO user_medications (
+        user_id,
+        medication_id
+      )
+      VALUES (?, ?)
+    `;
+
+    await pool.query(userMedicationSql, [
+      userId,
+      result.insertId
+    ]);
 
     const [rows] = await pool.query(
       "SELECT * FROM medications WHERE medication_id = ?",

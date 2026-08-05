@@ -14,16 +14,11 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.set("view engine", "ejs");
+
 app.use(express.static("public"));
 app.use(express.urlencoded({ extended: true }));
-
 app.use(cors());
 app.use(express.json());
-
-app.use("/api/medications", medicationRoutes);
-app.use("/api/pharmacies", pharmacyRoutes);
-app.use("/api/dose-logs", doseLogRoutes);
-
 
 // for signup
 const bcrypt = require('bcrypt');
@@ -46,14 +41,24 @@ app.use(session({
 
 // middleware
 // runs on every req, every page can access session info
+// app.use((req, res, next) => {
+//   res.locals.session = req.session;
+//   next();
+// })
+
+// Makes session information available in every EJS page
 app.use((req, res, next) => {
   res.locals.session = req.session;
   next();
-})
+});
+
+app.use("/api/medications", medicationRoutes);
+app.use("/api/pharmacies", pharmacyRoutes);
+app.use("/api/dose-logs", doseLogRoutes);
 
 function isAuthenticated(req, res, next) {
   if (!req.session.authenticated) {
-    res.redirect('login');
+    res.redirect('/login');
     return;
   } else {
     next();
@@ -61,20 +66,50 @@ function isAuthenticated(req, res, next) {
 }
 
 // medications route (root route)
+// app.get("/", isAuthenticated, async (req, res) => {
+//   try {
+//     const [medications] = await pool.query(`
+//       SELECT *, DATE_FORMAT(start_date, '%Y-%m-%d') AS start_date
+//       FROM medications
+//       ORDER BY scheduled_time
+//     `);
+
+//     res.render("medications", { medications });
+
+//   } catch (error) {
+//     console.error("Medication list integration error:", error);
+
+//     res.status(500).send("Unable to load medications" + error);
+//   }
+// });
+
+// Displays medications belonging to the logged in user
 app.get("/", isAuthenticated, async (req, res) => {
   try {
-    const [medications] = await pool.query(`
-      SELECT *, DATE_FORMAT(start_date, '%Y-%m-%d') AS start_date
-      FROM medications
-      ORDER BY scheduled_time
-    `);
+    const userId = req.session.user_id;
+
+    const sql = `
+      SELECT
+        m.medication_id,
+        m.medication_name,
+        m.dosing_instructions,
+        m.frequency,
+        m.scheduled_time,
+        DATE_FORMAT(m.start_date, '%Y-%m-%d') AS start_date,
+        m.notes
+      FROM medications m
+      JOIN user_medications um
+        ON m.medication_id = um.medication_id
+      WHERE um.user_id = ?
+      ORDER BY m.scheduled_time
+    `;
+
+    const [medications] = await pool.query(sql, [userId]);
 
     res.render("medications", { medications });
-
   } catch (error) {
     console.error("Medication list integration error:", error);
-
-    res.status(500).send("Unable to load medications" + error);
+    res.status(500).send("Unable to load medications");
   }
 });
 
@@ -158,11 +193,8 @@ async function log_user_in(req, res, username, password) {
 
 app.get("/logout", isAuthenticated, (req, res) => {
   req.session.destroy();
-  res.redirect("login");
+  res.redirect("/login");
 })
-
-
-
 
 // dose log route
 app.get("/dose_history", isAuthenticated, async (req, res) => {
