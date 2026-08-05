@@ -20,11 +20,6 @@ app.use(express.urlencoded({ extended: true }));
 app.use(cors());
 app.use(express.json());
 
-app.use("/api/medications", isAuthenticated, medicationRoutes);
-app.use("/api/pharmacies", isAuthenticated, pharmacyRoutes);
-app.use("/api/dose-logs", isAuthenticated, doseLogRoutes);
-
-
 // for signup
 const bcrypt = require('bcrypt');
 const saltRounds = 10;
@@ -52,13 +47,16 @@ app.use((req, res, next) => {
 })
 
 function isAuthenticated(req, res, next) {
-  if (!req.session.authenticated) {
-    res.redirect('login');
-    return;
-  } else {
-    next();
+  if (!req.session || !req.session.authenticated) {
+    return res.redirect("/login");
   }
+
+  next();
 }
+
+app.use("/api/medications", isAuthenticated, medicationRoutes);
+app.use("/api/pharmacies", isAuthenticated, pharmacyRoutes);
+app.use("/api/dose-logs", isAuthenticated, doseLogRoutes);
 
 // medications route (root route)
 app.get("/", isAuthenticated, async (req, res) => {
@@ -270,18 +268,24 @@ app.get("/medication/edit", isAuthenticated, async (req, res) => {
 
     const sql = `
       SELECT
-        medication_id,
-        medication_name,
-        dosing_instructions,
-        frequency,
-        scheduled_time,
-        DATE_FORMAT(start_date, '%Y-%m-%d') AS start_date,
-        notes
-      FROM medications
-      WHERE medication_id = ?
+        m.medication_id,
+        m.medication_name,
+        m.dosing_instructions,
+        m.frequency,
+        m.scheduled_time,
+        DATE_FORMAT(m.start_date, '%Y-%m-%d') AS start_date,
+        m.notes
+      FROM medications m
+      JOIN user_medications um
+        ON m.medication_id = um.medication_id
+      WHERE m.medication_id = ?
+        AND um.user_id = ?
     `;
 
-    const [rows] = await pool.query(sql, [medicationId]);
+    const [rows] = await pool.query(sql, [
+      medicationId,
+      req.session.user_id
+    ]);
 
     if (rows.length === 0) {
       return res.status(404).send("Medication not found");

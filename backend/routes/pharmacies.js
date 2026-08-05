@@ -59,17 +59,18 @@ router.get("/:id", async (req, res) => {
 router.post("/", async (req, res) => {
   try {
     const {
-      user_id,
       pharmacy_name,
       phone,
       address,
       notes
     } = req.body;
 
-    if (!user_id || !pharmacy_name) {
+    const userId = req.session.user_id;
+
+    if (!pharmacy_name || !pharmacy_name.trim()) {
       return res.status(400).json({
         success: false,
-        message: "User ID and pharmacy name are required"
+        message: "Pharmacy name is required."
       });
     }
 
@@ -85,18 +86,23 @@ router.post("/", async (req, res) => {
     `;
 
     const values = [
-      user_id,
-      pharmacy_name,
-      phone || null,
-      address || null,
-      notes || null
+      userId,
+      pharmacy_name.trim(),
+      phone?.trim() || null,
+      address?.trim() || null,
+      notes?.trim() || null
     ];
 
     const [result] = await pool.query(sql, values);
 
     const [rows] = await pool.query(
-      "SELECT * FROM pharmacies WHERE pharmacy_id = ?",
-      [result.insertId]
+      `
+        SELECT *
+        FROM pharmacies
+        WHERE pharmacy_id = ?
+          AND user_id = ?
+      `,
+      [result.insertId, userId]
     );
 
     res.status(201).json({
@@ -104,13 +110,13 @@ router.post("/", async (req, res) => {
       message: "Pharmacy created successfully",
       data: rows[0]
     });
+
   } catch (error) {
     console.error("Create pharmacy error:", error);
 
     res.status(500).json({
       success: false,
-      message: "Unable to create pharmacy",
-      error: error.message
+      message: "Unable to create pharmacy"
     });
   }
 });
@@ -119,33 +125,40 @@ router.post("/", async (req, res) => {
 router.put("/:id", async (req, res) => {
   try {
     const { id } = req.params;
+    const userId = req.session.user_id;
 
     const {
-      user_id,
       pharmacy_name,
       phone,
       address,
       notes
     } = req.body;
 
+    if (!pharmacy_name || !pharmacy_name.trim()) {
+      return res.status(400).json({
+        success: false,
+        message: "Pharmacy name is required."
+      });
+    }
+
     const sql = `
       UPDATE pharmacies
       SET
-        user_id = ?,
         pharmacy_name = ?,
         phone = ?,
         address = ?,
         notes = ?
       WHERE pharmacy_id = ?
+        AND user_id = ?
     `;
 
     const values = [
-      user_id,
-      pharmacy_name,
-      phone,
-      address,
-      notes,
-      id
+      pharmacy_name.trim(),
+      phone?.trim() || null,
+      address?.trim() || null,
+      notes?.trim() || null,
+      id,
+      userId
     ];
 
     const [result] = await pool.query(sql, values);
@@ -153,13 +166,18 @@ router.put("/:id", async (req, res) => {
     if (result.affectedRows === 0) {
       return res.status(404).json({
         success: false,
-        message: "Pharmacy not found"
+        message: "Pharmacy not found."
       });
     }
 
     const [rows] = await pool.query(
-      "SELECT * FROM pharmacies WHERE pharmacy_id = ?",
-      [id]
+      `
+        SELECT *
+        FROM pharmacies
+        WHERE pharmacy_id = ?
+          AND user_id = ?
+      `,
+      [id, userId]
     );
 
     res.json({
@@ -167,13 +185,13 @@ router.put("/:id", async (req, res) => {
       message: "Pharmacy updated successfully",
       data: rows[0]
     });
+
   } catch (error) {
     console.error("Update pharmacy error:", error);
 
     res.status(500).json({
       success: false,
-      message: "Unable to update pharmacy",
-      error: error.message
+      message: "Unable to update pharmacy"
     });
   }
 });
@@ -184,8 +202,12 @@ router.delete("/:id", async (req, res) => {
     const { id } = req.params;
 
     const [result] = await pool.query(
-      "DELETE FROM pharmacies WHERE pharmacy_id = ?",
-      [id]
+    `
+        DELETE FROM pharmacies
+        WHERE pharmacy_id = ?
+        AND user_id = ?
+    `,
+    [id, req.session.user_id]
     );
 
     if (result.affectedRows === 0) {

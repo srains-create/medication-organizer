@@ -347,7 +347,6 @@ if (pharmacyForm) {
     const pharmacyId = pharmacyIdInput.value;
 
     const pharmacyData = {
-      user_id: 1,
       pharmacy_name: pharmacyNameInput.value.trim(),
       phone: pharmacyPhoneInput.value.trim(),
       address: pharmacyAddressInput.value.trim(),
@@ -476,7 +475,6 @@ async function createDoselog(event) {
   const timeTaken = status === "taken" ? now.toTimeString().slice(0, 8) : null;
 
   const doseData = {
-    user_id: 1,
     medication_id: Number(medicationId),
     status: status,
     scheduled_date: scheduledDate,
