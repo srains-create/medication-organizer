@@ -1,12 +1,7 @@
-app.set('trust proxy', 1);
-app.use(session({
-  secret:'keyboard cat',
-  resave: false,
-  saveUninitialized: true
-}))
 
 const express = require("express");
 const cors = require("cors");
+const session = require("express-session");
 const pool = require("./config/db");
 
 const medicationRoutes = require("./routes/medications");
@@ -34,7 +29,14 @@ app.use("/api/dose-logs", doseLogRoutes);
 const bcrypt = require('bcrypt');
 const saltRounds = 10;
 
-import session from 'express-session';
+// session 
+app.set('trust proxy', 1);
+app.use(session({
+  secret:'keyboard cat',
+  resave: false,
+  saveUninitialized: true
+}));
+
 
 // app.get("/", (req, res) => {
 //   res.json({
@@ -44,7 +46,7 @@ import session from 'express-session';
 
 
 // medications route (root route)
-app.get("/", async (req, res) => {
+app.get("/", isAuthenticated, async (req, res) => {
   try {
     const [medications] = await pool.query(`
       SELECT *, DATE_FORMAT(start_date, '%Y-%m-%d') AS start_date
@@ -126,6 +128,7 @@ app.post("/login", async (req, res) => {
 
   if (match) {
     req.session.authenticated = true;
+    req.session.user_id = account[0].user_id;
     res.redirect('/');
   } else {
     res.render('login', { login_error: "Incorrect password"});
@@ -133,9 +136,18 @@ app.post("/login", async (req, res) => {
   }
 });
 
+// middleware
+function isAuthenticated(req, res, next){
+  if (!req.session.authenticated) {
+    res.redirect('login');
+  } else {
+    next();
+  }
+}
+
 
 // dose log route
-app.get("/dose_history", async (req, res) => {
+app.get("/dose_history", isAuthenticated, async (req, res) => {
   try {
     const [doseLogs] = await pool.query(`
       SELECT
@@ -162,7 +174,7 @@ app.get("/dose_history", async (req, res) => {
 });
 
 // preferred pharmacies route
-app.get("/pharmacies", async (req, res) => {
+app.get("/pharmacies", isAuthenticated, async (req, res) => {
   try {
     const [pharmacies] = await pool.query(`
       SELECT *
@@ -179,7 +191,7 @@ app.get("/pharmacies", async (req, res) => {
 });
 
 
-app.get("/api/database-test", async (req, res) => {
+app.get("/api/database-test", isAuthenticated, async (req, res) => {
   try {
     const [rows] = await pool.query("SELECT 1 AS connected");
 
@@ -199,11 +211,11 @@ app.get("/api/database-test", async (req, res) => {
   }
 });
 
-app.get("/medication/new", (req, res) => {
+app.get("/medication/new", isAuthenticated, (req, res) => {
   res.render("newMedication");
 });
 
-app.get("/medication/edit", async (req, res) => {
+app.get("/medication/edit", isAuthenticated, async (req, res) => {
   try {
     const medicationId = req.query.medicationId;
 
