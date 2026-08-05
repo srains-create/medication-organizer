@@ -1,99 +1,96 @@
 <%- include("partials/header.ejs") %>
 
-<body>
+  <body>
 
-<%- include("partials/nav.ejs") %>
+    <%- include("partials/nav.ejs") %>
 
-  <main>
+      <main>
 
-    <section id="medications">
-      <h2>Medications</h2>
+        <section id="medications">
+          <h2>Medications</h2>
 
-      <div class="view-preference">
-        <label for="medicationView">Medication View:</label>
-        <select id="medicationView">
-          <option value="expanded">Expanded</option>
-          <option value="compact">Compact</option>
-        </select>
-      </div>
-
-      <a href="/medication/new" class="bg-accent small">Add Medication</a>
-
-      <% if (medications.length == 0) { %>
-
-        <p>No medications found.</p>
-
-      <% } else { %>
-
-        <% for (let i = 0; i < medications.length; i++) { %>
-
-          <div class="card medication-card bg-accent">
-            <h3><%= medications[i].medication_name %></h3>
-
-            <p>
-              <strong>Instructions:</strong>
-              <%= medications[i].dosing_instructions %>
-            </p>
-
-            <p>
-              <strong>Frequency:</strong>
-              <%= medications[i].frequency %>
-            </p>
-
-            <p>
-              <strong>Scheduled Time:</strong>
-              <%= medications[i].scheduled_time %>
-            </p>
-
-            <p>
-              <strong>Start Date:</strong>
-              <%= medications[i].start_date %>
-            </p>
-
-            <p>
-              <strong>Notes:</strong>
-              <%= medications[i].notes || "No notes" %>
-            </p>
-
-            <div class="medication-actions">
-              <button
-              type="button"
-              class="doseStatusButton taken-button"
-              data-medication-id="<%= medications[i].medication_id %>"
-              data-medication-name="<%= medications[i].medication_name %>"
-              data-status="taken">
-              Mark as Taken
-            </button>
-
-            <button
-              type="button"
-              class="doseStatusButton missed-button"
-              data-medication-id="<%= medications[i].medication_id %>"
-              data-medication-name="<%= medications[i].medication_name %>"
-              data-status="missed">
-              Mark as Missed
-            </button>
-
-            <a href="/medication/edit?medicationId=<%= medications[i].medication_id %>" class="small accent2">
-                Edit Medication
-              </a>
-              <button type="button" class="deleteMedicationButton accent2"
-                data-medication-id="<%= medications[i].medication_id %>">
-                Delete Medication
-              </button>
-          </div>
-          <p class="doseMessage" aria-live="polite"></p>
-
+          <div class="view-preference">
+            <label for="medicationView">Medication View:</label>
+            <select id="medicationView">
+              <option value="expanded">Expanded</option>
+              <option value="compact">Compact</option>
+            </select>
           </div>
 
-        <% } %>
+          <a href="/medication/new" class="bg-accent small">Add Medication</a>
 
-      <% } %>
-    </section>
+          <% if (medications.length==0) { %>
 
-  </main>
+            <p>No medications found.</p>
 
-  <%- include("partials/footer.ejs") %>
-</body>
+            <% } else { %>
 
-</html>
+              <% for (let i=0; i < medications.length; i++) { %>
+
+                <div class="card medication-card bg-accent">
+                  <h3>
+                    <%= medications[i].medication_name %>
+                  </h3>
+
+                  <p>
+                    <strong>Instructions:</strong>
+                    <%= medications[i].dosing_instructions %>
+                  </p>
+
+                  <p>
+                    <strong>Frequency:</strong>
+                    <%= medications[i].frequency %>
+                  </p>
+
+                  <p>
+                    <strong>Scheduled Time:</strong>
+                    <%= medications[i].scheduled_time %>
+                  </p>
+
+                  <p>
+                    <strong>Start Date:</strong>
+                    <%= medications[i].start_date %>
+                  </p>
+
+                  <p>
+                    <strong>Notes:</strong>
+                    <%= medications[i].notes || "No notes" %>
+                  </p>
+
+                  <div class="medication-actions crud-btn-wrapper">
+                    <button type="button" class="doseStatusButton taken-button"
+                      data-medication-id="<%= medications[i].medication_id %>"
+                      data-medication-name="<%= medications[i].medication_name %>" data-status="taken">
+                      Mark as Taken
+                    </button>
+
+                    
+                    <button type="button" class="doseStatusButton missed-button"
+                      data-medication-id="<%= medications[i].medication_id %>"
+                      data-medication-name="<%= medications[i].medication_name %>" data-status="missed">
+                      Mark as Missed
+                    </button>
+
+                    <a href="/medication/edit?medicationId=<%= medications[i].medication_id %>" class="small accent2">
+                      Edit
+                    </a>
+                    <button type="button" class="deleteMedicationButton accent2"
+                      data-medication-id="<%= medications[i].medication_id %>">
+                      Delete
+                    </button>
+                    </div>
+                    <p class="doseMessage" aria-live="polite"></p>
+
+                  </div>
+
+                  <% } %>
+
+                    <% } %>
+        </section>
+
+      </main>
+
+      <%- include("partials/footer.ejs") %>
+  </body>
+
+  </html>
