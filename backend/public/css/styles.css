@@ -28,6 +28,7 @@
     z-index: 1;
 }
 
+/* grid body */
 body {
     font-family: var(--quicksand);
     display: grid;
@@ -38,6 +39,34 @@ body {
     margin: 0;
     color: var(--main-font);
  }
+
+ /* non grid  (for login/signup) */
+ .signup, .login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--accent);
+ }
+ .signup-form {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    border-radius: 0.4rem;
+    border: 2px solid var(--accent);
+    background-color: var(--background);
+    box-shadow: var(--drop-shadow);
+    gap: 5px;
+ }
+ .signup-form > input {
+    background-color: var(--background);
+    padding: 0.6rem;
+    font-size: 1rem;
+ }
+ #signup-btn {
+    margin-top: 1rem;
+ }
+
+
 
 /* sidebar */
  nav {
@@ -58,7 +87,7 @@ body {
 
 /* main content */
  main {
-    padding: 1.8rem 3rem;
+    padding: 1.8rem 2rem;
     background-color: var(--background);
  }
 
@@ -93,9 +122,10 @@ textarea:focus{
     border-radius: 0.2rem;
  }
 
- a:hover {
+ a:hover, button:hover {
     background-color: var(--shadow);
     transition: 0.3s;
+    cursor: pointer; /* a has this by default, this is for button */
  }
 
  .small {
@@ -118,6 +148,7 @@ textarea:focus{
     padding: 0.4rem;
     margin: 0;
  }
+
 
 /* the sections in meds, pharms, dose logs */
 
