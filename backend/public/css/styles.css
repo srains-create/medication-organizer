@@ -18,6 +18,7 @@
     --quicksand: Quicksand, 'Courier New', Courier, monospace;
 
     --nav-width: 17rem;
+    --btn-link-padding: 0.4rem 0.6rem;
 }
 
 .warning {
@@ -184,7 +185,7 @@ textarea:focus{
 
 /* make links look like buttons */
  a, a:visited {
-    padding: 0.4rem;
+    padding: var(--btn-link-padding);
     color: var(--main-font);
     text-decoration: none;
     font-size: 1.5rem;
@@ -214,7 +215,7 @@ textarea:focus{
     border-radius: 0.2rem;
     background-color: var(--accent);
     font-size: 1.2rem;
-    padding: 0.4rem;
+    padding: var(--btn-link-padding);
     margin: 0;
  }
 
@@ -240,6 +241,7 @@ h3 {
     margin-top: 1rem;
     display: flex;
     gap: 0.5rem;
+    justify-content: flex-end;
 }
 
 

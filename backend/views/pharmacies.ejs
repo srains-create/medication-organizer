@@ -1,116 +1,94 @@
 <%- include("partials/header.ejs") %>
 
-<body>
-  <%- include("partials/nav.ejs") %>
+  <body>
+    <%- include("partials/nav.ejs") %>
 
-  <main>
-    <section id="pharmacies">
-      <h2>Preferred Pharmacies</h2>
+      <main>
+        <section id="pharmacies">
+          <h2>Preferred Pharmacies</h2>
 
-      <button id="showAddPharmacyButton" type="button">
-        Add Pharmacy
-      </button>
+          <button id="showAddPharmacyButton" type="button">
+            Add Pharmacy
+          </button>
 
-      <p id="pharmacyMessage"></p>
+          <p id="pharmacyMessage"></p>
 
-      <form id="pharmacyForm" hidden>
-        <input type="hidden" id="pharmacyId">
+          <form id="pharmacyForm" hidden>
+            <input type="hidden" id="pharmacyId">
 
-        <label for="pharmacyName">Pharmacy Name:</label>
-        <input
-          type="text"
-          id="pharmacyName"
-          maxlength="150"
-          required
-        >
+            <label for="pharmacyName">Pharmacy Name:</label>
+            <input type="text" id="pharmacyName" maxlength="150" required>
 
-        <br><br>
+            <br><br>
 
-        <label for="pharmacyPhone">Phone:</label>
-        <input
-          type="tel"
-          id="pharmacyPhone"
-          maxlength="30"
-        >
+            <label for="pharmacyPhone">Phone:</label>
+            <input type="tel" id="pharmacyPhone" maxlength="30">
 
-        <br><br>
+            <br><br>
 
-        <label for="pharmacyAddress">Address:</label>
-        <input
-          type="text"
-          id="pharmacyAddress"
-          maxlength="255"
-        >
+            <label for="pharmacyAddress">Address:</label>
+            <input type="text" id="pharmacyAddress" maxlength="255">
 
-        <br><br>
+            <br><br>
 
-        <label for="pharmacyNotes">Notes:</label>
-        <textarea
-          id="pharmacyNotes"
-          maxlength="500"
-        ></textarea>
+            <label for="pharmacyNotes">Notes:</label>
+            <textarea id="pharmacyNotes" maxlength="500"></textarea>
 
-        <br><br>
+            <br><br>
 
-        <button type="submit" id="savePharmacyButton">
-          Save Pharmacy
-        </button>
+            <button type="submit" id="savePharmacyButton">
+              Save Pharmacy
+            </button>
 
-        <button type="button" id="cancelPharmacyButton">
-          Cancel
-        </button>
-      </form>
+            <button type="button" id="cancelPharmacyButton">
+              Cancel
+            </button>
+          </form>
 
-        <% if (pharmacies.length === 0) { %>
-          <p>No pharmacies found.</p>
-        <% } else { %>
-          <% for (let i = 0; i < pharmacies.length; i++) { %>
-            <div
-              class="card bg-accent pharmacy-card"
-              data-id="<%= pharmacies[i].pharmacy_id %>"
-              data-user-id="<%= pharmacies[i].user_id %>"
-              data-name="<%= pharmacies[i].pharmacy_name %>"
-              data-phone="<%= pharmacies[i].phone || "" %>"
-              data-address="<%= pharmacies[i].address || "" %>"
-              data-notes="<%= pharmacies[i].notes || "" %>"
-            >
-              <h3><%= pharmacies[i].pharmacy_name %></h3>
+          <% if (pharmacies.length===0) { %>
+            <p>No pharmacies found.</p>
+            <% } else { %>
+              <% for (let i=0; i < pharmacies.length; i++) { %>
+                <div class="card bg-accent pharmacy-card" data-id="<%= pharmacies[i].pharmacy_id %>"
+                  data-user-id="<%= pharmacies[i].user_id %>" data-name="<%= pharmacies[i].pharmacy_name %>"
+                  data-phone="<%= pharmacies[i].phone || "" %>" data-address="<%= pharmacies[i].address || "" %>"
+                  data-notes="<%= pharmacies[i].notes || "" %>">
+                  <h3>
+                    <%= pharmacies[i].pharmacy_name %>
+                  </h3>
 
-              <p>
-                <strong>Phone:</strong>
-                <%= pharmacies[i].phone || "Not provided" %>
-              </p>
+                  <p>
+                    <strong>Phone:</strong>
+                    <%= pharmacies[i].phone || "Not provided" %>
+                  </p>
 
-              <p>
-                <strong>Address:</strong>
-                <%= pharmacies[i].address || "Not provided" %>
-              </p>
+                  <p>
+                    <strong>Address:</strong>
+                    <%= pharmacies[i].address || "Not provided" %>
+                  </p>
 
-              <p>
-                <strong>Notes:</strong>
-                <%= pharmacies[i].notes || "No notes" %>
-              </p>
+                  <p>
+                    <strong>Notes:</strong>
+                    <%= pharmacies[i].notes || "No notes" %>
+                  </p>
+                  <div class="crud-btn-wrapper">
 
-              <button
-                type="button"
-                class="editPharmacyButton accent2"
-              >
-                Edit
-              </button>
+                    <button type="button" class="editPharmacyButton accent2">
+                      Edit
+                    </button>
 
-              <button
-                type="button"
-                class="deletePharmacyButton accent2"
-              >
-                Delete
-              </button>
-            </div>
-          <% } %>
-        <% } %>
+                    <button type="button" class="deletePharmacyButton accent2">
+                      Delete
+                    </button>
+                  </div>
+                </div>
+                <% } %>
+                  <% } %>
 
-    </section>
-  </main>
+        </section>
+      </main>
 
-  <%- include("partials/footer.ejs") %>
-</body>
-</html>
+      <%- include("partials/footer.ejs") %>
+  </body>
+
+  </html>
