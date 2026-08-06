@@ -22,10 +22,7 @@
               Add Medication
             </a>
 
-            <button
-              type="button"
-              id="showDrugSearchButton"
-              class="small">
+            <button type="button" id="showDrugSearchButton" class="small">
               Search Medications
             </button>
           </div>
@@ -77,7 +74,7 @@
                         Mark as Taken
                       </button>
 
-                      
+
                       <button type="button" class="doseStatusButton missed-button"
                         data-medication-id="<%= medications[i].medication_id %>"
                         data-medication-name="<%= medications[i].medication_name %>" data-status="missed">
@@ -91,88 +88,81 @@
                         data-medication-id="<%= medications[i].medication_id %>">
                         Delete
                       </button>
-                      </div>
-                      <p class="doseMessage" aria-live="polite"></p>
-
                     </div>
+                    <p class="doseMessage" aria-live="polite"></p>
+
+                  </div>
+
+                  <% } %>
 
                     <% } %>
+          </div>
 
-                      <% } %>
-           </div>
+          <section id="drugSearchSection" class="drug-search-section" hidden>
 
-           <section
-              id="drugSearchSection"
-              class="drug-search-section"
-              hidden>
+            <div class="drug-search-heading">
+              <h3>Search Medication Information</h3>
 
-              <div class="drug-search-heading">
-                <h3>Search Medication Information</h3>
+              <button type="button" id="closeDrugSearchButton">
+                Back to Medications
+              </button>
+            </div>
 
-                <button
-                  type="button"
-                  id="closeDrugSearchButton">
-                  Back to Medications
-                </button>
-              </div>
+            <p>
+              Search OpenFDA for general medication information.
+            </p>
+
+            <div class="drug-search-controls">
+              <label for="drugSearchInput">
+                Medication Name:
+              </label>
+
+              <input type="text" id="drugSearchInput" maxlength="150" placeholder="Example: ibuprofen">
+
+              <button type="button" id="drugSearchButton">
+                Search OpenFDA
+              </button>
+            </div>
+
+            <p id="drugSearchMessage" class="api-message" aria-live="polite">
+            </p>
+
+            <article id="drugSearchResult" class="drug-search-result" hidden>
+
+              <h3 id="drugResultName"></h3>
 
               <p>
-                Search OpenFDA for general medication information.
+                <strong>Manufacturer:</strong>
+                <span id="drugResultManufacturer"></span>
               </p>
 
-              <div class="drug-search-controls">
-                <label for="drugSearchInput">
-                  Medication Name:
-                </label>
-
-                <input
-                  type="text"
-                  id="drugSearchInput"
-                  maxlength="150"
-                  placeholder="Example: ibuprofen">
-
-                <button
-                  type="button"
-                  id="drugSearchButton">
-                  Search OpenFDA
-                </button>
+              <div>
+                <strong>Purpose or Indications:</strong>
+                <p id="drugResultPurpose"></p>
               </div>
 
-              <p
-                id="drugSearchMessage"
-                class="api-message"
-                aria-live="polite">
+              <div>
+                <strong>Warnings:</strong>
+                <p id="drugResultWarnings"></p>
+              </div>
+
+              <p class="medical-disclaimer">
+                OpenFDA information is provided for educational and organizational
+                purposes only. It is not medical advice and does not replace guidance
+                from a doctor, pharmacist, or other healthcare professional.
               </p>
+            </article>
+          </section>
+        </section>
 
-              <article
-                id="drugSearchResult"
-                class="drug-search-result"
-                hidden>
+        <section id="dailyQuoteSection" class="daily-quote" aria-label="Daily motivational quote">
+          <blockquote>
+            <p id="dailyQuoteText" aria-live="polite">
+              Loading today's quote...
+            </p>
 
-                <h3 id="drugResultName"></h3>
-
-                <p>
-                  <strong>Manufacturer:</strong>
-                  <span id="drugResultManufacturer"></span>
-                </p>
-
-                <div>
-                  <strong>Purpose or Indications:</strong>
-                  <p id="drugResultPurpose"></p>
-                </div>
-
-                <div>
-                  <strong>Warnings:</strong>
-                  <p id="drugResultWarnings"></p>
-                </div>
-
-                <p class="medical-disclaimer">
-                  OpenFDA information is provided for educational and organizational
-                  purposes only. It is not medical advice and does not replace guidance
-                  from a doctor, pharmacist, or other healthcare professional.
-                </p>
-              </article>
-            </section>
+            <p id="dailyQuoteAuthor"></p>
+          </blockquote>
         </section>
 
       </main>

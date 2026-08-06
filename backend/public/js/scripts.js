@@ -618,3 +618,59 @@ async function searchDrug() {
   }
 
 }
+
+// Daily motivational quote from the Quotable API
+const dailyQuoteText =
+  document.querySelector("#dailyQuoteText");
+
+const dailyQuoteAuthor =
+  document.querySelector("#dailyQuoteAuthor");
+
+if (dailyQuoteText && dailyQuoteAuthor) {
+  loadDailyQuote();
+}
+
+async function loadDailyQuote() {
+  dailyQuoteText.textContent =
+    "Loading today's quote...";
+
+  dailyQuoteAuthor.textContent = "";
+
+  try {
+    const response = await fetch(
+      "https://api.quotable.io/quotes/random?tags=inspirational%7Csuccess%7Cwisdom&maxLength=180"
+    );
+
+    if (!response.ok) {
+      throw new Error("Quote API request failed");
+    }
+
+    const quotes = await response.json();
+
+    if (!Array.isArray(quotes) || quotes.length === 0) {
+      throw new Error("No quote was returned");
+    }
+
+    const quote = quotes[0];
+
+    dailyQuoteText.textContent =
+      `"${quote.content}"`;
+
+    dailyQuoteAuthor.textContent =
+      quote.author
+        ? `By ${quote.author}`
+        : "Author unavailable";
+
+  } catch (error) {
+    console.error(
+      "Daily quote request failed:",
+      error
+    );
+
+    dailyQuoteText.textContent =
+      "\"Small steps every day can lead to meaningful progress.\"";
+
+    dailyQuoteAuthor.textContent =
+      "Medication Organizer";
+  }
+}
