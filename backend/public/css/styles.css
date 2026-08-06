@@ -356,3 +356,37 @@ td {
 .medication-actions button {
     margin: 0;
 }
+
+#medicationForm {
+    width: min(300px, 90%);
+    margin: 0 auto;
+    margin-bottom: 5rem;
+
+}
+
+.center-title {
+    width: min(500px, 90%);
+    margin: 0 auto;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+#drugSearchSection[hidden] {
+    display: none !important;
+}
+
+#savedMedicationsSection {
+    display: contents;
+}
+
+#savedMedicationsSection[hidden],
+#drugSearchSection[hidden] {
+    display: none !important;
+}
+
+.medication-page-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}

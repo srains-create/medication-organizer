@@ -57,13 +57,16 @@ app.use("/api/pharmacies", pharmacyRoutes);
 app.use("/api/dose-logs", doseLogRoutes);
 
 function isAuthenticated(req, res, next) {
-  if (!req.session.authenticated) {
-    res.redirect('/login');
-    return;
-  } else {
-    next();
+  if (!req.session || !req.session.authenticated) {
+    return res.redirect("/login");
   }
+
+  next();
 }
+
+app.use("/api/medications", isAuthenticated, medicationRoutes);
+app.use("/api/pharmacies", isAuthenticated, pharmacyRoutes);
+app.use("/api/dose-logs", isAuthenticated, doseLogRoutes);
 
 // medications route (root route)
 // app.get("/", isAuthenticated, async (req, res) => {
@@ -86,25 +89,30 @@ function isAuthenticated(req, res, next) {
 // Displays medications belonging to the logged in user
 app.get("/", isAuthenticated, async (req, res) => {
   try {
-    const userId = req.session.user_id;
-
-    const sql = `
+    const [medications] = await pool.query(
+      `
       SELECT
-        m.medication_id,
-        m.medication_name,
-        m.dosing_instructions,
-        m.frequency,
-        m.scheduled_time,
-        DATE_FORMAT(m.start_date, '%Y-%m-%d') AS start_date,
-        m.notes
+        m.*,
+        DATE_FORMAT(m.start_date, '%Y-%m-%d') AS start_date
       FROM medications m
       JOIN user_medications um
         ON m.medication_id = um.medication_id
       WHERE um.user_id = ?
       ORDER BY m.scheduled_time
-    `;
+      `,
+      [req.session.user_id]
+    );
 
-    const [medications] = await pool.query(sql, [userId]);
+    console.log(
+      "Logged-in user:",
+      req.session.user_id,
+      req.session.user_name
+    );    
+
+    console.log(
+      "Medications returned:",
+      medications.map((medication) => medication.medication_name)
+    );
 
     res.render("medications", { medications });
   } catch (error) {
@@ -199,21 +207,25 @@ app.get("/logout", isAuthenticated, (req, res) => {
 // dose log route
 app.get("/dose_history", isAuthenticated, async (req, res) => {
   try {
-    const [doseLogs] = await pool.query(`
-      SELECT
-        dl.dose_log_id,
-        dl.user_id,
-        dl.medication_id,
-        m.medication_name,
-        DATE_FORMAT(dl.scheduled_date, '%Y-%m-%d') AS scheduled_date,
-        dl.status,
-        dl.time_taken,
-        dl.notes
-      FROM dose_logs dl
-      JOIN medications m
-        ON dl.medication_id = m.medication_id
-      ORDER BY dl.scheduled_date DESC
-    `);
+    const [doseLogs] = await pool.query(
+      `
+        SELECT
+          dl.dose_log_id,
+          dl.user_id,
+          dl.medication_id,
+          m.medication_name,
+          DATE_FORMAT(dl.scheduled_date, '%Y-%m-%d') AS scheduled_date,
+          dl.status,
+          dl.time_taken,
+          dl.notes
+        FROM dose_logs dl
+        JOIN medications m
+          ON dl.medication_id = m.medication_id
+        WHERE dl.user_id = ?
+        ORDER BY dl.scheduled_date DESC
+      `,
+      [req.session.user_id]
+    );
 
     res.render("dose_history", { doseLogs });
   } catch (error) {
@@ -226,11 +238,15 @@ app.get("/dose_history", isAuthenticated, async (req, res) => {
 // preferred pharmacies route
 app.get("/pharmacies", isAuthenticated, async (req, res) => {
   try {
-    const [pharmacies] = await pool.query(`
-      SELECT *
-      FROM pharmacies
-      ORDER BY pharmacy_name
-    `);
+    const [pharmacies] = await pool.query(
+      `
+        SELECT *
+        FROM pharmacies
+        WHERE user_id = ?
+        ORDER BY pharmacy_name
+      `,
+      [req.session.user_id]
+    );
 
     res.render("pharmacies", { pharmacies });
   } catch (error) {
@@ -284,13 +300,16 @@ app.get("/medication/edit", isAuthenticated, async (req, res) => {
         DATE_FORMAT(m.start_date, '%Y-%m-%d') AS start_date,
         m.notes
       FROM medications m
-      JOIN user_medications um 
+      JOIN user_medications um
         ON m.medication_id = um.medication_id
       WHERE m.medication_id = ?
         AND um.user_id = ?
     `;
 
-    const [rows] = await pool.query(sql, [medicationId, userId]);
+    const [rows] = await pool.query(sql, [
+      medicationId,
+      req.session.user_id
+    ]);
 
     if (rows.length === 0) {
       return res.status(404).send("Medication not found or you do not have permission to edit it");
