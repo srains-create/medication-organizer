@@ -6,8 +6,9 @@
 
   <main>
 
-    <h2>Add Medication</h2>
-   
+    
+    <h2 class="center-title">Add Medication</h2>
+  
 
     <form id="medicationForm">
 
@@ -99,10 +100,72 @@
       <button type="submit">
         Add Medication
       </button>
- <a href="/" class="bg-accent small">cancel</a>
+      <a href="/" class="bg-accent small">cancel</a>
     </form>
 
     <p id="formMessage"></p>
+
+    <section class="drug-search-section">
+      <h3>Search Medication Information</h3>
+
+      <p>
+        Search OpenFDA for general medication information.
+      </p>
+
+      <div class="drug-search-controls">
+        <label for="drugSearchInput">
+          Medication Name:
+        </label>
+
+        <input
+          type="text"
+          id="drugSearchInput"
+          maxlength="150"
+          placeholder="Example: ibuprofen"
+        >
+
+        <button
+          type="button"
+          id="drugSearchButton">
+          Search OpenFDA
+        </button>
+      </div>
+
+      <p
+        id="drugSearchMessage"
+        class="api-message"
+        aria-live="polite">
+      </p>
+
+      <article
+        id="drugSearchResult"
+        class="drug-search-result"
+        hidden>
+
+        <h3 id="drugResultName"></h3>
+
+        <p>
+          <strong>Manufacturer:</strong>
+          <span id="drugResultManufacturer"></span>
+        </p>
+
+        <div>
+          <strong>Purpose or Indications:</strong>
+          <p id="drugResultPurpose"></p>
+        </div>
+
+        <div>
+          <strong>Warnings:</strong>
+          <p id="drugResultWarnings"></p>
+        </div>
+
+        <p class="medical-disclaimer">
+          OpenFDA information is provided for educational and organizational
+          purposes only. It is not medical advice and does not replace guidance
+          from a doctor, pharmacist, or other healthcare professional.
+        </p>
+      </article>
+    </section>
 
   </main>
 

@@ -519,3 +519,102 @@ async function createDoselog(event) {
     });
   }
 }
+// Show or hide the OpenFDA medication search
+const showDrugSearchButton =
+  document.querySelector("#showDrugSearchButton");
+
+const closeDrugSearchButton =
+  document.querySelector("#closeDrugSearchButton");
+
+const savedMedicationsSection =
+  document.querySelector("#savedMedicationsSection");
+
+const drugSearchSection =
+  document.querySelector("#drugSearchSection");
+
+if (
+  showDrugSearchButton &&
+  savedMedicationsSection &&
+  drugSearchSection
+) {
+  showDrugSearchButton.addEventListener("click", function() {
+    savedMedicationsSection.hidden = true;
+    drugSearchSection.hidden = false;
+  });
+}
+
+if (
+  closeDrugSearchButton &&
+  savedMedicationsSection &&
+  drugSearchSection
+) {
+  closeDrugSearchButton.addEventListener("click", function() {
+    drugSearchSection.hidden = true;
+    savedMedicationsSection.hidden = false;
+  });
+}
+
+// OpenFDA drug-label search
+const searchButton = document.getElementById("drugSearchButton");
+
+if (searchButton) {
+  searchButton.addEventListener("click", searchDrug);
+}
+
+async function searchDrug() {
+
+  const drugName = document.getElementById("drugSearchInput").value.trim();
+
+  if (drugName === "") {
+    document.getElementById("drugSearchMessage").textContent =
+      "Please enter a medication name.";
+
+    return;
+  }
+
+  try {
+
+    const response = await fetch(
+      `https://api.fda.gov/drug/label.json?search=openfda.brand_name:${drugName}+OR+openfda.generic_name:${drugName}&limit=1`
+    );
+
+    if (!response.ok) {
+      throw new Error("Medication not found");
+    }
+
+    const data = await response.json();
+
+    const drug = data.results[0];
+
+    document.getElementById("drugResultName").textContent =
+      drug.openfda?.brand_name?.[0] || drugName;
+
+    document.getElementById("drugResultManufacturer").textContent =
+      drug.openfda?.manufacturer_name?.[0] || "Not available";
+
+    document.getElementById("drugResultPurpose").textContent =
+      drug.purpose?.[0] ||
+      drug.indications_and_usage?.[0] ||
+      "Not available";
+
+    document.getElementById("drugResultWarnings").textContent =
+      drug.warnings?.[0] || "No warnings available.";
+
+    document.getElementById("drugSearchResult").hidden = false;
+
+    document.getElementById("drugSearchMessage").textContent =
+      "Medication information found.";
+
+  }
+  catch (error) {
+
+    document.getElementById("drugSearchResult").hidden = true;
+
+    document.getElementById("drugSearchMessage").textContent =
+      "No medication information found.";
+
+    console.log(error);
+
+  }
+
+}
