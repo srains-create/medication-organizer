@@ -779,34 +779,40 @@ let modal_container = document.querySelector('#modal_container');
 let modal_closers = document.querySelectorAll('.modal-closer');
 
 for (opener of modal_openers) {
-  opener.addEventListener("click", openModal);
+  opener.addEventListener("click", handleMedsModalClick);
 }
 
 for (closer of modal_closers) {
   closer.addEventListener("click", closeModal);
 }
 
-async function openModal(event) {
-  //modal type is stored in data-modal
-  //can put following code in diff function in case more modal types are added later
+function handleMedsModalClick(event) {
   const modalType = event.currentTarget.dataset.modal;
-  console.log(`Modal type ${modalType}`);
+  console.log(`handleModalClick() type detected: ${modalType}`);
+  openModal(modalType, {
+    med_id: this.id
+  });
+}
 
-  //----POPULATING MODAL-----
+async function openModal(modalType, options = {}) {
+  //---show modal for MEDICATION-SPECIFIC LOGS---//
+  if (modalType == 'meds-dose-log') {
+  //----POPULATING MODAL-----//
 
-  //get identifying information
-  const medicationId = this.id;
-  
-  //ask the server (web api) for dose logs with medicationId of that user (wip)
-  console.log('fetching med dose logs...');
-  let response = await fetch(`/api/med-dose-logs/${this.id}`);
-  let medDoseLogs = await response.json();
-  
-  // modifying html
-  document.querySelector('.modal-content').textContent = 'modal popup works';
+    //get identifying information
+    const med_id = options.med_id;
+    
+    //ask the server (web api) for dose logs with medicationId of that user (wip)
+    console.log('fetching med dose logs...');
+    let response = await fetch(`/api/med-dose-logs/${med_id}`);
+    let logs = await response.json();
+    
+    // modifying html
+    document.querySelector('.modal-content').textContent = 'modal popup works';
 
-  //wip doing html.
+    //wip changing html to show logs.
 
+  }
   //show modal
   modal_container.classList.add('show');
   
