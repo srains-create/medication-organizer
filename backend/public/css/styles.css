@@ -47,6 +47,7 @@ form {
     padding: 2rem;
     box-shadow: var(--drop-shadow);
     border-radius: 1rem;
+    text-align: center;
 }
 
 .card {
@@ -238,7 +239,7 @@ textarea:focus{
  }
 
  a:hover, button:hover {
-    background-color: var(--shadow);
+    filter: brightness(1.05);
     transition: 0.3s;
     cursor: pointer; /* a has this by default, this is for button */
  }
