@@ -810,7 +810,9 @@ async function openModal(modalType, options = {}) {
     // modifying html
     document.querySelector('.modal-content').textContent = 'modal popup works';
 
-    //wip changing html to show logs.
+    //wip generating table html to show logs.
+    const table = document.createElement("table");
+    const thead = table.createTHead();
 
   }
   //show modal

@@ -6,8 +6,8 @@
     --accent2: #b7d7b1;
     
     /* dark to light */
-    --main-font: rgb(5, 10, 5);
-    --subtext: rgba(5, 10, 5, 0.463);
+    --main-font: rgb(52, 73, 52);
+    --subtext: rgba(10, 18, 10, 0.463);
     --warning: rgb(255, 152, 152);
     --warning-btn-bg: #e3afaf;
 
@@ -233,7 +233,6 @@ textarea:focus{
 /* make links look like buttons */
  a, a:visited {
     padding: var(--btn-link-padding);
-    color: var(--main-font);
     text-decoration: none;
     font-size: 1.5rem;
     border-radius: 0.2rem;
