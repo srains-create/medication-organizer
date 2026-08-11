@@ -22,7 +22,7 @@ BLOCKED: Test depends on unfinished work or an unavailable external service.
 
 ## Create Medication
 
-Status: PASS
+Status: DONE
 
 Tests:
 
@@ -32,13 +32,13 @@ Tests:
 4. Confirm record exists in MySQL.
 5. Confirm medication is linked to logged in user.
 
-Result:
+Result: PASS
 
 Medication creation works correctly and uses the logged in user's session ownership.
 
 ## View Medication
 
-Status: PASS
+Status: DONE
 
 Tests:
 
@@ -49,13 +49,13 @@ Tests:
 5. Test GET /api/medications.
 6. Confirm API only returns logged in user's medications.
 
-Result:
+Result: PASS
 
 Medication page and GET API are filtered using the logged in user's account.
 
 ## Edit Medication
 
-Status: PASS
+Status: DONE
 
 Tests:
 
@@ -66,13 +66,13 @@ Tests:
 5. Attempt to edit another user's medication.
 6. Confirm unauthorized access is rejected.
 
-Result:
+Result: PASS
 
 Medication editing works and ownership checks prevent users from editing another user's medication.
 
 ## Delete Medication
 
-Status: PASS
+Status: DONE
 
 Tests:
 
@@ -83,7 +83,7 @@ Tests:
 5. Attempt to delete another user's medication.
 6. Confirm unauthorized deletion is rejected.
 
-Result:
+Result: PASS
 
 Medication deletion works and ownership protection is enforced.
 
@@ -101,33 +101,33 @@ Required fields prevented submission. No blank medication was created.
 
 ## Invalid Inputs
 
-Status: PASS
+Status: DONE
 
-Result:
+Result: PASS
 
 Invalid scheduled time and date values were rejected with a 400 validation response.
 
 ## Very Long Inputs
 
-Status: PASS
+Status: DONE
 
-Result:
+Result: PASS
 
 Medication names longer than 150 characters were rejected with a clear validation message.
 
 ## Special Characters
 
-Status: PASS
+Status: DONE
 
-Result:
+Result: PASS
 
 Medication values containing apostrophes, ampersands, quotation marks, parentheses, number signs, and other symbols displayed correctly.
 
 ## Duplicate Submissions
 
-Status: PASS
+Status: DONE
 
-Result:
+Result: PASS
 
 Rapidly double clicking the Add Medication button created only one medication record. The submit button is disabled while the request is processing.
 
@@ -137,7 +137,7 @@ Rapidly double clicking the Add Medication button created only one medication re
 
 ## Create Taken Record
 
-Status: PASS
+Status: DONE
 
 Tests:
 
@@ -147,13 +147,13 @@ Tests:
 4. Confirm record exists in MySQL.
 5. Confirm record belongs to logged in user.
 
-Result:
+Result: PASS
 
-PASS. Medication "test2 edited" was marked as taken. Dose History displayed the new record with scheduled date 2026-08-11 and time taken 09:47:02. MySQL confirmed a new dose_logs record with status "taken" for the logged in user.
+Medication "test2 edited" was marked as taken. Dose History displayed the new record with scheduled date 2026-08-11 and time taken 09:47:02. MySQL confirmed a new dose_logs record with status "taken" for the logged in user.
 
 ## Create Missed Record
 
-Status: PASS
+Status: DONE
 
 Tests:
 
@@ -163,13 +163,13 @@ Tests:
 4. Confirm record exists in MySQL.
 5. Confirm record belongs to logged in user.
 
-Result:
+Result: PASS
 
-PASS. Medication "test2 edited" was marked as missed. Dose History displayed the new record with scheduled date 2026-08-11, time taken shown as "Not recorded", and notes "Dose missed." MySQL confirmed dose_log_id 35 with status "missed" for the logged in user.
+Medication "test2 edited" was marked as missed. Dose History displayed the new record with scheduled date 2026-08-11, time taken shown as "Not recorded", and notes "Dose missed." MySQL confirmed dose_log_id 35 with status "missed" for the logged in user.
 
 ## Display Dose History
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -180,11 +180,13 @@ Tests:
 5. Confirm only logged in user's history appears.
 6. Refresh the page.
 
-Result:
+Result: PASS
+
+Dose History displayed the correct medication names, scheduled dates, statuses, time taken values, and notes. The displayed records matched MySQL, remained visible after refresh, and records belonging to another user were not displayed.
 
 ## Edit Dose History
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -194,11 +196,13 @@ Tests:
 4. Confirm updated values on page.
 5. Confirm changes in MySQL.
 
-Result:
+Result: PASS
+
+Existing dose history values were prefilled in the edit form. The record was updated successfully, the new values appeared in Dose History, the changes matched MySQL, and the edited values remained after refresh.
 
 ## Delete Dose History
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -207,7 +211,9 @@ Tests:
 3. Confirm it disappears.
 4. Confirm deletion in MySQL.
 
-Result:
+Result: PASS
+
+A temporary dose history record was deleted successfully. The record disappeared from Dose History, remained deleted after refresh, and MySQL confirmed that the deleted dose_logs record no longer existed.
 
 ---
 
