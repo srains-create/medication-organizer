@@ -213,10 +213,10 @@ deleteMedicationButtons.forEach(function(button) {
 
 async function deleteMedication(event) {
   let medicationId =
-    event.target.dataset.medicationId;
+    event.currentTarget.dataset.medicationId;
 
-  let confirmed = confirm(
-    "Are you sure you want to delete this medication?"
+  let confirmed = await openModal("confirm", 
+    {message: "Are you sure you want to delete this medication?"}
   );
 
   if (!confirmed) {
@@ -800,10 +800,61 @@ function handleMedsModalClick(event) {
   });
 }
 
+// openModal() takes different options depending on modalType
+// modalType: 'confirm'/'alert' -> options: message (the message to be displayed)
+// modalType: 'meds-dose-log' -> options: med_id (the medication to get dose logs for)
 async function openModal(modalType, options = {}) {
+  // CUSTOM CONFIRM/ALERT 
+  if (modalType == 'confirm' || modalType == 'alert') {
+    console.log('showing confirm modal');
+    // set modal display
 
+    // hide X button
+    document.querySelector('#modal-xmark').hidden = true;
+
+    //show message
+    let modalContent = document.querySelector('.modal-content');
+    let message = document.createElement('p');
+    message.textContent = options.message;
+    modalContent.appendChild(message);
+
+    //get buttons
+    let ok_btn = document.querySelector("#ok-btn");
+    let cancel_btn = document.querySelector("#cancel-btn");
+
+    //show buttons
+    ok_btn.hidden = false;
+    if (modalType == 'confirm') {
+      cancel_btn.hidden = false;
+    } else {
+      cancel_btn.hidden = true;
+    }
+
+    //show modal
+    modal_container.classList.add('show');
+
+    return new Promise((resolve) => {
+      ok_btn.onclick = () => {
+        resolve(true);
+        closeModal();
+      };
+
+      cancel_btn.onclick = () => {
+        resolve(false);
+        closeModal();
+      }
+    });
+  }
   //---MEDICATION.EJS LOGS---//
-  if (modalType == 'meds-dose-log') {
+  else if (modalType == 'meds-dose-log') {
+    // show X button
+    document.querySelector('#modal-xmark').hidden = false;
+    // hide ok/cancel buttons
+    let ok_btn = document.querySelector("#ok-btn");
+    let cancel_btn = document.querySelector("#cancel-btn");
+    ok_btn.hidden = true;
+    cancel_btn.hidden = true;
+
     //----POPULATING MODAL-----//
 
     //get med id
@@ -821,11 +872,13 @@ async function openModal(modalType, options = {}) {
     `<i class="fa-regular fa-clock"></i>
        Dose History`;
 
+    // if no records found
     if (rows.length == 0) {
       let msg = document.createElement('p');
       msg.textContent = "No dose history found for this medication.";
       document.querySelector('.modal-content').appendChild(msg);
     } 
+    // display records
     else {
       // generate table
       const table = document.createElement("table");
@@ -872,10 +925,12 @@ async function openModal(modalType, options = {}) {
         document.querySelector('.modal-content').appendChild(table);
       }
     )};
+
+    //show modal
+    modal_container.classList.add('show');
   }
 
-  //show modal
-  modal_container.classList.add('show');
+  
   
   
 }

@@ -298,12 +298,19 @@ h3 {
     padding-top: 0.8rem;
 }
 
+/* gen flex things */
+.right {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
 .spread {
     justify-content: space-between;
     align-items: center;
     display: flex;
 }
-
+/* children of spread */
 .flex-grouper {
     display: flex;
     gap: 0.5rem;
