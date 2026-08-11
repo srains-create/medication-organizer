@@ -22,6 +22,7 @@
             <th>Status</th>
             <th>Time Taken</th>
             <th>Notes</th>
+            <th>Action</th>
           </tr>
 
           <% for (let i = 0; i < doseLogs.length; i++) { %>
@@ -37,6 +38,23 @@
 
               <td>
                 <%= doseLogs[i].notes || "No notes" %>
+              </td>
+
+              <td>
+                <div class="dose-history-actions">
+                <a
+                  href="/dose_history/edit/<%= doseLogs[i].dose_log_id %>"
+                  class="small bg-accent">
+                  Edit
+                  
+                </a>
+                <button
+                  type="button"
+                  class="deleteDoseButton"
+                  data-id="<%= doseLogs[i].dose_log_id %>">
+                  Delete
+                </button>
+                </div>
               </td>
             </tr>
 

@@ -619,6 +619,102 @@ async function searchDrug() {
 
 }
 
+// Edit an existing dose history record
+const editDoseForm = document.getElementById("editDoseForm");
+
+if (editDoseForm) {
+    editDoseForm.addEventListener("submit", async function(event) {
+        event.preventDefault();
+
+        const doseLogId = document.getElementById("doseLogId").value;
+        const medicationId = document.getElementById("medicationId").value;
+        const scheduledDate = document.getElementById("scheduledDate").value;
+        const status = document.getElementById("doseStatus").value;
+        const timeTaken = document.getElementById("timeTaken").value;
+        const notes = document.getElementById("doseNotes").value;
+        const message = document.getElementById("editDoseMessage");
+
+        try {
+            const response = await fetch(`/api/dose-logs/${doseLogId}`, {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                    medication_id: medicationId,
+                    scheduled_date: scheduledDate,
+                    status: status,
+                    time_taken: timeTaken || null,
+                    notes: notes
+                })
+            });
+
+            if (!response.ok) {
+                throw new Error("Unable to update dose record.");
+            }
+
+            message.textContent = "Dose record updated successfully.";
+
+        } catch (error) {
+            console.error(error);
+            message.textContent = "Unable to update dose record.";
+        }
+    });
+}
+
+// Delete a dose history record
+const deleteDoseButtons =
+    document.querySelectorAll(".deleteDoseButton");
+
+deleteDoseButtons.forEach(function(button) {
+
+    button.addEventListener("click", async function() {
+
+        const doseLogId = button.dataset.id;
+
+        const confirmed = confirm(
+            "Are you sure you want to delete this dose record?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        try {
+
+            const response = await fetch(
+                `/api/dose-logs/${doseLogId}`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+            const data = await response.json();
+            if (!response.ok || !data.success) {
+                alert(
+                    data.message ||
+                    "Unable to delete dose record."
+                );
+                return;
+            }
+
+            alert("Dose record deleted successfully.");
+            window.location.reload();
+
+        } catch (error) {
+            console.error(
+                "Delete dose record request failed:",
+                error
+            );
+            alert(
+                "Unable to delete dose record right now."
+            );
+        }
+
+    });
+
+});
+
 // Daily motivational quote from the Quotable API
 const dailyQuoteText =
   document.querySelector("#dailyQuoteText");
@@ -629,6 +725,8 @@ const dailyQuoteAuthor =
 if (dailyQuoteText && dailyQuoteAuthor) {
   loadDailyQuote();
 }
+
+
 
 async function loadDailyQuote() {
   dailyQuoteText.textContent =

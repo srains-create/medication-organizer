@@ -1,0 +1,95 @@
+<%- include("partials/header.ejs") %>
+
+<body>
+
+    <%- include("partials/nav.ejs") %>
+
+    <main>
+
+        <h2 class="center-title">Edit Dose Record</h2>
+
+        <form id="editDoseForm">
+
+            <input
+                type="hidden"
+                id="doseLogId"
+                value="<%= doseLog.dose_log_id %>">
+
+            <input
+                type="hidden"
+                id="medicationId"
+                value="<%= doseLog.medication_id %>">
+
+            <label>
+                Medication:
+                <strong><%= doseLog.medication_name %></strong>
+            </label>
+
+            <label for="scheduledDate">
+                Scheduled Date:
+            </label>
+
+            <input
+                type="date"
+                id="scheduledDate"
+                value="<%= doseLog.scheduled_date %>"
+                required>
+
+            <label for="doseStatus">
+                Status:
+            </label>
+
+            <select id="doseStatus" required>
+                <option
+                    value="pending"
+                    <%= doseLog.status === "pending" ? "selected" : "" %>>
+                    Pending
+                </option>
+
+                <option
+                    value="taken"
+                    <%= doseLog.status === "taken" ? "selected" : "" %>>
+                    Taken
+                </option>
+
+                <option
+                    value="missed"
+                    <%= doseLog.status === "missed" ? "selected" : "" %>>
+                    Missed
+                </option>
+            </select>
+
+            <label for="timeTaken">
+                Time Taken:
+            </label>
+
+            <input
+                type="time"
+                id="timeTaken"
+                value="<%= doseLog.time_taken || "" %>">
+
+            <label for="doseNotes">
+                Notes:
+            </label>
+
+            <textarea id="doseNotes"><%= doseLog.notes || "" %></textarea>
+            <div class="form-actions">
+            <button type="submit">
+                Save Changes
+            </button>
+
+            <a href="/dose_history" class="small">
+                Cancel
+            </a>
+            </div>
+
+            <p id="editDoseMessage"></p>
+
+        </form>
+
+    </main>
+
+    <%- include("partials/footer.ejs") %>
+
+</body>
+</html>
