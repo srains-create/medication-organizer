@@ -2,35 +2,99 @@ const express = require("express");
 const router = express.Router();
 const pool = require("../config/db");
 
-// GET all pharmacies
+// // GET all pharmacies
+// router.get("/", async (req, res) => {
+//   try {
+//     const [rows] = await pool.query("SELECT * FROM pharmacies");
+
+//     res.json({
+//       success: true,
+//       count: rows.length,
+//       data: rows
+//     });
+//   } catch (error) {
+//     console.error("Get pharmacies error:", error);
+
+//     res.status(500).json({
+//       success: false,
+//       message: "Unable to retrieve pharmacies",
+//       error: error.message
+//     });
+//   }
+// });
+
+// GET pharmacies belonging to the logged in user
 router.get("/", async (req, res) => {
   try {
-    const [rows] = await pool.query("SELECT * FROM pharmacies");
+    const userId = req.session.user_id;
+
+    const [rows] = await pool.query(
+      `SELECT *
+      FROM pharmacies
+      WHERE user_id = ?
+      ORDER BY pharmacy_name`,
+      [userId]
+    );
 
     res.json({
       success: true,
       count: rows.length,
       data: rows
     });
+
   } catch (error) {
     console.error("Get pharmacies error:", error);
 
     res.status(500).json({
       success: false,
-      message: "Unable to retrieve pharmacies",
-      error: error.message
+      message: "Unable to retrieve pharmacies"
     });
   }
 });
 
-// GET one pharmacy
+// // GET one pharmacy
+// router.get("/:id", async (req, res) => {
+//   try {
+//     const { id } = req.params;
+
+//     const [rows] = await pool.query(
+//       "SELECT * FROM pharmacies WHERE pharmacy_id = ?",
+//       [id]
+//     );
+
+//     if (rows.length === 0) {
+//       return res.status(404).json({
+//         success: false,
+//         message: "Pharmacy not found"
+//       });
+//     }
+
+//     res.json({
+//       success: true,
+//       data: rows[0]
+//     });
+//   } catch (error) {
+//     console.error("Get pharmacy error:", error);
+
+//     res.status(500).json({
+//       success: false,
+//       message: "Unable to retrieve pharmacy",
+//       error: error.message
+//     });
+//   }
+// });
+
+// GET one pharmacy belonging to the logged in user
 router.get("/:id", async (req, res) => {
   try {
     const { id } = req.params;
+    const userId = req.session.user_id;
 
     const [rows] = await pool.query(
-      "SELECT * FROM pharmacies WHERE pharmacy_id = ?",
-      [id]
+      `SELECT * FROM pharmacies
+                WHERE pharmacy_id = ?
+                AND user_id = ?`,
+      [id, userId]
     );
 
     if (rows.length === 0) {
@@ -44,13 +108,13 @@ router.get("/:id", async (req, res) => {
       success: true,
       data: rows[0]
     });
+
   } catch (error) {
     console.error("Get pharmacy error:", error);
 
     res.status(500).json({
       success: false,
-      message: "Unable to retrieve pharmacy",
-      error: error.message
+      message: "Unable to retrieve pharmacy"
     });
   }
 });

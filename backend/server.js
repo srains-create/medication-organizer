@@ -39,9 +39,9 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use("/api/medications", medicationRoutes);
-app.use("/api/pharmacies", pharmacyRoutes);
-app.use("/api/dose-logs", doseLogRoutes);
+// app.use("/api/medications", medicationRoutes);
+// app.use("/api/pharmacies", pharmacyRoutes);
+// app.use("/api/dose-logs", doseLogRoutes);
 
 function isAuthenticated(req, res, next) {
   if (!req.session || !req.session.authenticated) {
@@ -285,17 +285,46 @@ app.get("/api/database-test", isAuthenticated, async (req, res) => {
   }
 });
 
-// gets all dose logs of a certain medication of the logged in user
-app.get('/api/med-dose-logs/:medicationId', isAuthenticated, async (req,res) => {
-  const medicationId = req.params.medicationId;
-  const userId = req.session.user_id;
-  const[medDoseLogs] = await pool.query( 
-    `SELECT *
-    FROM dose_logs 
-    WHERE user_id = ${userId} AND medication_id = ${medicationId}`
-  )
-  res.send(medDoseLogs);
-})
+// app.get('/api/med-dose-logs/:medicationId', isAuthenticated, async (req,res) => {
+//   const medicationId = req.params.medicationId;
+//   const userId = req.session.user_id;
+//   const[medDoseLogs] = await pool.query( 
+//     `SELECT * 
+//     FROM dose_logs 
+//     WHERE user_id = ${userId} AND medication_id = ${medicationId}`
+//   )
+//   res.send(medDoseLogs);
+// })
+
+app.get("/api/med-dose-logs/:medicationId", isAuthenticated, async (req, res) => {
+  try {
+    const userId = req.session.user_id;
+    const medicationId = req.params.medicationId;
+
+    const sql = `SELECT * FROM dose_logs
+                WHERE user_id = ?
+                AND medication_id = ?
+                ORDER BY scheduled_date DESC`;
+
+    const [rows] = await pool.query(sql, [
+      userId,
+      medicationId
+    ]);
+
+    res.json({
+      success: true,
+      data: rows
+    });
+
+  } catch (error) {
+    console.error("Medication dose log error:", error);
+
+    res.status(500).json({
+      success: false,
+      message: "Unable to retrieve dose logs"
+    });
+  }
+});
 
 app.get("/medication/new", isAuthenticated, (req, res) => {
   res.render("newMedication");

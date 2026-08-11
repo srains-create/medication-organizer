@@ -101,29 +101,90 @@ function validateMedication(body) {
   };
 }
 
+// router.get("/", async (req, res) => {
+//   try {
+//     const [rows] = await pool.query("SELECT * FROM medications");
+//     res.json(rows);
+//   } catch (error) {
+//     console.error("Medication route error:", error);
+
+//     res.status(500).json({
+//       success: false,
+//       message: "Unable to retrieve medications",
+//       error: error.message
+//     });
+//   }
+// });
+
 router.get("/", async (req, res) => {
   try {
-    const [rows] = await pool.query("SELECT * FROM medications");
+    const userId = req.session.user_id;
+
+    const [rows] = await pool.query(
+      `SELECT m.* FROM medications m
+                  JOIN user_medications um
+                    ON m.medication_id = um.medication_id
+                  WHERE um.user_id = ?
+                  ORDER BY m.scheduled_time`,
+      [userId]
+    );
+
     res.json(rows);
+
   } catch (error) {
     console.error("Medication route error:", error);
 
     res.status(500).json({
       success: false,
-      message: "Unable to retrieve medications",
-      error: error.message
+      message: "Unable to retrieve medications"
     });
   }
 });
 
 // GET one medication by ID
+// router.get("/:id", async (req, res) => {
+//   try {
+//     const { id } = req.params;
+
+//     const [rows] = await pool.query(
+//       "SELECT * FROM medications WHERE medication_id = ?",
+//       [id]
+//     );
+
+//     if (rows.length === 0) {
+//       return res.status(404).json({
+//         success: false,
+//         message: "Medication not found"
+//       });
+//     }
+
+//     res.json({
+//       success: true,
+//       data: rows[0]
+//     });
+//   } catch (error) {
+//     console.error(error);
+
+//     res.status(500).json({
+//       success: false,
+//       message: "Database error",
+//       error: error.message
+//     });
+//   }
+// });
+
 router.get("/:id", async (req, res) => {
   try {
     const { id } = req.params;
+    const userId = req.session.user_id;
 
     const [rows] = await pool.query(
-      "SELECT * FROM medications WHERE medication_id = ?",
-      [id]
+      `SELECT m. * FROM medications m
+                  JOIN user_medications um
+                  ON m.medication_id = um.medication_id
+                  WHERE m.medication_id = ?
+                    AND um.user_id = ?`,
+      [id, userId]
     );
 
     if (rows.length === 0) {
@@ -137,13 +198,13 @@ router.get("/:id", async (req, res) => {
       success: true,
       data: rows[0]
     });
+
   } catch (error) {
-    console.error(error);
+    console.error("Get medication error:", error);
 
     res.status(500).json({
       success: false,
-      message: "Database error",
-      error: error.message
+      message: "Unable to retrieve medication"
     });
   }
 });

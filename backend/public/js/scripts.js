@@ -9,6 +9,13 @@ async function addMedication(event) {
 
   const formMessage = document.querySelector("#formMessage");
 
+  const submitButton =
+  medicationForm.querySelector('button[type="submit"]');
+
+  if (submitButton.disabled) {
+    return;
+  }
+
   const medicationData = {
     medication_name:
       document.querySelector("#medicationName").value.trim(),
@@ -79,6 +86,9 @@ async function addMedication(event) {
     return;
   }
 
+  submitButton.disabled = true;
+  submitButton.textContent = "Adding...";
+
   try {
     const response = await fetch("/api/medications", {
       method: "POST",
@@ -96,6 +106,9 @@ async function addMedication(event) {
       formMessage.textContent =
         data.message || "Unable to add medication. Please check your entries.";
 
+      submitButton.disabled = false;
+      submitButton.textContent = "Add Medication";
+
       return;
     }
 
@@ -111,6 +124,9 @@ async function addMedication(event) {
 
     formMessage.textContent =
       "Unable to add medication right now. Please try again.";
+
+    submitButton.disabled = false;
+    submitButton.textContent = "Add Medication";
   }
 }
 
