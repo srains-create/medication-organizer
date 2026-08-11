@@ -365,7 +365,7 @@ Static CSS, JavaScript, images, and icons loaded correctly across the tested pag
 
 ## Protected Pages
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -373,7 +373,7 @@ Tests:
 2. Attempt to open protected pages directly.
 3. Confirm redirect to login.
 
-Result:
+Result: PASS
 
 ## Protected APIs
 
@@ -405,7 +405,7 @@ Pharmacy GET operations are restricted to the logged in user's records.
 
 ## OpenFDA API
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -416,7 +416,9 @@ Tests:
 5. Confirm API failure does not crash page.
 6. Check browser console.
 
-Result:
+Result: PASS
+
+OpenFDA successfully (ibuprofen) returned medication information for a valid search. Empty input displayed a validation message, an invalid medication search displayed a clear no results message, and the page remained usable without unresolved browser errors.
 
 ## Quotable API
 
