@@ -10,6 +10,21 @@
             <a href="/pharmacies">Pharmacies</a>
             <a href="/dose_history">Dose History</a>
         </div>
+        
+        <section id="dailyQuoteSection"
+            class="sidebar-quote"
+            aria-label="Daily motivational quote">
+
+            <blockquote>
+                <p id="dailyQuoteText" aria-live="polite">
+                    Loading today's quote...
+                </p>
+
+                <p id="dailyQuoteAuthor"></p>
+            </blockquote>
+
+        </section>
+
     </div>
     <div class="nav-end">
         <p>logged in as <strong><%= session.user_name %></strong></p>

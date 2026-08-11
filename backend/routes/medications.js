@@ -179,7 +179,7 @@ router.get("/:id", async (req, res) => {
     const userId = req.session.user_id;
 
     const [rows] = await pool.query(
-      `SELECT m.* FROM medications m
+      `SELECT m. * FROM medications m
                   JOIN user_medications um
                   ON m.medication_id = um.medication_id
                   WHERE m.medication_id = ?

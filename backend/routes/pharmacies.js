@@ -91,10 +91,9 @@ router.get("/:id", async (req, res) => {
     const userId = req.session.user_id;
 
     const [rows] = await pool.query(
-      `SELECT *
-      FROM pharmacies
-      WHERE pharmacy_id = ?
-        AND user_id = ?`,
+      `SELECT * FROM pharmacies
+                WHERE pharmacy_id = ?
+                AND user_id = ?`,
       [id, userId]
     );
 

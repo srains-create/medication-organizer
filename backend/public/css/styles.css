@@ -438,32 +438,6 @@ td {
     margin-bottom: 1rem;
 }
 
-.daily-quote {
-  position: fixed;
-  left: calc(50% + 140px);
-  bottom: 40px;
-  transform: translateX(-50%);
-
-  width: min(600px, 60%);
-  padding: 16px 24px;
-  box-sizing: border-box;
-  text-align: center;
-  z-index: 5;
-}
-
-.daily-quote blockquote {
-  margin: 0;
-}
-
-#dailyQuoteText {
-  margin: 0 0 8px;
-  font-style: italic;
-}
-
-#dailyQuoteAuthor {
-  margin: 0;
-}
-
 .dose-history-actions {
     display: flex;
     gap: 0.5rem;
@@ -531,3 +505,27 @@ td {
     padding: 0.5rem 0;
 }
 
+.sidebar-quote {
+    width: 100%;
+    margin-top: 35px;
+    padding: 15px 10px;
+    box-sizing: border-box;
+    text-align: center;
+}
+
+.sidebar-quote blockquote {
+    margin: 0;
+}
+
+#dailyQuoteText {
+    margin: 0 0 8px;
+    font-size: 14px;
+    font-style: italic;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+#dailyQuoteAuthor {
+    margin: 0;
+    font-size: 13px;
+}
