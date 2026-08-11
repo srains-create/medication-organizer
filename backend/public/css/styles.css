@@ -36,6 +36,13 @@
     background-image: url('/img/login-bg2.png');
 }
 
+/* gen form stuff */
+form {
+    padding: 2rem;
+    box-shadow: var(--drop-shadow);
+    border-radius: 1rem;
+}
+
 .card {
     padding: 0.7rem 1rem;
     border-radius: 0.5rem;
