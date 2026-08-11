@@ -70,12 +70,12 @@
                     <div class="medication-actions crud-btn-wrapper spread">
                       <!-- left side of button row -->
                       <div class="flex-grouper left">
-                        <button type="button" class="doseStatusButton taken-button"
+                        <button type="button" class="doseStatusButton taken-button bold"
                           data-medication-id="<%= medications[i].medication_id %>"
                           data-medication-name="<%= medications[i].medication_name %>" data-status="taken">
                           Mark as Taken
                         </button>
-                        <button type="button" class="doseStatusButton missed-button warning-btn"
+                        <button type="button" class="doseStatusButton missed-button warning-btn bold"
                           data-medication-id="<%= medications[i].medication_id %>"
                           data-medication-name="<%= medications[i].medication_name %>" data-status="missed">
                           Mark as Missed
@@ -94,7 +94,7 @@
                           <i class="fa-regular fa-pen-to-square"></i>
                           <!-- edit button -->
                         </a>
-                        <button type="button" class="deleteMedicationButton accent2"
+                        <button type="button" class="deleteMedicationButton warning-btn"
                           data-medication-id="<%= medications[i].medication_id %>">
                           <i class="fa-regular fa-trash-can"></i>
                           <!-- delete button -->
