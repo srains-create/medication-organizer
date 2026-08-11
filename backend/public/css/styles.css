@@ -30,6 +30,11 @@
     background-color: var(--accent);
 }
 
+/* pill pattern on login/signup screens */
+.login {
+    background-image: url('/img/login-bg2.png');
+}
+
 .card {
     padding: 1rem;
     border-radius: 0.5rem;
