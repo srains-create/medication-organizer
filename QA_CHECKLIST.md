@@ -2,7 +2,7 @@
 
 Tester: Quoc Khanh Ho
 
-Date: August 11, 2026
+Date: August 4, 2026
 
 Branch: khanh-integration
 
@@ -137,7 +137,7 @@ Rapidly double clicking the Add Medication button created only one medication re
 
 ## Create Taken Record
 
-Status: PENDING
+Status: PASS
 
 Tests:
 
@@ -149,9 +149,11 @@ Tests:
 
 Result:
 
+PASS. Medication "test2 edited" was marked as taken. Dose History displayed the new record with scheduled date 2026-08-11 and time taken 09:47:02. MySQL confirmed a new dose_logs record with status "taken" for the logged in user.
+
 ## Create Missed Record
 
-Status: PENDING
+Status: PASS
 
 Tests:
 
@@ -162,6 +164,8 @@ Tests:
 5. Confirm record belongs to logged in user.
 
 Result:
+
+PASS. Medication "test2 edited" was marked as missed. Dose History displayed the new record with scheduled date 2026-08-11, time taken shown as "Not recorded", and notes "Dose missed." MySQL confirmed dose_log_id 35 with status "missed" for the logged in user.
 
 ## Display Dose History
 
