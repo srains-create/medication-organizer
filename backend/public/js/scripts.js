@@ -819,8 +819,6 @@ async function openModal(modalType, options = {}) {
   
 }
 
-
-
 function closeModal() {
   // hide modal
   modal_container.classList.remove('show');

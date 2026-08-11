@@ -266,6 +266,12 @@ textarea:focus{
     margin: 0;
  }
 
+ /* button/link text */
+ a, button {
+    font-weight: bold;
+    color: var(--transparent-font);
+ }
+
 
 /* the sections in meds, pharms, dose logs */
 
