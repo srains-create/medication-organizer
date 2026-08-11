@@ -233,7 +233,8 @@ async function deleteMedication(event) {
   let data = await response.json();
 
   if (data.success) {
-    alert(data.message);
+    //alert(data.message);
+    await openModal('alert', {message: data.message});
     window.location.href = "/";
   } else {
     alert(data.message);
