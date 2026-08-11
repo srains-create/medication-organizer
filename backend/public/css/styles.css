@@ -41,6 +41,7 @@
     border-radius: 0.5rem;
     box-shadow: var(--drop-shadow);
     z-index: 1;
+    width: min(40rem, 90%);
 }
 
 .warning-btn {
@@ -313,9 +314,7 @@ td {
     border: 1px solid var(--shadow2);
     border-radius: 0.3rem;
  }
- .medication-card {
-    width: min(40rem, 90%);
- }
+ 
 .medication-card.compact-view {
     padding: 0.7rem 1rem;
 }
@@ -383,6 +382,10 @@ td {
     width: min(500px, 90%);
     margin: 0 auto;
     margin-bottom: 2rem;
+    text-align: center;
+}
+
+.drug-search-heading {
     text-align: center;
 }
 
