@@ -221,7 +221,7 @@ A temporary dose history record was deleted successfully. The record disappeared
 
 ## View Pharmacies
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -231,11 +231,11 @@ Tests:
 4. Confirm only logged in user's records appear.
 5. Test GET /api/pharmacies.
 
-Result:
+Result: PASS
 
 ## Add Pharmacy
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -245,11 +245,12 @@ Tests:
 4. Confirm pharmacy appears.
 5. Confirm record exists in MySQL.
 
-Result:
+Result: PASS
+
 
 ## Edit Pharmacy
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -259,11 +260,13 @@ Tests:
 4. Confirm changes on page.
 5. Confirm changes in MySQL.
 
-Result:
+Result: PASS
+
+The existing pharmacy form was prefilled correctly. The pharmacy name, phone number, address, and notes were updated successfully. The new values appeared on the Pharmacies page, remained after refresh, and matched the values stored in MySQL.
 
 ## Delete Pharmacy
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -272,13 +275,15 @@ Tests:
 3. Confirm it disappears.
 4. Confirm deletion in MySQL.
 
-Result:
+Result: PASS
+
+The temporary pharmacy was deleted successfully. It disappeared from the Pharmacies page, remained deleted after refresh, and MySQL confirmed that the pharmacy record no longer existed.
 
 ## Pharmacy Ownership
 
-Status: PASS
+Status: DONE
 
-Result:
+Result: PASS
 
 GET pharmacy API routes were tested with different users. A user cannot retrieve another user's pharmacy.
 
@@ -288,7 +293,7 @@ GET pharmacy API routes were tested with different users. A user cannot retrieve
 
 ## Navigation Links
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -302,13 +307,15 @@ Tests:
 8. Edit Medication.
 9. OpenFDA search controls.
 
-Result:
+Result: PASS
+
+All available navigation links opened the expected pages. Login, signup, and logout navigation worked correctly. No unresolved navigation errors were found in the browser console or server terminal.
 
 ## Direct Page Refresh
 
-Status: PENDING
+Status: DONE
 
-Tests:
+Tests: 
 
 1. Refresh Medications.
 2. Refresh Add Medication.
@@ -317,7 +324,9 @@ Tests:
 5. Refresh Dose History.
 6. Confirm session behavior remains correct.
 
-Result:
+Result: PASS
+
+All tested application pages loaded correctly after a direct browser refresh. Existing form data loaded where expected, the authenticated session remained active, and no unresolved browser or server errors occurred.
 
 ## Invalid URLs
 
@@ -364,25 +373,25 @@ Result:
 
 ## Protected APIs
 
-Status: PASS
+Status: DONE
 
-Result:
+Result: PASS
 
 Medication, pharmacy, and dose log API routers are protected by authentication middleware.
 
 ## Medication API Ownership
 
-Status: PASS
+Status: DONE
 
-Result:
+Result: PASS
 
 Medication GET, edit, update, and delete operations are restricted to the logged in user's records.
 
 ## Pharmacy API Ownership
 
-Status: PASS
+Status: DONE
 
-Result:
+Result: PASS
 
 Pharmacy GET operations are restricted to the logged in user's records.
 
@@ -423,9 +432,9 @@ Quotable API fallback functionality works. Successful external response remains 
 
 ## Motivational Quote Layout
 
-Status: PASS
+Status: DONE 
 
-Result:
+Result: DONE
 
 Issue 43 was fixed. The quote was moved into the shared sidebar and no longer overlaps medication cards.
 
