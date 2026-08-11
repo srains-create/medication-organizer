@@ -285,11 +285,12 @@ app.get("/api/database-test", isAuthenticated, async (req, res) => {
   }
 });
 
+// gets all dose logs of a certain medication of the logged in user
 app.get('/api/med-dose-logs/:medicationId', isAuthenticated, async (req,res) => {
   const medicationId = req.params.medicationId;
   const userId = req.session.user_id;
   const[medDoseLogs] = await pool.query( 
-    `SELECT * 
+    `SELECT *
     FROM dose_logs 
     WHERE user_id = ${userId} AND medication_id = ${medicationId}`
   )
