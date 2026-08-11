@@ -204,6 +204,44 @@ app.get("/logout", isAuthenticated, (req, res) => {
   res.redirect("/login");
 })
 
+//edits dose log
+app.get("/dose_history/edit/:id", isAuthenticated, async (req, res) => {
+  try {
+    const doseLogId = req.params.id;
+
+    const [rows] = await pool.query(
+      `
+        SELECT
+          dl.dose_log_id,
+          dl.medication_id,
+          m.medication_name,
+          DATE_FORMAT(dl.scheduled_date, '%Y-%m-%d') AS scheduled_date,
+          dl.status,
+          dl.time_taken,
+          dl.notes
+        FROM dose_logs dl
+        JOIN medications m
+          ON dl.medication_id = m.medication_id
+        WHERE dl.dose_log_id = ?
+          AND dl.user_id = ?
+      `,
+      [doseLogId, req.session.user_id]
+    );
+
+    if (rows.length === 0) {
+      return res.status(404).send("Dose record not found.");
+    }
+
+    res.render("editDose", {
+      doseLog: rows[0]
+    });
+
+  } catch (error) {
+    console.error("Edit dose page error:", error);
+    res.status(500).send("Unable to load dose record.");
+  }
+});
+
 // dose log route
 app.get("/dose_history", isAuthenticated, async (req, res) => {
   try {

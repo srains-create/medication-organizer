@@ -416,3 +416,28 @@ td {
 #dailyQuoteAuthor {
   margin: 0;
 }
+
+.dose-history-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+#editDoseForm {
+    display: flex;
+    flex-direction: column;
+    width: min(400px, 90%);
+    margin: 0 auto;
+    gap: 0.75rem;
+}
+#editDoseForm input,
+#editDoseForm select,
+#editDoseForm textarea {
+    width: 100%;
+    box-sizing: border-box;
+}
+#editDoseForm .form-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
