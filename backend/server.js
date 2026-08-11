@@ -33,19 +33,6 @@ app.use(session({
 }));
 
 
-// app.get("/", (req, res) => {
-//   res.json({
-//     message: "Medication Organizer API is running"
-//   });
-// });
-
-// middleware
-// runs on every req, every page can access session info
-// app.use((req, res, next) => {
-//   res.locals.session = req.session;
-//   next();
-// })
-
 // Makes session information available in every EJS page
 app.use((req, res, next) => {
   res.locals.session = req.session;
@@ -68,23 +55,6 @@ app.use("/api/medications", isAuthenticated, medicationRoutes);
 app.use("/api/pharmacies", isAuthenticated, pharmacyRoutes);
 app.use("/api/dose-logs", isAuthenticated, doseLogRoutes);
 
-// medications route (root route)
-// app.get("/", isAuthenticated, async (req, res) => {
-//   try {
-//     const [medications] = await pool.query(`
-//       SELECT *, DATE_FORMAT(start_date, '%Y-%m-%d') AS start_date
-//       FROM medications
-//       ORDER BY scheduled_time
-//     `);
-
-//     res.render("medications", { medications });
-
-//   } catch (error) {
-//     console.error("Medication list integration error:", error);
-
-//     res.status(500).send("Unable to load medications" + error);
-//   }
-// });
 
 // Displays medications belonging to the logged in user
 app.get("/", isAuthenticated, async (req, res) => {
@@ -314,6 +284,17 @@ app.get("/api/database-test", isAuthenticated, async (req, res) => {
     });
   }
 });
+
+app.get('/api/med-dose-logs/:medicationId', isAuthenticated, async (req,res) => {
+  const medicationId = req.params.medicationId;
+  const userId = req.session.user_id;
+  const[medDoseLogs] = await pool.query( 
+    `SELECT * 
+    FROM dose_logs 
+    WHERE user_id = ${userId} AND medication_id = ${medicationId}`
+  )
+  res.send(medDoseLogs);
+})
 
 app.get("/medication/new", isAuthenticated, (req, res) => {
   res.render("newMedication");

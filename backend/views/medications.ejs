@@ -80,11 +80,11 @@
                           data-medication-name="<%= medications[i].medication_name %>" data-status="missed">
                           Mark as Missed
                         </button>
-
-                        <!-- dose history button -->
-                        <a href="#" class="small accent2">
+                        <button class="small accent2 modal-opener" data-modal="meds-dose-log"
+                          id="<%= medications[i].medication_id %>">
+                          <!-- dose history -->
                           <i class="fa-regular fa-clock"></i>
-                        </a>
+                        </button>
                       </div>
 
                       <!-- right side of button row -->
@@ -177,7 +177,32 @@
 
       </main>
 
+           <!-- modal -->
+       <div class="modal-container" id="modal_container">
+          <div class="modal">
+            <div class="spread">
+              <h1>
+                <i class="fa-regular fa-clock"></i>
+                Dose History
+              </h1>
+              <button class="modal-closer" data-modal="meds-dose-log">
+                <i class="fa-solid fa-x"></i>
+              </button>
+            </div>
+            <div class="modal-content">
+                WALLAHI
+            </div>
+            
+          </div>
+       </div>
+
+
       <%- include("partials/footer.ejs") %>
+
+
+ 
+
+
   </body>
 
   </html>

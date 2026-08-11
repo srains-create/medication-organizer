@@ -772,3 +772,53 @@ async function loadDailyQuote() {
       "Medication Organizer";
   }
 }
+
+// shows the modal
+let modal_openers = document.querySelectorAll('.modal-opener');
+let modal_container = document.querySelector('#modal_container');
+let modal_closers = document.querySelectorAll('.modal-closer');
+
+for (opener of modal_openers) {
+  opener.addEventListener("click", openModal);
+}
+
+for (closer of modal_closers) {
+  closer.addEventListener("click", closeModal);
+}
+
+async function openModal(event) {
+  //modal type is stored in data-modal
+  //can put following code in diff function in case more modal types are added later
+  const modalType = event.currentTarget.dataset.modal;
+  console.log(`Modal type ${modalType}`);
+
+  //----POPULATING MODAL-----
+
+  //get identifying information
+  const medicationId = this.id;
+  
+  //ask the server (web api) for dose logs with medicationId of that user (wip)
+  console.log('fetching med dose logs...');
+  let response = await fetch(`/api/med-dose-logs/${this.id}`);
+  let medDoseLogs = await response.json();
+  
+  // modifying html
+  document.querySelector('.modal-content').textContent = 'modal popup works';
+
+  //wip doing html.
+
+  //show modal
+  modal_container.classList.add('show');
+  
+  
+}
+
+
+
+function closeModal() {
+  // hide modal
+  modal_container.classList.remove('show');
+
+  // depopulate modal
+};
+
