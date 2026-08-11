@@ -390,3 +390,29 @@ td {
     gap: 1rem;
     margin-bottom: 1rem;
 }
+
+.daily-quote {
+  position: fixed;
+  left: calc(50% + 140px);
+  bottom: 40px;
+  transform: translateX(-50%);
+
+  width: min(600px, 60%);
+  padding: 16px 24px;
+  box-sizing: border-box;
+  text-align: center;
+  z-index: 5;
+}
+
+.daily-quote blockquote {
+  margin: 0;
+}
+
+#dailyQuoteText {
+  margin: 0 0 8px;
+  font-style: italic;
+}
+
+#dailyQuoteAuthor {
+  margin: 0;
+}

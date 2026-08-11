@@ -234,8 +234,19 @@ router.post("/", async (req, res) => {
 });
 
 // UPDATE a medication
+// 
+
+// UPDATE a medication belonging to the logged in user
 router.put("/:id", async (req, res) => {
   const { id } = req.params;
+  const userId = req.session.user_id;
+
+  if (!userId) {
+    return res.status(401).json({
+      success: false,
+      message: "Please log in before updating a medication."
+    });
+  }
 
   if (!/^\d+$/.test(id)) {
     return res.status(400).json({
@@ -310,7 +321,6 @@ try {
       message: "Medication updated successfully.",
       data: rows[0]
     });
-
   } catch (error) {
     console.error("Update medication error:", error);
 
@@ -323,6 +333,38 @@ try {
 });
 
 // DELETE a medication
+// router.delete("/:id", async (req, res) => {
+//   try {
+//     const { id } = req.params;
+
+//     const [result] = await pool.query(
+//       "DELETE FROM medications WHERE medication_id = ?",
+//       [id]
+//     );
+
+//     if (result.affectedRows === 0) {
+//       return res.status(404).json({
+//         success: false,
+//         message: "Medication not found"
+//       });
+//     }
+
+//     res.json({
+//       success: true,
+//       message: "Medication deleted successfully"
+//     });
+//   } catch (error) {
+//     console.error("Delete medication error:", error);
+
+//     res.status(500).json({
+//       success: false,
+//       message: "Unable to delete medication",
+//       error: error.message
+//     });
+//   }
+// });
+
+// DELETE a medication belonging to the logged in user
 router.delete("/:id", async (req, res) => {
   const { id } = req.params;
   const userId = req.session.user_id;
