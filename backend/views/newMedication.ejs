@@ -7,10 +7,11 @@
   <main>
 
     
-    <h2 class="center-title">Add Medication</h2>
+    
   
 
     <form id="medicationForm">
+      <h2 class="center-title">Add Medication</h2>
 
       <label for="medicationName">
         Medication Name:
@@ -93,7 +94,8 @@
         maxlength="500"
       ></textarea>
 
-      <small id="notesCount">0 / 500 characters</small>
+      <!-- can uncomment once it actually counts chars -->
+      <!-- <small id="notesCount">0 / 500 characters</small> -->
 
       <br><br>
 
@@ -139,7 +141,7 @@
 
       <article
         id="drugSearchResult"
-        class="drug-search-result"
+        class="drug-search-result card"
         hidden>
 
         <h3 id="drugResultName"></h3>

@@ -9,10 +9,12 @@
     --main-font: rgb(5, 10, 5);
     --subtext: rgba(5, 10, 5, 0.463);
     --warning: rgb(255, 152, 152);
+    --warning-btn-bg: #e3afaf;
 
     /* transprent */
     --shadow: #8ab08825; /* for hovering etc. */
     --shadow2: #8ab08858; /* darker */
+    --transparent-font: rgba(0, 0, 0, 0.488); /* like for button text :) */
     --drop-shadow: 0px 0px 10px var(--shadow2);
 
     --quicksand: Quicksand, 'Courier New', Courier, monospace;
@@ -30,13 +32,38 @@
     background-color: var(--accent);
 }
 
+.bold {
+    font-weight: bold;
+    color: var(--transparent-font);
+}
+
+/* pill pattern on login/signup screens */
+.login {
+    background-image: url('/img/login-bg2.png');
+}
+
+/* gen form stuff */
+form {
+    padding: 2rem;
+    box-shadow: var(--drop-shadow);
+    border-radius: 1rem;
+    text-align: center;
+}
+
 .card {
-    padding: 1rem;
+    padding: 0.7rem 1rem;
     border-radius: 0.5rem;
     box-shadow: var(--drop-shadow);
     z-index: 1;
+    width: min(40rem, 90%);
 }
 
+.warning-btn {
+    background-color: var(--warning-btn-bg);
+}
+i {
+    color: var(--transparent-font);
+}
 
 /* grid body */
 body {
@@ -65,6 +92,10 @@ body {
     z-index: 1;
  }
 
+.nav-link-wrapper > a:hover {
+    background-color: var(--shadow2);
+}
+
 .nav-end{
     display: flex;
     flex-direction: column;
@@ -79,9 +110,6 @@ body {
 
  #logout-link {
     background-color: var(--accent2);
- }
- #logout-link:hover{
-    box-shadow: var(--drop-shadow);
  }
 
 
@@ -212,13 +240,13 @@ textarea:focus{
  }
 
  a:hover, button:hover {
-    background-color: var(--shadow);
+    filter: brightness(1.05);
     transition: 0.3s;
     cursor: pointer; /* a has this by default, this is for button */
  }
 
  .small {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
  }
  .accent {
     background-color: var(--accent);
@@ -233,7 +261,7 @@ textarea:focus{
     border: none;
     border-radius: 0.2rem;
     background-color: var(--accent);
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     padding: var(--btn-link-padding);
     margin: 0;
  }
@@ -255,15 +283,30 @@ h3 {
     margin: 0.5rem 0;
 }
 
-/* give space bt the buttons */
+/* eg. at medication */
 .crud-btn-wrapper {
     margin-top: 1rem;
-    display: flex;
+    
     gap: 0.5rem;
     justify-content: flex-end;
+    border-top: 2px dashed var(--shadow2);
+    padding-top: 0.8rem;
 }
 
+.spread {
+    justify-content: space-between;
+    align-items: center;
+    display: flex;
+}
 
+.flex-grouper {
+    display: flex;
+    gap: 0.5rem;
+}
+.flex-grouper.right {
+    display: flex;
+    justify-content: flex-end;
+}
 
 /* for dose history */
 table {
@@ -302,9 +345,7 @@ td {
     border: 1px solid var(--shadow2);
     border-radius: 0.3rem;
  }
- .medication-card {
-    width: min(40rem, 90%);
- }
+ 
 .medication-card.compact-view {
     padding: 0.7rem 1rem;
 }
@@ -326,13 +367,7 @@ td {
 }
 
 .taken-button {
-  background-color: #3f8f62;
-  color: white;
-}
-
-.missed-button {
-  background-color: #b35454;
-  color: white;
+  background-color: #9acfb3;
 }
 
 .doseStatusButton:disabled {
@@ -358,16 +393,24 @@ td {
 }
 
 #medicationForm {
-    width: min(300px, 90%);
+    width: min(25rem, 90%);
     margin: 0 auto;
     margin-bottom: 5rem;
 
+}
+/* results message when adding medication */
+#formMessage {
+    text-align: center;
 }
 
 .center-title {
     width: min(500px, 90%);
     margin: 0 auto;
     margin-bottom: 2rem;
+    text-align: center;
+}
+
+.drug-search-heading {
     text-align: center;
 }
 
@@ -382,6 +425,10 @@ td {
 #savedMedicationsSection[hidden],
 #drugSearchSection[hidden] {
     display: none !important;
+}
+
+#drugSearchResult {
+    max-width: min(45rem, 65dvw);
 }
 
 .medication-page-actions {
@@ -441,3 +488,46 @@ td {
     gap: 0.5rem;
     margin-top: 1rem;
 }
+
+
+/* ------ modal styling ------ */
+
+/* hides modal container */
+.modal-container {
+    display: hidden;
+    z-index: 1;
+    background-color: var(--transparent-font);
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 5rem;
+
+    /* hides modal */
+    opacity: 0;
+    pointer-events: none; /* click through modal */
+
+    transition: opacity 0.3s ease;
+}
+
+.modal-container.show {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.modal {
+    background-color: var(--background);
+    width: min(30rem, 60vw);
+    padding: 1rem;
+    border-radius: 0.5rem;
+}
+/* modal header */
+.modal h1 {
+    margin: 0;
+    padding: 0.5rem 0;
+}
+

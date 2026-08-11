@@ -66,93 +66,103 @@
                       <strong>Notes:</strong>
                       <%= medications[i].notes || "No notes" %>
                     </p>
+                    
+                    <div class="medication-actions crud-btn-wrapper spread">
+                      <!-- left side of button row -->
+                      <div class="flex-grouper left">
+                        <button type="button" class="doseStatusButton taken-button bold"
+                          data-medication-id="<%= medications[i].medication_id %>"
+                          data-medication-name="<%= medications[i].medication_name %>" data-status="taken">
+                          Mark as Taken
+                        </button>
+                        <button type="button" class="doseStatusButton missed-button warning-btn bold"
+                          data-medication-id="<%= medications[i].medication_id %>"
+                          data-medication-name="<%= medications[i].medication_name %>" data-status="missed">
+                          Mark as Missed
+                        </button>
+                        <button class="small accent2 modal-opener" data-modal="meds-dose-log"
+                          id="<%= medications[i].medication_id %>">
+                          <!-- dose history -->
+                          <i class="fa-regular fa-clock"></i>
+                        </button>
+                      </div>
 
-                    <div class="medication-actions crud-btn-wrapper">
-                      <button type="button" class="doseStatusButton taken-button"
-                        data-medication-id="<%= medications[i].medication_id %>"
-                        data-medication-name="<%= medications[i].medication_name %>" data-status="taken">
-                        Mark as Taken
-                      </button>
-
-
-                      <button type="button" class="doseStatusButton missed-button"
-                        data-medication-id="<%= medications[i].medication_id %>"
-                        data-medication-name="<%= medications[i].medication_name %>" data-status="missed">
-                        Mark as Missed
-                      </button>
-
-                      <a href="/medication/edit?medicationId=<%= medications[i].medication_id %>" class="small accent2">
-                        Edit
-                      </a>
-                      <button type="button" class="deleteMedicationButton accent2"
-                        data-medication-id="<%= medications[i].medication_id %>">
-                        Delete
-                      </button>
+                      <!-- right side of button row -->
+                      <div class="flex-grouper right">
+                        <a href="/medication/edit?medicationId=<%= medications[i].medication_id %>"
+                          class="small accent2">
+                          <i class="fa-regular fa-pen-to-square"></i>
+                          <!-- edit button -->
+                        </a>
+                        <button type="button" class="deleteMedicationButton warning-btn"
+                          data-medication-id="<%= medications[i].medication_id %>">
+                          <i class="fa-regular fa-trash-can"></i>
+                          <!-- delete button -->
+                        </button>
+                      </div>
                     </div>
                     <p class="doseMessage" aria-live="polite"></p>
-
-                  </div>
-
-                  <% } %>
-
+                    </div>
                     <% } %>
-          </div>
 
-          <section id="drugSearchSection" class="drug-search-section" hidden>
+                      <% } %>
+                  
 
-            <div class="drug-search-heading">
-              <h3>Search Medication Information</h3>
+                  <section id="drugSearchSection" class="drug-search-section" hidden>
 
-              <button type="button" id="closeDrugSearchButton">
-                Back to Medications
-              </button>
-            </div>
+                    <div class="drug-search-heading">
+                      <h3>Search Medication Information</h3>
 
-            <p>
-              Search OpenFDA for general medication information.
-            </p>
+                      <button type="button" id="closeDrugSearchButton">
+                        Back to Medications
+                      </button>
+                    </div>
 
-            <div class="drug-search-controls">
-              <label for="drugSearchInput">
-                Medication Name:
-              </label>
+                    <p>
+                      Search OpenFDA for general medication information.
+                    </p>
 
-              <input type="text" id="drugSearchInput" maxlength="150" placeholder="Example: ibuprofen">
+                    <div class="drug-search-controls">
+                      <label for="drugSearchInput">
+                        Medication Name:
+                      </label>
 
-              <button type="button" id="drugSearchButton">
-                Search OpenFDA
-              </button>
-            </div>
+                      <input type="text" id="drugSearchInput" maxlength="150" placeholder="Example: ibuprofen">
 
-            <p id="drugSearchMessage" class="api-message" aria-live="polite">
-            </p>
+                      <button type="button" id="drugSearchButton">
+                        Search OpenFDA
+                      </button>
+                    </div>
 
-            <article id="drugSearchResult" class="drug-search-result" hidden>
+                    <p id="drugSearchMessage" class="api-message" aria-live="polite">
+                    </p>
 
-              <h3 id="drugResultName"></h3>
+                    <article id="drugSearchResult" class="drug-search-result card" hidden>
 
-              <p>
-                <strong>Manufacturer:</strong>
-                <span id="drugResultManufacturer"></span>
-              </p>
+                      <h3 id="drugResultName"></h3>
 
-              <div>
-                <strong>Purpose or Indications:</strong>
-                <p id="drugResultPurpose"></p>
-              </div>
+                      <p>
+                        <strong>Manufacturer:</strong>
+                        <span id="drugResultManufacturer"></span>
+                      </p>
 
-              <div>
-                <strong>Warnings:</strong>
-                <p id="drugResultWarnings"></p>
-              </div>
+                      <div>
+                        <strong>Purpose or Indications:</strong>
+                        <p id="drugResultPurpose"></p>
+                      </div>
 
-              <p class="medical-disclaimer">
-                OpenFDA information is provided for educational and organizational
-                purposes only. It is not medical advice and does not replace guidance
-                from a doctor, pharmacist, or other healthcare professional.
-              </p>
-            </article>
-          </section>
+                      <div>
+                        <strong>Warnings:</strong>
+                        <p id="drugResultWarnings"></p>
+                      </div>
+
+                      <p class="medical-disclaimer">
+                        OpenFDA information is provided for educational and organizational
+                        purposes only. It is not medical advice and does not replace guidance
+                        from a doctor, pharmacist, or other healthcare professional.
+                      </p>
+                    </article>
+                  </section>
         </section>
 
         <section id="dailyQuoteSection" class="daily-quote" aria-label="Daily motivational quote">
@@ -167,7 +177,32 @@
 
       </main>
 
+           <!-- modal -->
+       <div class="modal-container" id="modal_container">
+          <div class="modal">
+            <div class="spread">
+              <h1>
+                <i class="fa-regular fa-clock"></i>
+                Dose History
+              </h1>
+              <button class="modal-closer" data-modal="meds-dose-log">
+                <i class="fa-solid fa-x"></i>
+              </button>
+            </div>
+            <div class="modal-content">
+                WALLAHI
+            </div>
+            
+          </div>
+       </div>
+
+
       <%- include("partials/footer.ejs") %>
+
+
+ 
+
+
   </body>
 
   </html>

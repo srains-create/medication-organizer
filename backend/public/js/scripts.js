@@ -772,3 +772,59 @@ async function loadDailyQuote() {
       "Medication Organizer";
   }
 }
+
+// shows the modal
+let modal_openers = document.querySelectorAll('.modal-opener');
+let modal_container = document.querySelector('#modal_container');
+let modal_closers = document.querySelectorAll('.modal-closer');
+
+for (opener of modal_openers) {
+  opener.addEventListener("click", handleMedsModalClick);
+}
+
+for (closer of modal_closers) {
+  closer.addEventListener("click", closeModal);
+}
+
+function handleMedsModalClick(event) {
+  const modalType = event.currentTarget.dataset.modal;
+  console.log(`handleModalClick() type detected: ${modalType}`);
+  openModal(modalType, {
+    med_id: this.id
+  });
+}
+
+async function openModal(modalType, options = {}) {
+  //---show modal for MEDICATION-SPECIFIC LOGS---//
+  if (modalType == 'meds-dose-log') {
+  //----POPULATING MODAL-----//
+
+    //get identifying information
+    const med_id = options.med_id;
+    
+    //ask the server (web api) for dose logs with medicationId of that user (wip)
+    console.log('fetching med dose logs...');
+    let response = await fetch(`/api/med-dose-logs/${med_id}`);
+    let logs = await response.json();
+    
+    // modifying html
+    document.querySelector('.modal-content').textContent = 'modal popup works';
+
+    //wip changing html to show logs.
+
+  }
+  //show modal
+  modal_container.classList.add('show');
+  
+  
+}
+
+
+
+function closeModal() {
+  // hide modal
+  modal_container.classList.remove('show');
+
+  // depopulate modal
+};
+

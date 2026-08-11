@@ -45,14 +45,15 @@
                 <a
                   href="/dose_history/edit/<%= doseLogs[i].dose_log_id %>"
                   class="small bg-accent">
-                  Edit
-                  
+                  <i class="fa-regular fa-pen-to-square"></i>
+                  <!-- edit dose history button -->
                 </a>
                 <button
                   type="button"
-                  class="deleteDoseButton"
+                  class="deleteDoseButton warning-btn"
                   data-id="<%= doseLogs[i].dose_log_id %>">
-                  Delete
+                  <i class="fa-regular fa-trash-can"></i>
+                  <!-- delete dose history entry button -->
                 </button>
                 </div>
               </td>
