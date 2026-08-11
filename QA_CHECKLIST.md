@@ -330,7 +330,7 @@ All tested application pages loaded correctly after a direct browser refresh. Ex
 
 ## Invalid URLs
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -340,7 +340,9 @@ Tests:
 4. Open invalid dose history ID.
 5. Confirm server remains running.
 
-Result:
+Result: PASS
+
+Invalid URLs and invalid record IDs returned appropriate not found responses without crashing the application. The server remained available after each test.
 
 ## Static Assets
 
