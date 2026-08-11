@@ -213,10 +213,10 @@ deleteMedicationButtons.forEach(function(button) {
 
 async function deleteMedication(event) {
   let medicationId =
-    event.target.dataset.medicationId;
+    event.currentTarget.dataset.medicationId;
 
-  let confirmed = confirm(
-    "Are you sure you want to delete this medication?"
+  let confirmed = await openModal("confirm", 
+    {message: "Are you sure you want to delete this medication?"}
   );
 
   if (!confirmed) {
@@ -508,6 +508,12 @@ async function createDoselog(event) {
 
     doseMessage.textContent =
       `${medicationName} marked as ${status} successfully.`;
+
+    //remove msg after a bit
+    setTimeout(() => {
+      doseMessage.textContent = '';
+    }, 2000);
+
   } catch (error) {
     console.error("Create dose log request failed:", error);
     doseMessage.textContent =
@@ -790,41 +796,154 @@ function handleMedsModalClick(event) {
   const modalType = event.currentTarget.dataset.modal;
   console.log(`handleModalClick() type detected: ${modalType}`);
   openModal(modalType, {
-    med_id: this.id
+    med_id: this.id,
   });
 }
 
+// openModal() takes different options depending on modalType
+// modalType: 'confirm'/'alert' -> options: message (the message to be displayed)
+// modalType: 'meds-dose-log' -> options: med_id (the medication to get dose logs for)
 async function openModal(modalType, options = {}) {
-  //---show modal for MEDICATION-SPECIFIC LOGS---//
-  if (modalType == 'meds-dose-log') {
-  //----POPULATING MODAL-----//
+  // CUSTOM CONFIRM/ALERT 
+  if (modalType == 'confirm' || modalType == 'alert') {
+    console.log('showing confirm modal');
+    // set modal display
 
-    //get identifying information
+    // hide X button
+    document.querySelector('#modal-xmark').hidden = true;
+
+    //show message
+    let modalContent = document.querySelector('.modal-content');
+    let message = document.createElement('p');
+    message.textContent = options.message;
+    modalContent.appendChild(message);
+
+    //get buttons
+    let ok_btn = document.querySelector("#ok-btn");
+    let cancel_btn = document.querySelector("#cancel-btn");
+
+    //show buttons
+    ok_btn.hidden = false;
+    if (modalType == 'confirm') {
+      cancel_btn.hidden = false;
+    } else {
+      cancel_btn.hidden = true;
+    }
+
+    //show modal
+    modal_container.classList.add('show');
+
+    return new Promise((resolve) => {
+      ok_btn.onclick = () => {
+        resolve(true);
+        closeModal();
+      };
+
+      cancel_btn.onclick = () => {
+        resolve(false);
+        closeModal();
+      }
+    });
+  }
+  //---MEDICATION.EJS LOGS---//
+  else if (modalType == 'meds-dose-log') {
+    // show X button
+    document.querySelector('#modal-xmark').hidden = false;
+    // hide ok/cancel buttons
+    let ok_btn = document.querySelector("#ok-btn");
+    let cancel_btn = document.querySelector("#cancel-btn");
+    ok_btn.hidden = true;
+    cancel_btn.hidden = true;
+
+    //----POPULATING MODAL-----//
+
+    //get med id
     const med_id = options.med_id;
     
-    //ask the server (web api) for dose logs with medicationId of that user (wip)
+    //ask the server (web api) for med dose logs
     console.log('fetching med dose logs...');
-    let response = await fetch(`/api/med-dose-logs/${med_id}`);
-    let logs = await response.json();
-    
-    // modifying html
-    document.querySelector('.modal-content').textContent = 'modal popup works';
+    let url = `/api/med-dose-logs/${med_id}`;
+    let response = await fetch(url);
+    let rows = await response.json();
+    console.log(`fetched med dose logs from ${url}`);
 
-    //wip changing html to show logs.
+    // set modal header
+    document.querySelector('.modal-header').innerHTML = 
+    `<i class="fa-regular fa-clock"></i>
+       Dose History`;
 
+    // if no records found
+    if (rows.length == 0) {
+      let msg = document.createElement('p');
+      msg.textContent = "No dose history found for this medication.";
+      document.querySelector('.modal-content').appendChild(msg);
+    } 
+    // display records
+    else {
+      // generate table
+      const table = document.createElement("table");
+      const thead = table.createTHead();
+      const headerRow = thead.insertRow();
+      const cols = [
+        // label = frontend col name, attr = backend col name
+        {label: "Scheduled Date", attr: "scheduled_date"},
+        {label: "Status", attr: "status"},
+        {label: "Time Taken", attr: "time_taken"},
+        {label: "Notes", attr: "notes"},
+      ];
+
+      // generating table header
+      cols.forEach(col => {
+        const th = document.createElement("th");
+        th.textContent = col.label;
+        headerRow.appendChild(th);
+      });
+
+      // generating table body
+      const tBody = table.createTBody();
+
+      rows.forEach(row => {
+        let tr = tBody.insertRow();
+        cols.forEach(col => {
+          const td = tr.insertCell();
+
+          //getting cell value
+          let cellValue = row[col.attr]; // eg. row[i].notes
+
+          // convert date into readable value
+          if (col.attr == "scheduled_date") {
+            cellValue = new Date(cellValue).toLocaleDateString();
+          }
+
+          // placing cell value in cell
+          td.textContent = cellValue; 
+          console.log(row[col.attr]);
+        })
+        
+        tBody.appendChild(tr);
+        // put generated table in html
+        document.querySelector('.modal-content').appendChild(table);
+      }
+    )};
+
+    //show modal
+    modal_container.classList.add('show');
   }
-  //show modal
-  modal_container.classList.add('show');
+
+  
   
   
 }
-
-
 
 function closeModal() {
   // hide modal
   modal_container.classList.remove('show');
 
   // depopulate modal
-};
+  let modalHeader = document.querySelector('.modal-header');
+  let modalContent = document.querySelector('.modal-content');
+  modalHeader.innerHTML = "";
+  modalContent.innerHTML = "";
 
+
+  };
