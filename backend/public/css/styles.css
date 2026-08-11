@@ -9,6 +9,7 @@
     --main-font: rgb(5, 10, 5);
     --subtext: rgba(5, 10, 5, 0.463);
     --warning: rgb(255, 152, 152);
+    --warning-btn-bg: #e3afaf;
 
     /* transprent */
     --shadow: #8ab08825; /* for hovering etc. */
@@ -42,6 +43,9 @@
     z-index: 1;
 }
 
+.warning-btn {
+    background-color: var(--warning-btn-bg);
+}
 
 /* grid body */
 body {
@@ -223,7 +227,7 @@ textarea:focus{
  }
 
  .small {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
  }
  .accent {
     background-color: var(--accent);
@@ -238,7 +242,7 @@ textarea:focus{
     border: none;
     border-radius: 0.2rem;
     background-color: var(--accent);
-    font-size: 1.2rem;
+    font-size: 1.1rem;
     padding: var(--btn-link-padding);
     margin: 0;
  }
@@ -266,6 +270,8 @@ h3 {
     display: flex;
     gap: 0.5rem;
     justify-content: flex-end;
+    border-top: 2px dashed var(--shadow2);
+    padding-top: 0.8rem;
 }
 
 
@@ -331,13 +337,13 @@ td {
 }
 
 .taken-button {
-  background-color: #3f8f62;
-  color: white;
+  background-color: #9acfb3;
+  color: var(--main-font);
 }
 
 .missed-button {
-  background-color: #b35454;
-  color: white;
+  background-color: var(--warning-btn-bg);
+  color: var(--main-font);
 }
 
 .doseStatusButton:disabled {

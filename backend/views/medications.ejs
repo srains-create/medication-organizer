@@ -75,18 +75,20 @@
                       </button>
 
 
-                      <button type="button" class="doseStatusButton missed-button"
+                      <button type="button" class="doseStatusButton missed-button warning-btn"
                         data-medication-id="<%= medications[i].medication_id %>"
                         data-medication-name="<%= medications[i].medication_name %>" data-status="missed">
                         Mark as Missed
                       </button>
 
                       <a href="/medication/edit?medicationId=<%= medications[i].medication_id %>" class="small accent2">
-                        Edit
+                        <i class="fa-regular fa-pen-to-square"></i>
+                        <!-- edit button -->
                       </a>
                       <button type="button" class="deleteMedicationButton accent2"
                         data-medication-id="<%= medications[i].medication_id %>">
-                        Delete
+                        <i class="fa-regular fa-trash-can"></i>
+                        <!-- delete button -->
                       </button>
                     </div>
                     <p class="doseMessage" aria-live="polite"></p>
