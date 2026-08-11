@@ -358,10 +358,14 @@ td {
 }
 
 #medicationForm {
-    width: min(300px, 90%);
+    width: min(25rem, 90%);
     margin: 0 auto;
     margin-bottom: 5rem;
 
+}
+/* results message when adding medication */
+#formMessage {
+    text-align: center;
 }
 
 .center-title {
@@ -382,6 +386,10 @@ td {
 #savedMedicationsSection[hidden],
 #drugSearchSection[hidden] {
     display: none !important;
+}
+
+#drugSearchResult {
+    max-width: min(45rem, 65dvw);
 }
 
 .medication-page-actions {
