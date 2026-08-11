@@ -37,7 +37,7 @@
 }
 
 .card {
-    padding: 1rem;
+    padding: 0.7rem 1rem;
     border-radius: 0.5rem;
     box-shadow: var(--drop-shadow);
     z-index: 1;
@@ -265,7 +265,7 @@ h3 {
     margin: 0.5rem 0;
 }
 
-/* give space bt the buttons */
+/* eg. at medication */
 .crud-btn-wrapper {
     margin-top: 1rem;
     display: flex;
@@ -275,7 +275,18 @@ h3 {
     padding-top: 0.8rem;
 }
 
+.crud-btn-wrapper.spread {
+    justify-content: space-between;
+}
 
+.flex-grouper {
+    display: flex;
+    gap: 0.5rem;
+}
+.flex-grouper.right {
+    display: flex;
+    justify-content: flex-end;
+}
 
 /* for dose history */
 table {
