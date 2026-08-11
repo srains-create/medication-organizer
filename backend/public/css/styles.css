@@ -92,6 +92,10 @@ body {
     z-index: 1;
  }
 
+.nav-link-wrapper > a:hover {
+    background-color: var(--shadow2);
+}
+
 .nav-end{
     display: flex;
     flex-direction: column;
@@ -106,9 +110,6 @@ body {
 
  #logout-link {
     background-color: var(--accent2);
- }
- #logout-link:hover{
-    box-shadow: var(--drop-shadow);
  }
 
 
