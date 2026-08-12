@@ -189,16 +189,24 @@ footer {
     background-color: var(--background);
     box-shadow: var(--drop-shadow);
     gap: 5px;
+
+    /* overwrite default form styling */
+    width: 11rem;
+    margin-bottom: 0;
  }
  .signup-form > input {
     background-color: var(--background);
     padding: 0.6rem;
     font-size: 1rem;
  }
- 
+ .signup-form > label{
+    text-align: left;
+ }
  #signup-btn {
     margin-top: 1rem;
  }
+
+
 /* go to login/signup links */
 a.tiny-link {
     color: var(--subtext);
