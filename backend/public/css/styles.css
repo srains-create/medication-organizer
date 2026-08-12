@@ -6,7 +6,7 @@
     --accent2: #b7d7b1;
     
     /* dark to light */
-    --main-font: rgb(52, 73, 52);
+    --main-font: rgb(82, 94, 82);
     --subtext: rgba(10, 18, 10, 0.463);
     --warning: rgb(255, 152, 152);
     --warning-btn-bg: #e3afaf;
@@ -48,6 +48,9 @@ form {
     box-shadow: var(--drop-shadow);
     border-radius: 1rem;
     text-align: center;
+    width: min(25rem, 90%);
+    margin: 0 auto;
+    margin-bottom: 5rem;
 }
 
 .card {
@@ -63,6 +66,11 @@ form {
 }
 i {
     color: var(--transparent-font);
+    /* stop icons from changing element width in the slight delay it takes to load them in */
+    /* most noticeable in nav bar */
+    min-width: 1.25em;
+    display: inline-block;
+    width: 1.25em;
 }
 
 /* grid body */
@@ -181,15 +189,24 @@ footer {
     background-color: var(--background);
     box-shadow: var(--drop-shadow);
     gap: 5px;
+
+    /* overwrite default form styling */
+    width: 11rem;
+    margin-bottom: 0;
  }
  .signup-form > input {
     background-color: var(--background);
     padding: 0.6rem;
     font-size: 1rem;
  }
+ .signup-form > label{
+    text-align: left;
+ }
  #signup-btn {
     margin-top: 1rem;
  }
+
+
 /* go to login/signup links */
 a.tiny-link {
     color: var(--subtext);
@@ -224,7 +241,7 @@ select, textarea, input {
     border-radius: 0.2rem;
     font-family: var(--quicksand);
     border: 2px solid var(--accent2);
-    
+    color: var(--main-font);
 }
 
 select:focus,
@@ -233,8 +250,8 @@ textarea:focus{
     border: 2px solid var(--accent2);
     box-shadow: var(--drop-shadow);
     outline: none; 
+    transition: 0.3s ease;
 }
-
 
 /* make links look like buttons */
  a, a:visited {
@@ -410,12 +427,6 @@ td {
     margin: 0;
 }
 
-#medicationForm {
-    width: min(25rem, 90%);
-    margin: 0 auto;
-    margin-bottom: 5rem;
-
-}
 /* results message when adding medication */
 #formMessage {
     text-align: center;
@@ -468,6 +479,7 @@ td {
     width: min(400px, 90%);
     margin: 0 auto;
     gap: 0.75rem;
+    text-align: left;
 }
 #editDoseForm input,
 #editDoseForm select,
@@ -529,7 +541,6 @@ td {
     margin-bottom: 30px;
     padding: 15px 10px;
     box-sizing: border-box;
-    text-align: center;
 }
 
 .sidebar-quote blockquote {
@@ -548,3 +559,4 @@ td {
     margin: 0;
     font-size: 13px;
 }
+

@@ -759,7 +759,7 @@ async function loadDailyQuote() {
 
   try {
     const response = await fetch(
-      "https://api.quotable.io/quotes/random?tags=inspirational%7Csuccess%7Cwisdom&maxLength=180"
+      "https://dummyjson.com/quotes/random"
     );
 
     if (!response.ok) {
@@ -768,18 +768,19 @@ async function loadDailyQuote() {
 
     const quotes = await response.json();
 
-    if (!Array.isArray(quotes) || quotes.length === 0) {
-      throw new Error("No quote was returned");
-    }
+    // if (!Array.isArray(quotes) || quotes.length === 0) {
+    //   throw new Error("No quote was returned");
+    // }
 
-    const quote = quotes[0];
+    const quote = quotes.quote;
+    const author = quotes.author;
 
     dailyQuoteText.textContent =
-      `"${quote.content}"`;
+      `"${quote}"`;
 
     dailyQuoteAuthor.textContent =
-      quote.author
-        ? `By ${quote.author}`
+      author
+        ? `By ${author}`
         : "Author unavailable";
 
   } catch (error) {
@@ -877,11 +878,12 @@ async function openModal(modalType, options = {}) {
     //get med id
     const med_id = options.med_id;
     
-    //ask the server (web api) for med dose logs
+    //query server (web api) for med dose logs
     console.log('fetching med dose logs...');
     let url = `/api/med-dose-logs/${med_id}`;
     let response = await fetch(url);
-    let rows = await response.json();
+    let data = await response.json();
+    let rows = data.data;
     console.log(`fetched med dose logs from ${url}`);
 
     // set modal header
@@ -933,8 +935,7 @@ async function openModal(modalType, options = {}) {
           }
 
           // placing cell value in cell
-          td.textContent = cellValue; 
-          console.log(row[col.attr]);
+          td.textContent = cellValue;
         })
         
         tBody.appendChild(tr);

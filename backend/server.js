@@ -39,10 +39,6 @@ app.use((req, res, next) => {
   next();
 });
 
-// app.use("/api/medications", medicationRoutes);
-// app.use("/api/pharmacies", pharmacyRoutes);
-// app.use("/api/dose-logs", doseLogRoutes);
-
 function isAuthenticated(req, res, next) {
   if (!req.session || !req.session.authenticated) {
     return res.redirect("/login");
@@ -284,17 +280,6 @@ app.get("/api/database-test", isAuthenticated, async (req, res) => {
     });
   }
 });
-
-// app.get('/api/med-dose-logs/:medicationId', isAuthenticated, async (req,res) => {
-//   const medicationId = req.params.medicationId;
-//   const userId = req.session.user_id;
-//   const[medDoseLogs] = await pool.query( 
-//     `SELECT * 
-//     FROM dose_logs 
-//     WHERE user_id = ${userId} AND medication_id = ${medicationId}`
-//   )
-//   res.send(medDoseLogs);
-// })
 
 app.get("/api/med-dose-logs/:medicationId", isAuthenticated, async (req, res) => {
   try {
