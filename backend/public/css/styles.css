@@ -221,7 +221,7 @@ a.tiny-link {
 .nav-link-wrapper {
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 0.5rem;
     margin-top: 3rem
  }
 
