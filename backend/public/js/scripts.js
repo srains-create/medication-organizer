@@ -852,12 +852,22 @@ async function openModal(modalType, options = {}) {
     modal_container.classList.add('show');
 
     return new Promise((resolve) => {
-      ok_btn.onclick = () => {
+      ok_btn.onclick = (e) => {
+        e.stopPropagation();
+        console.log('promise resolve true');
         resolve(true);
         closeModal();
       };
 
-      cancel_btn.onclick = () => {
+      cancel_btn.onclick = (e) => {
+        e.stopPropagation();
+        console.log('promise resolve false');
+        resolve(false);
+        closeModal();
+      }
+
+      modal_container.onclick = () => {
+        console.log('promise resolve false');
         resolve(false);
         closeModal();
       }
