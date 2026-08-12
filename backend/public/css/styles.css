@@ -6,7 +6,7 @@
     --accent2: #b7d7b1;
     
     /* dark to light */
-    --main-font: rgb(52, 73, 52);
+    --main-font: rgb(82, 94, 82);
     --subtext: rgba(10, 18, 10, 0.463);
     --warning: rgb(255, 152, 152);
     --warning-btn-bg: #e3afaf;
@@ -187,6 +187,7 @@ footer {
     padding: 0.6rem;
     font-size: 1rem;
  }
+ 
  #signup-btn {
     margin-top: 1rem;
  }
@@ -224,7 +225,7 @@ select, textarea, input {
     border-radius: 0.2rem;
     font-family: var(--quicksand);
     border: 2px solid var(--accent2);
-    
+    color: var(--main-font);
 }
 
 select:focus,
@@ -529,7 +530,6 @@ td {
     margin-bottom: 30px;
     padding: 15px 10px;
     box-sizing: border-box;
-    text-align: center;
 }
 
 .sidebar-quote blockquote {
@@ -548,3 +548,4 @@ td {
     margin: 0;
     font-size: 13px;
 }
+
