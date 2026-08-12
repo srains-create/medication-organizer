@@ -934,8 +934,7 @@ async function openModal(modalType, options = {}) {
           }
 
           // placing cell value in cell
-          td.textContent = cellValue; 
-          console.log(row[col.attr]);
+          td.textContent = cellValue;
         })
         
         tBody.appendChild(tr);
