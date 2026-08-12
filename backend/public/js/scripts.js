@@ -759,7 +759,7 @@ async function loadDailyQuote() {
 
   try {
     const response = await fetch(
-      "https://api.quotable.io/quotes/random?tags=inspirational%7Csuccess%7Cwisdom&maxLength=180"
+      "https://dummyjson.com/quotes/random"
     );
 
     if (!response.ok) {
@@ -768,18 +768,19 @@ async function loadDailyQuote() {
 
     const quotes = await response.json();
 
-    if (!Array.isArray(quotes) || quotes.length === 0) {
-      throw new Error("No quote was returned");
-    }
+    // if (!Array.isArray(quotes) || quotes.length === 0) {
+    //   throw new Error("No quote was returned");
+    // }
 
-    const quote = quotes[0];
+    const quote = quotes.quote;
+    const author = quotes.author;
 
     dailyQuoteText.textContent =
-      `"${quote.content}"`;
+      `"${quote}"`;
 
     dailyQuoteAuthor.textContent =
-      quote.author
-        ? `By ${quote.author}`
+      author
+        ? `By ${author}`
         : "Author unavailable";
 
   } catch (error) {
