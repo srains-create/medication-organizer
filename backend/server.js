@@ -303,7 +303,7 @@ app.get("/api/med-dose-logs/:medicationId", isAuthenticated, async (req, res) =>
 
     const sql = `SELECT * FROM dose_logs
                 WHERE user_id = ?
-                AND medication_id = ?
+                  AND medication_id = ?
                 ORDER BY scheduled_date DESC`;
 
     const [rows] = await pool.query(sql, [
