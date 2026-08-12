@@ -242,6 +242,7 @@ textarea:focus{
     border: 2px solid var(--accent2);
     box-shadow: var(--drop-shadow);
     outline: none; 
+    transition: 0.3s ease;
 }
 
 /* make links look like buttons */
