@@ -6,9 +6,18 @@
             Manage your medications, dose history, and preferred pharmacies.
         </small>
         <div class="nav-link-wrapper">
-            <a href="/">Medications</a>
-            <a href="/pharmacies">Pharmacies</a>
-            <a href="/dose_history">Dose History</a>
+            <a href="/">
+                <i class="fa-solid fa-pills"></i>
+                Medications
+            </a>
+            <a href="/pharmacies">
+                <i class="fa-solid fa-shop"></i>
+                Pharmacies
+            </a>
+            <a href="/dose_history">
+                <i class="fa-solid fa-clock"></i>
+                Dose History
+            </a>
         </div>
         
     </div>
@@ -29,7 +38,7 @@
         <p>logged in as <strong><%= session.user_name %></strong></p>
                 <a href="/logout" class="small" id="logout-link">
                     logout
-                    <img src="/img/logout-icon.png" class="icon">
+                     <i class="fa-solid fa-right-from-bracket"></i>
                     
                 </a>
                 

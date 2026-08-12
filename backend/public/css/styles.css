@@ -63,6 +63,11 @@ form {
 }
 i {
     color: var(--transparent-font);
+    /* stop icons from changing element width in the slight delay it takes to load them in */
+    /* most noticeable in nav bar */
+    min-width: 1.25em;
+    display: inline-block;
+    width: 1.25em;
 }
 
 /* grid body */
