@@ -241,7 +241,6 @@ textarea:focus{
     outline: none; 
 }
 
-
 /* make links look like buttons */
  a, a:visited {
     padding: var(--btn-link-padding);
