@@ -212,9 +212,9 @@ async function updateMedication(event) {
   let data = await response.json();
 
   if (data.success) {
-  await openModal("alert", {
-    message: data.message
-  });
+    await openModal('alert',
+      {message: data.message}
+    );
     window.location.href = "/";
   } else {
     document.querySelector("#editFormMessage").textContent =
@@ -426,9 +426,9 @@ document.querySelectorAll(".deletePharmacyButton")
       const pharmacyId = card.dataset.id;
       const pharmacyName = card.dataset.name;
 
-      const confirmed = await openModal("confirm", {
-        message: `Delete ${pharmacyName}?`
-      });
+      const confirmed = await openModal("confirm",
+        {message: `Delete ${pharmacyName}?`}
+      );
 
       if (!confirmed) {
         return;
@@ -483,9 +483,9 @@ async function createDoselog(event) {
 
   const medicationName = selectedButton.dataset.medicationName;
 
-  const confirmed = await openModal("confirm", {
-    message: `Mark ${medicationName} as ${status}?`
-  });
+  const confirmed = await openModal("confirm",
+    {message: `Mark ${medicationName} as ${status}?`}
+  );
   
   if (!confirmed) {
     return;
@@ -586,6 +586,14 @@ const searchButton = document.getElementById("drugSearchButton");
 if (searchButton) {
   searchButton.addEventListener("click", searchDrug);
 }
+let drugSearchInput = document.querySelector('#drugSearchInput')
+if (drugSearchInput !== null) {
+  drugSearchInput.addEventListener("keydown", (e) => {
+    if (e.key == "Enter") {
+      searchDrug();
+    };
+  });
+}
 
 async function searchDrug() {
 
@@ -680,7 +688,11 @@ if (editDoseForm) {
             }
 
             message.textContent = "Dose record updated successfully.";
-
+            
+            //redirect to dose history page
+            setTimeout(() => {
+              window.location.href = "/dose_history";
+            }, 800);
         } catch (error) {
             console.error(error);
             message.textContent = "Unable to update dose record.";
@@ -698,9 +710,9 @@ deleteDoseButtons.forEach(function(button) {
 
         const doseLogId = button.dataset.id;
 
-        const confirmed = await openModal("confirm", {
-          message: "Are you sure you want to delete this dose record?"
-        });
+        const confirmed = await openModal("confirm",
+            {message: "Are you sure you want to delete this dose record?"}
+        );
 
         if (!confirmed) {
             return;
@@ -717,11 +729,15 @@ deleteDoseButtons.forEach(function(button) {
 
             const data = await response.json();
             if (!response.ok || !data.success) {
-              await openModal("alert", {
-                message:
-                  data.message ||
-                  "Unable to delete dose record."
-              });
+                // alert(
+                //     data.message ||
+                //     "Unable to delete dose record."
+                // );
+                await openModal('alert', 
+                  { message: 
+                      (data.message || 
+                      "Unable to delete dose record.")
+                  })
                 return;
             }
 
@@ -734,9 +750,9 @@ deleteDoseButtons.forEach(function(button) {
                 "Delete dose record request failed:",
                 error
             );
-            await openModal("alert", {
-              message: "Unable to delete dose record right now."
-            });
+            await openModal ( 'alert',
+                {message: "Unable to delete dose record right now."}
+            );
         }
 
     });
@@ -764,7 +780,7 @@ async function loadDailyQuote() {
 
   try {
     const response = await fetch(
-      "https://api.quotable.io/quotes/random?tags=inspirational%7Csuccess%7Cwisdom&maxLength=180"
+      "https://dummyjson.com/quotes/random"
     );
 
     if (!response.ok) {
@@ -773,18 +789,19 @@ async function loadDailyQuote() {
 
     const quotes = await response.json();
 
-    if (!Array.isArray(quotes) || quotes.length === 0) {
-      throw new Error("No quote was returned");
-    }
+    // if (!Array.isArray(quotes) || quotes.length === 0) {
+    //   throw new Error("No quote was returned");
+    // }
 
-    const quote = quotes[0];
+    const quote = quotes.quote;
+    const author = quotes.author;
 
     dailyQuoteText.textContent =
-      `"${quote.content}"`;
+      `"${quote}"`;
 
     dailyQuoteAuthor.textContent =
-      quote.author
-        ? `By ${quote.author}`
+      author
+        ? `By ${author}`
         : "Author unavailable";
 
   } catch (error) {
@@ -829,8 +846,7 @@ async function openModal(modalType, options = {}) {
   // CUSTOM CONFIRM/ALERT 
   if (modalType == 'confirm' || modalType == 'alert') {
     console.log('showing confirm modal');
-    // set modal display
-
+    // ----PREPARING MODAL DISPLAY----
     // hide X button
     document.querySelector('#modal-xmark').hidden = true;
 
@@ -852,16 +868,26 @@ async function openModal(modalType, options = {}) {
       cancel_btn.hidden = true;
     }
 
-    //show modal
+    // unhide modal
     modal_container.classList.add('show');
 
     return new Promise((resolve) => {
-      ok_btn.onclick = () => {
+      ok_btn.onclick = (e) => {
+        e.stopPropagation();
+        console.log('promise resolve true');
         resolve(true);
         closeModal();
       };
 
-      cancel_btn.onclick = () => {
+      cancel_btn.onclick = (e) => {
+        e.stopPropagation();
+        console.log('promise resolve false');
+        resolve(false);
+        closeModal();
+      }
+
+      modal_container.onclick = () => {
+        console.log('promise resolve false');
         resolve(false);
         closeModal();
       }
@@ -882,11 +908,12 @@ async function openModal(modalType, options = {}) {
     //get med id
     const med_id = options.med_id;
     
-    //ask the server (web api) for med dose logs
+    //query server (web api) for med dose logs
     console.log('fetching med dose logs...');
     let url = `/api/med-dose-logs/${med_id}`;
     let response = await fetch(url);
-    let rows = await response.json();
+    let data = await response.json();
+    let rows = data.data;
     console.log(`fetched med dose logs from ${url}`);
 
     // set modal header
@@ -938,8 +965,7 @@ async function openModal(modalType, options = {}) {
           }
 
           // placing cell value in cell
-          td.textContent = cellValue; 
-          console.log(row[col.attr]);
+          td.textContent = cellValue;
         })
         
         tBody.appendChild(tr);

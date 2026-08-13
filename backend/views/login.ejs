@@ -5,10 +5,10 @@
   <h1>Medication Organizer</h1>
 
     <form action="/login" class="signup-form" method="POST">
-      <label for="username">Username</label>
-      <input type="text" name="username" id="username">
-      <label for="password">Password</label>
-      <input type="password" name="password" id="password">
+      <label for="username" class="bold">Username</label>
+      <input type="text" name="username" id="username" class="bold">
+      <label for="password" class="bold">Password</label>
+      <input type="password" name="password" id="password" class="bold">
       <button id="signup-btn">Log in</button>
       <div id="signup-error">
         <% if (typeof login_error != "undefined") { %>

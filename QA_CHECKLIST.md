@@ -22,7 +22,7 @@ BLOCKED: Test depends on unfinished work or an unavailable external service.
 
 ## Create Medication
 
-Status: PASS
+Status: DONE
 
 Tests:
 
@@ -32,13 +32,13 @@ Tests:
 4. Confirm record exists in MySQL.
 5. Confirm medication is linked to logged in user.
 
-Result:
+Result: PASS
 
 Medication creation works correctly and uses the logged in user's session ownership.
 
 ## View Medication
 
-Status: PASS
+Status: DONE
 
 Tests:
 
@@ -49,13 +49,13 @@ Tests:
 5. Test GET /api/medications.
 6. Confirm API only returns logged in user's medications.
 
-Result:
+Result: PASS
 
 Medication page and GET API are filtered using the logged in user's account.
 
 ## Edit Medication
 
-Status: PASS
+Status: DONE
 
 Tests:
 
@@ -66,13 +66,13 @@ Tests:
 5. Attempt to edit another user's medication.
 6. Confirm unauthorized access is rejected.
 
-Result:
+Result: PASS
 
 Medication editing works and ownership checks prevent users from editing another user's medication.
 
 ## Delete Medication
 
-Status: PASS
+Status: DONE
 
 Tests:
 
@@ -83,7 +83,7 @@ Tests:
 5. Attempt to delete another user's medication.
 6. Confirm unauthorized deletion is rejected.
 
-Result:
+Result: PASS
 
 Medication deletion works and ownership protection is enforced.
 
@@ -101,33 +101,33 @@ Required fields prevented submission. No blank medication was created.
 
 ## Invalid Inputs
 
-Status: PASS
+Status: DONE
 
-Result:
+Result: PASS
 
 Invalid scheduled time and date values were rejected with a 400 validation response.
 
 ## Very Long Inputs
 
-Status: PASS
+Status: DONE
 
-Result:
+Result: PASS
 
 Medication names longer than 150 characters were rejected with a clear validation message.
 
 ## Special Characters
 
-Status: PASS
+Status: DONE
 
-Result:
+Result: PASS
 
 Medication values containing apostrophes, ampersands, quotation marks, parentheses, number signs, and other symbols displayed correctly.
 
 ## Duplicate Submissions
 
-Status: PASS
+Status: DONE
 
-Result:
+Result: PASS
 
 Rapidly double clicking the Add Medication button created only one medication record. The submit button is disabled while the request is processing.
 
@@ -137,7 +137,7 @@ Rapidly double clicking the Add Medication button created only one medication re
 
 ## Create Taken Record
 
-Status: PASS
+Status: DONE
 
 Tests:
 
@@ -147,13 +147,13 @@ Tests:
 4. Confirm record exists in MySQL.
 5. Confirm record belongs to logged in user.
 
-Result:
+Result: PASS
 
-PASS. Medication "test2 edited" was marked as taken. Dose History displayed the new record with scheduled date 2026-08-11 and time taken 09:47:02. MySQL confirmed a new dose_logs record with status "taken" for the logged in user.
+Medication "test2 edited" was marked as taken. Dose History displayed the new record with scheduled date 2026-08-11 and time taken 09:47:02. MySQL confirmed a new dose_logs record with status "taken" for the logged in user.
 
 ## Create Missed Record
 
-Status: PASS
+Status: DONE
 
 Tests:
 
@@ -163,13 +163,13 @@ Tests:
 4. Confirm record exists in MySQL.
 5. Confirm record belongs to logged in user.
 
-Result:
+Result: PASS
 
-PASS. Medication "test2 edited" was marked as missed. Dose History displayed the new record with scheduled date 2026-08-11, time taken shown as "Not recorded", and notes "Dose missed." MySQL confirmed dose_log_id 35 with status "missed" for the logged in user.
+Medication "test2 edited" was marked as missed. Dose History displayed the new record with scheduled date 2026-08-11, time taken shown as "Not recorded", and notes "Dose missed." MySQL confirmed dose_log_id 35 with status "missed" for the logged in user.
 
 ## Display Dose History
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -180,11 +180,13 @@ Tests:
 5. Confirm only logged in user's history appears.
 6. Refresh the page.
 
-Result:
+Result: PASS
+
+Dose History displayed the correct medication names, scheduled dates, statuses, time taken values, and notes. The displayed records matched MySQL, remained visible after refresh, and records belonging to another user were not displayed.
 
 ## Edit Dose History
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -194,11 +196,13 @@ Tests:
 4. Confirm updated values on page.
 5. Confirm changes in MySQL.
 
-Result:
+Result: PASS
+
+Existing dose history values were prefilled in the edit form. The record was updated successfully, the new values appeared in Dose History, the changes matched MySQL, and the edited values remained after refresh.
 
 ## Delete Dose History
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -207,7 +211,9 @@ Tests:
 3. Confirm it disappears.
 4. Confirm deletion in MySQL.
 
-Result:
+Result: PASS
+
+A temporary dose history record was deleted successfully. The record disappeared from Dose History, remained deleted after refresh, and MySQL confirmed that the deleted dose_logs record no longer existed.
 
 ---
 
@@ -215,7 +221,7 @@ Result:
 
 ## View Pharmacies
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -225,11 +231,11 @@ Tests:
 4. Confirm only logged in user's records appear.
 5. Test GET /api/pharmacies.
 
-Result:
+Result: PASS
 
 ## Add Pharmacy
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -239,11 +245,12 @@ Tests:
 4. Confirm pharmacy appears.
 5. Confirm record exists in MySQL.
 
-Result:
+Result: PASS
+
 
 ## Edit Pharmacy
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -253,11 +260,13 @@ Tests:
 4. Confirm changes on page.
 5. Confirm changes in MySQL.
 
-Result:
+Result: PASS
+
+The existing pharmacy form was prefilled correctly. The pharmacy name, phone number, address, and notes were updated successfully. The new values appeared on the Pharmacies page, remained after refresh, and matched the values stored in MySQL.
 
 ## Delete Pharmacy
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -266,13 +275,15 @@ Tests:
 3. Confirm it disappears.
 4. Confirm deletion in MySQL.
 
-Result:
+Result: PASS
+
+The temporary pharmacy was deleted successfully. It disappeared from the Pharmacies page, remained deleted after refresh, and MySQL confirmed that the pharmacy record no longer existed.
 
 ## Pharmacy Ownership
 
-Status: PASS
+Status: DONE
 
-Result:
+Result: PASS
 
 GET pharmacy API routes were tested with different users. A user cannot retrieve another user's pharmacy.
 
@@ -282,7 +293,7 @@ GET pharmacy API routes were tested with different users. A user cannot retrieve
 
 ## Navigation Links
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -296,13 +307,15 @@ Tests:
 8. Edit Medication.
 9. OpenFDA search controls.
 
-Result:
+Result: PASS
+
+All available navigation links opened the expected pages. Login, signup, and logout navigation worked correctly. No unresolved navigation errors were found in the browser console or server terminal.
 
 ## Direct Page Refresh
 
-Status: PENDING
+Status: DONE
 
-Tests:
+Tests: 
 
 1. Refresh Medications.
 2. Refresh Add Medication.
@@ -311,11 +324,13 @@ Tests:
 5. Refresh Dose History.
 6. Confirm session behavior remains correct.
 
-Result:
+Result: PASS
+
+All tested application pages loaded correctly after a direct browser refresh. Existing form data loaded where expected, the authenticated session remained active, and no unresolved browser or server errors occurred.
 
 ## Invalid URLs
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -325,11 +340,13 @@ Tests:
 4. Open invalid dose history ID.
 5. Confirm server remains running.
 
-Result:
+Result: PASS
+
+Invalid URLs and invalid record IDs returned appropriate not found responses without crashing the application. The server remained available after each test.
 
 ## Static Assets
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -338,7 +355,9 @@ Tests:
 3. Confirm images load.
 4. Check Network tab for 404 asset errors.
 
-Result:
+Result: PASS
+
+Static CSS, JavaScript, images, and icons loaded correctly across the tested pages. No unresolved 404 asset errors were found.
 
 ---
 
@@ -346,7 +365,7 @@ Result:
 
 ## Protected Pages
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -354,29 +373,29 @@ Tests:
 2. Attempt to open protected pages directly.
 3. Confirm redirect to login.
 
-Result:
+Result: PASS
 
 ## Protected APIs
 
-Status: PASS
+Status: DONE
 
-Result:
+Result: PASS
 
 Medication, pharmacy, and dose log API routers are protected by authentication middleware.
 
 ## Medication API Ownership
 
-Status: PASS
+Status: DONE
 
-Result:
+Result: PASS
 
 Medication GET, edit, update, and delete operations are restricted to the logged in user's records.
 
 ## Pharmacy API Ownership
 
-Status: PASS
+Status: DONE
 
-Result:
+Result: PASS
 
 Pharmacy GET operations are restricted to the logged in user's records.
 
@@ -386,7 +405,7 @@ Pharmacy GET operations are restricted to the logged in user's records.
 
 ## OpenFDA API
 
-Status: PENDING
+Status: DONE
 
 Tests:
 
@@ -397,7 +416,9 @@ Tests:
 5. Confirm API failure does not crash page.
 6. Check browser console.
 
-Result:
+Result: PASS
+
+OpenFDA successfully (ibuprofen) returned medication information for a valid search. Empty input displayed a validation message, an invalid medication search displayed a clear no results message, and the page remained usable without unresolved browser errors.
 
 ## Quotable API
 
@@ -417,9 +438,9 @@ Quotable API fallback functionality works. Successful external response remains 
 
 ## Motivational Quote Layout
 
-Status: PASS
+Status: DONE 
 
-Result:
+Result: DONE
 
 Issue 43 was fixed. The quote was moved into the shared sidebar and no longer overlaps medication cards.
 

@@ -6,127 +6,108 @@
 
   <main>
 
-    <h2>Edit Medication</h2>
+    
 
     <form id="editMedicationForm">
 
-      <input
-        type="hidden"
-        id="medicationId"
-        value="<%= medication.medication_id %>"
-      >
+      <h2 class="center-title">Edit Medication</h2>
 
-      <label for="editMedicationName">
-        Medication Name:
-      </label>
-
-      <input
-        type="text"
-        id="editMedicationName"
-        name="medicationName"
-        value="<%= medication.medication_name %>"
-        maxlength="150"
-        required
-      >
-
-      <br><br>
-
-      <label for="editDosingInstructions">
-        Dosing Instructions:
-      </label>
-
-      <input
-        type="text"
-        id="editDosingInstructions"
-        name="dosingInstructions"
-        value="<%= medication.dosing_instructions || "" %>"
-        maxlength="255"
-        required
-      >
-
-      <br><br>
-
-      <label for="editFrequency">
-        Frequency:
-      </label>
-
-      <select
-        id="editFrequency"
-        name="frequency"
-        required
-      >
-
-        <option
-          value="Once daily"
-          <%= medication.frequency === "Once daily" ? "selected" : "" %>
+      <div class="form-grid-parent">
+        <input
+          type="hidden"
+          id="medicationId"
+          value="<%= medication.medication_id %>"
         >
-          Once daily
-        </option>
-
-        <option
-          value="Twice daily"
-          <%= medication.frequency === "Twice daily" ? "selected" : "" %>
+        <label for="editMedicationName">
+          Medication Name:
+        </label>
+        <input
+          type="text"
+          id="editMedicationName"
+          name="medicationName"
+          value="<%= medication.medication_name %>"
+          maxlength="150"
+          required
         >
-          Twice daily
-        </option>
-
-        <option
-          value="Three times daily"
-          <%= medication.frequency === "Three times daily" ? "selected" : "" %>
+       
+        <label for="editDosingInstructions">
+          Dosing Instructions:
+        </label>
+        <input
+          type="text"
+          id="editDosingInstructions"
+          name="dosingInstructions"
+          value="<%= medication.dosing_instructions || "" %>"
+          maxlength="255"
+          required
         >
-          Three times daily
-        </option>
-
-        <option
-          value="As needed"
-          <%= medication.frequency === "As needed" ? "selected" : "" %>
+      
+        <label for="editFrequency">
+          Frequency:
+        </label>
+        <select
+          id="editFrequency"
+          name="frequency"
+          required
         >
-          As needed
-        </option>
+          <option
+            value="Once daily"
+            <%= medication.frequency === "Once daily" ? "selected" : "" %>
+          >
+            Once daily
+          </option>
+          <option
+            value="Twice daily"
+            <%= medication.frequency === "Twice daily" ? "selected" : "" %>
+          >
+            Twice daily
+          </option>
+          <option
+            value="Three times daily"
+            <%= medication.frequency === "Three times daily" ? "selected" : "" %>
+          >
+            Three times daily
+          </option>
+          <option
+            value="As needed"
+            <%= medication.frequency === "As needed" ? "selected" : "" %>
+          >
+            As needed
+          </option>
+        </select>
+     
+        <label for="editScheduledTime">
+          Scheduled Time:
+        </label>
+        <input
+          type="time"
+          id="editScheduledTime"
+          name="scheduledTime"
+          value="<%= String(medication.scheduled_time).substring(0, 5) %>"
+          required
+        >
+    
+        <label for="editStartDate">
+          Start Date:
+        </label>
+        <input
+          type="date"
+          id="editStartDate"
+          name="startDate"
+          value="<%= medication.start_date %>"
+          required
+        >
+     
+        <label for="editNotes">
+          Notes:
+        </label>
+        <textarea
+          id="editNotes"
+          name="notes"
+          maxlength="500"
+        ><%= medication.notes || "" %></textarea>
+      </div>
 
-      </select>
-
-      <br><br>
-
-      <label for="editScheduledTime">
-        Scheduled Time:
-      </label>
-
-      <input
-        type="time"
-        id="editScheduledTime"
-        name="scheduledTime"
-        value="<%= String(medication.scheduled_time).substring(0, 5) %>"
-        required
-      >
-
-      <br><br>
-
-      <label for="editStartDate">
-        Start Date:
-      </label>
-
-      <input
-        type="date"
-        id="editStartDate"
-        name="startDate"
-        value="<%= medication.start_date %>"
-        required
-      >
-
-      <br><br>
-
-      <label for="editNotes">
-        Notes:
-      </label>
-
-      <textarea
-        id="editNotes"
-        name="notes"
-        maxlength="500"
-      ><%= medication.notes || "" %></textarea>
-
-      <br><br>
 
       <button type="submit">
         Update Medication

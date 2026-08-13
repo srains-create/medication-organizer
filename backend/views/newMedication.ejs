@@ -13,99 +13,86 @@
     <form id="medicationForm">
       <h2 class="center-title">Add Medication</h2>
 
-      <label for="medicationName">
-        Medication Name:
-      </label>
-
-      <input
-        type="text"
-        id="medicationName"
-        name="medicationName"
-        maxlength="150"
-        required
-      >
-
-      <br><br>
-
-      <label for="dosingInstructions">
-        Dosing Instructions:
-      </label>
-
-      <input
-        type="text"
-        id="dosingInstructions"
-        name="dosingInstructions"
-        maxlength="255"
-        required
-      >
-
-      <br><br>
-
-      <label for="frequency">
-        Frequency:
-      </label>
-
-      <select
-          id="frequency"
-          name="frequency"
+      <div class="form-grid-parent">
+        <label for="medicationName">
+          Medication Name:
+        </label>
+        <input
+          type="text"
+          id="medicationName"
+          name="medicationName"
+          maxlength="150"
           required
-          >
-        <option value="" disabled selected>Select Frequency</option>
-        <option value="Once daily">Once daily</option>
-        <option value="Twice daily">Twice daily</option>
-        <option value="Three times daily">Three times daily</option>
-        <option value="As needed">As needed</option>
-      </select>
-
-      <br><br>
-
-      <label for="scheduledTime">
-        Scheduled Time:
-      </label>
-
-      <input
-          type="time"
-          id="scheduledTime"
-          name="scheduledTime"
+        >
+       
+        <label for="dosingInstructions">
+          Dosing Instructions:
+        </label>
+        <input
+          type="text"
+          id="dosingInstructions"
+          name="dosingInstructions"
+          maxlength="255"
           required
-      >
-      <br><br>
-
-      <label for="startDate">
-        Start Date:
-      </label>
-
-      <input
-          type="date"
-          id="startDate"
-          name="startDate"
-          required
-      >
-
-      <br><br>
-
-      <label for="notes">
-        Notes:
-      </label>
-
-      <textarea
-        id="notes"
-        name="notes"
-        maxlength="500"
-      ></textarea>
-
-      <!-- can uncomment once it actually counts chars -->
-      <!-- <small id="notesCount">0 / 500 characters</small> -->
-
-      <br><br>
+        >
+       
+        <label for="frequency">
+          Frequency:
+        </label>
+        <select
+            id="frequency"
+            name="frequency"
+            required
+            >
+          <option value="" disabled selected>Select Frequency</option>
+          <option value="Once daily">Once daily</option>
+          <option value="Twice daily">Twice daily</option>
+          <option value="Three times daily">Three times daily</option>
+          <option value="As needed">As needed</option>
+        </select>
+       
+        <label for="scheduledTime">
+          Scheduled Time:
+        </label>
+        <input
+            type="time"
+            id="scheduledTime"
+            name="scheduledTime"
+            required
+        >
+       
+        <label for="startDate">
+          Start Date:
+        </label>
+        <input
+            type="date"
+            id="startDate"
+            name="startDate"
+            required
+        >
+        
+        <label for="notes">
+          Notes:
+        </label>
+        <textarea
+          id="notes"
+          name="notes"
+          maxlength="500"
+        ></textarea>
+        <!-- can uncomment once it actually counts chars -->
+        <!-- <small id="notesCount">0 / 500 characters</small> -->
+      
+      </div>
 
       <button type="submit">
         Add Medication
       </button>
       <a href="/" class="bg-accent small">Cancel</a>
+
+      <p id="formMessage"></p>
     </form>
 
-    <p id="formMessage"></p>
+    
 
     <section class="drug-search-section">
       <h3>Search Medication Information</h3>
