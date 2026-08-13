@@ -837,8 +837,7 @@ async function openModal(modalType, options = {}) {
   // CUSTOM CONFIRM/ALERT 
   if (modalType == 'confirm' || modalType == 'alert') {
     console.log('showing confirm modal');
-    // set modal display
-
+    // ----PREPARING MODAL DISPLAY----
     // hide X button
     document.querySelector('#modal-xmark').hidden = true;
 
@@ -860,7 +859,7 @@ async function openModal(modalType, options = {}) {
       cancel_btn.hidden = true;
     }
 
-    //show modal
+    // unhide modal
     modal_container.classList.add('show');
 
     return new Promise((resolve) => {
