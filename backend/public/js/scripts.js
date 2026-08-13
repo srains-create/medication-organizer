@@ -583,12 +583,14 @@ const searchButton = document.getElementById("drugSearchButton");
 if (searchButton) {
   searchButton.addEventListener("click", searchDrug);
 }
-document.querySelector('#drugSearchInput').addEventListener("keydown", (e) => {
-  if (e.key == "Enter") {
-    searchDrug();
-  }
-})
-
+let drugSearchInput = document.querySelector('#drugSearchInput')
+if (drugSearchInput !== null) {
+  drugSearchInput.addEventListener("keydown", (e) => {
+    if (e.key == "Enter") {
+      searchDrug();
+    };
+  });
+}
 
 async function searchDrug() {
 
