@@ -172,6 +172,16 @@ footer {
     }
 }
 
+.form-grid-parent {
+    display: grid;
+    grid-template-columns: 10rem 10rem;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+.form-grid-parent > label {
+    justify-self: end;
+}
+
  /* non grid  (for login/signup) */
  .signup, .login {
     display: flex;
