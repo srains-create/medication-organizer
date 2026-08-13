@@ -1,15 +1,15 @@
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Quicksand:wght@300..700&display=swap');
 :root {
     /* light to dark*/
-    --background: #ddffd8;
-    --accent: #caebc5;
-    --accent2: #b7d7b1;
+    --background: #c9e9c4;
+    --accent: #b9d4b5;
+    --accent2: #a4c29f;
     
     /* dark to light */
     --main-font: rgb(82, 94, 82);
     --subtext: rgba(10, 18, 10, 0.463);
     --warning: rgb(255, 152, 152);
-    --warning-btn-bg: #e3afaf;
+    --warning-btn-bg: #c89a9a;
 
     /* transprent */
     --shadow: #8ab08825; /* for hovering etc. */
@@ -413,7 +413,7 @@ td {
 }
 
 .taken-button {
-  background-color: #9acfb3;
+  background-color: rgb(122, 189, 148);
 }
 
 .doseStatusButton:disabled {
