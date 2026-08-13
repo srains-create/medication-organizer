@@ -212,7 +212,9 @@ async function updateMedication(event) {
   let data = await response.json();
 
   if (data.success) {
-    alert(data.message);
+  await openModal("alert", {
+    message: data.message
+  });
     window.location.href = "/";
   } else {
     document.querySelector("#editFormMessage").textContent =
@@ -249,11 +251,10 @@ async function deleteMedication(event) {
   let data = await response.json();
 
   if (data.success) {
-    //alert(data.message);
     await openModal('alert', {message: data.message});
     window.location.href = "/";
   } else {
-    alert(data.message);
+    await openModal('alert', {message: data.message});
   }
 }
 
@@ -425,9 +426,9 @@ document.querySelectorAll(".deletePharmacyButton")
       const pharmacyId = card.dataset.id;
       const pharmacyName = card.dataset.name;
 
-      const confirmed = confirm(
-        `Delete ${pharmacyName}?`
-      );
+      const confirmed = await openModal("confirm", {
+        message: `Delete ${pharmacyName}?`
+      });
 
       if (!confirmed) {
         return;
@@ -482,7 +483,9 @@ async function createDoselog(event) {
 
   const medicationName = selectedButton.dataset.medicationName;
 
-  const confirmed = confirm(`Mark ${medicationName} as ${status}?`);
+  const confirmed = await openModal("confirm", {
+    message: `Mark ${medicationName} as ${status}?`
+  });
   
   if (!confirmed) {
     return;
@@ -695,9 +698,9 @@ deleteDoseButtons.forEach(function(button) {
 
         const doseLogId = button.dataset.id;
 
-        const confirmed = confirm(
-            "Are you sure you want to delete this dose record?"
-        );
+        const confirmed = await openModal("confirm", {
+          message: "Are you sure you want to delete this dose record?"
+        });
 
         if (!confirmed) {
             return;
@@ -714,24 +717,26 @@ deleteDoseButtons.forEach(function(button) {
 
             const data = await response.json();
             if (!response.ok || !data.success) {
-                alert(
-                    data.message ||
-                    "Unable to delete dose record."
-                );
+              await openModal("alert", {
+                message:
+                  data.message ||
+                  "Unable to delete dose record."
+              });
                 return;
             }
 
-            alert("Dose record deleted successfully.");
-            window.location.reload();
+            await openModal("alert", {
+              message: "Dose record deleted successfully."
+            });
 
         } catch (error) {
             console.error(
                 "Delete dose record request failed:",
                 error
             );
-            alert(
-                "Unable to delete dose record right now."
-            );
+            await openModal("alert", {
+              message: "Unable to delete dose record right now."
+            });
         }
 
     });
