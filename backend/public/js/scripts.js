@@ -251,11 +251,10 @@ async function deleteMedication(event) {
   let data = await response.json();
 
   if (data.success) {
-    //alert(data.message);
     await openModal('alert', {message: data.message});
     window.location.href = "/";
   } else {
-    alert(data.message);
+    await openModal('alert', {message: data.message});
   }
 }
 
@@ -742,8 +741,9 @@ deleteDoseButtons.forEach(function(button) {
                 return;
             }
 
-            alert("Dose record deleted successfully.");
-            window.location.reload();
+            await openModal("alert", {
+              message: "Dose record deleted successfully."
+            });
 
         } catch (error) {
             console.error(
