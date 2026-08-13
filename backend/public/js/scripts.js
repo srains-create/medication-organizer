@@ -212,7 +212,9 @@ async function updateMedication(event) {
   let data = await response.json();
 
   if (data.success) {
-    alert(data.message);
+    await openModal('alert',
+      {message: data.message}
+    );
     window.location.href = "/";
   } else {
     document.querySelector("#editFormMessage").textContent =
@@ -425,8 +427,8 @@ document.querySelectorAll(".deletePharmacyButton")
       const pharmacyId = card.dataset.id;
       const pharmacyName = card.dataset.name;
 
-      const confirmed = confirm(
-        `Delete ${pharmacyName}?`
+      const confirmed = await openModal("confirm",
+        {message: `Delete ${pharmacyName}?`}
       );
 
       if (!confirmed) {
@@ -482,7 +484,9 @@ async function createDoselog(event) {
 
   const medicationName = selectedButton.dataset.medicationName;
 
-  const confirmed = confirm(`Mark ${medicationName} as ${status}?`);
+  const confirmed = await openModal("confirm",
+    {message: `Mark ${medicationName} as ${status}?`}
+  );
   
   if (!confirmed) {
     return;
@@ -707,8 +711,8 @@ deleteDoseButtons.forEach(function(button) {
 
         const doseLogId = button.dataset.id;
 
-        const confirmed = confirm(
-            "Are you sure you want to delete this dose record?"
+        const confirmed = await openModal("confirm",
+            {message: "Are you sure you want to delete this dose record?"}
         );
 
         if (!confirmed) {
@@ -726,10 +730,15 @@ deleteDoseButtons.forEach(function(button) {
 
             const data = await response.json();
             if (!response.ok || !data.success) {
-                alert(
-                    data.message ||
-                    "Unable to delete dose record."
-                );
+                // alert(
+                //     data.message ||
+                //     "Unable to delete dose record."
+                // );
+                await openModal('alert', 
+                  { message: 
+                      (data.message || 
+                      "Unable to delete dose record.")
+                  })
                 return;
             }
 
@@ -741,8 +750,8 @@ deleteDoseButtons.forEach(function(button) {
                 "Delete dose record request failed:",
                 error
             );
-            alert(
-                "Unable to delete dose record right now."
+            await openModal ( 'alert',
+                {message: "Unable to delete dose record right now."}
             );
         }
 
