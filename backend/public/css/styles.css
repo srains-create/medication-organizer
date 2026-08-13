@@ -58,7 +58,7 @@ form {
     border-radius: 0.5rem;
     box-shadow: var(--drop-shadow);
     z-index: 1;
-    width: min(40rem, 90%);
+    width: min(30rem, 90%);
 }
 
 .warning-btn {
@@ -178,8 +178,9 @@ footer {
     gap: 0.5rem;
     margin-bottom: 1rem;
 }
-.form-grid-parent > label {
+.form-grid-parent label {
     justify-self: end;
+    align-self: center;
 }
 
  /* non grid  (for login/signup) */
