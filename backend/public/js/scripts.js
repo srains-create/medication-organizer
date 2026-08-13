@@ -685,7 +685,11 @@ if (editDoseForm) {
             }
 
             message.textContent = "Dose record updated successfully.";
-
+            
+            //redirect to dose history page
+            setTimeout(() => {
+              window.location.href = "/dose_history";
+            }, 800);
         } catch (error) {
             console.error(error);
             message.textContent = "Unable to update dose record.";
