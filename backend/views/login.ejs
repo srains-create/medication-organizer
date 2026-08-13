@@ -6,9 +6,9 @@
 
     <form action="/login" class="signup-form" method="POST">
       <label for="username" class="bold">Username</label>
-      <input type="text" name="username" id="username">
+      <input type="text" name="username" id="username" class="bold">
       <label for="password" class="bold">Password</label>
-      <input type="password" name="password" id="password">
+      <input type="password" name="password" id="password" class="bold">
       <button id="signup-btn">Log in</button>
       <div id="signup-error">
         <% if (typeof login_error != "undefined") { %>
