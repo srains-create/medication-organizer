@@ -1,21 +1,24 @@
 @import url('https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&family=Quicksand:wght@300..700&display=swap');
 :root {
     /* light to dark*/
-    --background: #c8e8c3;
-    --accent: #b9d4b5;
-    --accent2: #a4c29f;
+    --background: hsl(215, 27%, 29%);
+    --accent: hsla(215, 29%, 23%);
+    --accent2: hsl(214deg 41.44% 72.57% / 10%);
     
     /* dark to light */
-    --main-font: rgb(82, 94, 82);
-    --subtext: rgba(10, 18, 10, 0.463);
+    --main-font: #bfd6e0;
+    --subtext: rgba(148, 182, 213, 0.595)
     --warning: rgb(255, 152, 152);
-    --warning-btn-bg: #c89a9a;
+    --warning-btn-bg: #836a6a;
 
     /* transprent */
-    --shadow: #8ab08825; /* for hovering etc. */
-    --shadow2: #8ab08858; /* darker */
-    --transparent-font: rgba(0, 0, 0, 0.488); /* like for button text :) */
-    --drop-shadow: 0px 0px 10px #6a836858;
+    --shadow: #262f4025; /* for hovering etc. */
+    --shadow2: #1e2939a9; /* darker */
+    --transparent-font: rgba(224, 249, 255, 0.684); /* like for button text :) */
+    --drop-shadow: 0px 0px 10px #00000037;
+
+    /* misc */
+    --taken-btn: rgb(83 118 107);
 
     --quicksand: Quicksand, 'Courier New', Courier, monospace;
 
@@ -39,7 +42,7 @@
 
 /* pill pattern on login/signup screens */
 .login {
-    background-image: url('/img/login-bg2.png');
+    background-image: url('/img/login-bg-25-opacity.png');
 }
 
 /* gen form stuff */
@@ -85,7 +88,7 @@ body {
  }
 
  main {
-    background-image: url('/img/login-bg2.png');
+    background-image: url('/img/login-bg-25-opacity.png');
  }
 
  /* sidebar */
@@ -211,6 +214,7 @@ footer {
  }
  .signup-form > input {
     background-color: var(--background);
+    border-color: var(--accent);
     padding: 0.6rem;
     font-size: 1rem;
  }
@@ -373,7 +377,7 @@ td, tr {
     border-right: 5px solid var(--background);
     border-left: 5px solid var(--background);
     border-top: none;
-    border-bottom: 1px solid var(--shadow2); 
+    border-bottom: 1px solid var(--shadow); 
 }
 td {
     padding: 0.2rem 0;
@@ -417,7 +421,7 @@ td {
 }
 
 .taken-button {
-  background-color: rgb(122, 189, 148);
+  background-color: var(--taken-btn);
 }
 
 .doseStatusButton:disabled {
@@ -515,7 +519,7 @@ td {
 .modal-container {
     display: hidden;
     z-index: 1;
-    background-color: var(--transparent-font);
+    background-color: var(--shadow2);
     position: fixed;
     top: 0;
     left: 0;
